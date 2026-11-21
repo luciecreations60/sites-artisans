@@ -1,9 +1,7 @@
 import { useLocation, Link } from "react-router";
-import { useState } from "react";
 import type { OfferTier, TradeSlug } from "~/data/types";
 import { tierLabels } from "~/data/offers";
 import { BackToTop } from "~/components/BackToTop";
-import { Personalizer } from "~/components/Personalizer";
 import { switchDemoTier } from "~/lib/demoMedia";
 import { useProspectDemo } from "~/lib/ProspectDemoContext";
 import {
@@ -12,6 +10,7 @@ import {
   UX_LABELS,
 } from "~/lib/configurator/bridge";
 import { TRADE_SLUGS } from "~/data/trades";
+import { loadConfiguratorState } from "~/lib/configurator/storage";
 
 type Props = {
   tradeLabel: string;
@@ -25,10 +24,19 @@ function isTradeSlug(value: string): value is TradeSlug {
   return (TRADE_SLUGS as string[]).includes(value);
 }
 
+function hasSavedConfiguration(): boolean {
+  try {
+    const state = loadConfiguratorState();
+    return Boolean(state.tradeSlug && state.planId);
+  } catch {
+    return false;
+  }
+}
+
 export function DemoChrome({ tradeLabel, tradeSlug, tier }: Props) {
-  const [showPersonalizer, setShowPersonalizer] = useState(false);
   const location = useLocation();
   const prospect = useProspectDemo();
+  const showBackToConfig = !prospect && hasSavedConfiguration();
 
   const pathSlug = prospect ? prospect.demo.public_slug : tradeSlug;
   const basePrefix = prospect ? "/demo" : "/demos";
@@ -53,7 +61,7 @@ export function DemoChrome({ tradeLabel, tradeSlug, tier }: Props) {
           <p style={{ margin: 0 }}>
             {prospect ? (
               <>
-                <Link to={`/demo/${pathSlug}${previewQ}`}>Démo personnalisée</Link>
+                <Link to={`/demo/${pathSlug}${previewQ}`}>Retour à la démo</Link>
                 {" · "}
                 {tierLabels[tier]} — {tradeLabel}
               </>
@@ -66,6 +74,7 @@ export function DemoChrome({ tradeLabel, tradeSlug, tier }: Props) {
             )}
           </p>
           <div className="demo-tier-switch" role="navigation" aria-label={UX_LABELS.comparePlans}>
+            <span className="demo-tier-switch__label">Version :</span>
             {tiers.map((t) => (
               <Link
                 key={t}
@@ -85,7 +94,7 @@ export function DemoChrome({ tradeLabel, tradeSlug, tier }: Props) {
             ))}
           </div>
         </div>
-        <p style={{ margin: 0, opacity: 0.85 }}>
+        <p className="demo-chrome__actions" style={{ margin: 0, opacity: 0.95 }}>
           {prospect ? (
             "Démonstration personnalisée"
           ) : (
@@ -95,52 +104,39 @@ export function DemoChrome({ tradeLabel, tradeSlug, tier }: Props) {
                 to={configuratorHrefFromDemo(tradeSlug, tier)}
                 className="btn btn-ghost"
                 style={{
-                  padding: "0.2rem 0.5rem",
-                  fontSize: "0.8125rem",
+                  padding: "0.35rem 0.65rem",
+                  fontSize: "0.875rem",
                   color: "#fff",
                   borderColor: "#ffffff55",
+                  minHeight: 44,
                 }}
                 onClick={onPersonalize}
               >
                 {UX_LABELS.personalizeModel}
               </Link>
-              {" · "}
-              <Link
-                to={configuratorHrefFromDemo(tradeSlug, tier, { step: 5 })}
-                className="btn btn-ghost"
-                style={{
-                  padding: "0.2rem 0.5rem",
-                  fontSize: "0.8125rem",
-                  color: "#fff",
-                  borderColor: "#ffffff55",
-                }}
-                onClick={onPersonalize}
-              >
-                {UX_LABELS.backToConfig}
-              </Link>
-              {" · "}
-              <button
-                type="button"
-                className="btn btn-ghost"
-                style={{
-                  padding: "0.2rem 0.5rem",
-                  fontSize: "0.8125rem",
-                  color: "#fff",
-                  borderColor: "#ffffff55",
-                }}
-                onClick={() => setShowPersonalizer((v) => !v)}
-              >
-                {showPersonalizer ? "Masquer" : UX_LABELS.adjustPreview}
-              </button>
+              {showBackToConfig && (
+                <>
+                  {" · "}
+                  <Link
+                    to={configuratorHrefFromDemo(tradeSlug, tier, { step: 5 })}
+                    className="btn btn-ghost"
+                    style={{
+                      padding: "0.35rem 0.65rem",
+                      fontSize: "0.875rem",
+                      color: "#fff",
+                      borderColor: "#ffffff55",
+                      minHeight: 44,
+                    }}
+                    onClick={onPersonalize}
+                  >
+                    {UX_LABELS.backToConfig}
+                  </Link>
+                </>
+              )}
             </>
           )}
         </p>
       </div>
-      {!prospect && showPersonalizer && (
-        <div className="container" style={{ paddingBottom: "0.75rem" }}>
-          <Personalizer compact variant="light" />
-        </div>
-      )}
       <BackToTop />
     </div>
   );

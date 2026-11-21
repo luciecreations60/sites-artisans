@@ -160,7 +160,7 @@ export function demoCopy(trade: TradeData): DemoCopy {
     placeLabel,
     areaTitle: "Zone d’intervention",
     areaText: (city) =>
-      `Intervention autour de ${city} et communes voisines — rayon adapté lors de la mise en production.`,
+      `Intervention autour de ${city} et communes voisines — zone précisée ensemble avant la mise en ligne.`,
     contactTitle: "Parlons de votre projet",
     projectDetailCta: "Voir un projet en détail",
     servicesLead: (city) => `Intervention à ${city} et alentours.`,

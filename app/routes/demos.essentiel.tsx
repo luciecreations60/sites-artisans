@@ -6,7 +6,7 @@ import type { TradeData } from "~/data/types";
 import { demoCopy } from "~/lib/demoCopy";
 import { applyTierMedia } from "~/lib/demoMedia";
 import { artisanName, companyName } from "~/lib/personalize";
-import { formatPhone } from "~/lib/format";
+import { DemoPhone } from "~/components/DemoPhone";
 import { useProspectDemo } from "~/lib/ProspectDemoContext";
 import { demoTradeLoader, useResolveDemoTrade } from "~/lib/resolveDemoTrade";
 import { useAppliedTrade } from "~/lib/useAppliedTrade";
@@ -46,8 +46,8 @@ export default function DemoEssentiel() {
               {trade.label} · {trade.defaultCity}
             </p>
           </div>
-          <a className="btn btn-primary" href={`tel:${trade.defaultPhone.replace(/\s/g, "")}`}>
-            Appeler
+          <a className="btn btn-primary" href="#contact">
+            Voir le contact
           </a>
         </header>
 
@@ -171,9 +171,7 @@ export default function DemoEssentiel() {
           <div className="e-contact-cta">
             <h2>{copy.contactTitle}</h2>
             <p>
-              <a href={`tel:${trade.defaultPhone.replace(/\s/g, "")}`}>
-                {formatPhone(trade.defaultPhone)}
-              </a>
+              <DemoPhone phone={trade.defaultPhone} />
               {" · "}
               <a href={`mailto:${trade.defaultEmail}`}>{trade.defaultEmail}</a>
             </p>
