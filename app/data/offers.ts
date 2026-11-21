@@ -67,7 +67,7 @@ export const commercialNotes = {
   setupOnly: `Prix de création de référence — ${VAT_FRANCHISE_NOTE}. Devis détaillé après échange.`,
   vatNote: VAT_FRANCHISE_NOTE,
   hosting:
-    "À votre charge auprès d’OVH (ou d’un autre fournisseur) : à partir d’environ 2,60 € HT/mois (~31 € HT/an) pour un hébergement Starter au tarif de renouvellement. Nom de domaine souvent offert la 1re année, puis quelques euros par an. Vous souscrivez et payez directement le fournisseur — je vous accompagne pour le paramétrage et la prise en main.",
+    "À votre charge auprès d’OVH (ou d’un autre fournisseur) : à partir d’environ 2,60 € HT/mois (~31 € HT/an) pour un hébergement Starter au tarif de renouvellement. Nom de domaine : quelques euros par an (parfois gratuit la 1re année chez le fournisseur). Vous souscrivez et payez directement le fournisseur — je vous accompagne pour le paramétrage et la prise en main.",
   hostingShort:
     "Vous souscrivez l’hébergement et le nom de domaine chez OVH (ou un autre fournisseur). Indicatif : dès environ 2,60 € HT/mois (tarif fournisseur). Je vous accompagne pour le paramétrage.",
   maintenance: `Facultative, à partir de 29 € / mois (${VAT_FRANCHISE_NOTE}) : mises à jour techniques, surveillance, sauvegardes et petites corrections sur le site. L’hébergement et le nom de domaine restent séparés (chez OVH ou autre). Jamais imposée.`,
@@ -157,7 +157,7 @@ export const comparisonFeatures: OfferFeature[] = [
   { label: "Avis clients", essentiel: true, avance: true, pro: true },
   { label: "Optimisation mobile", essentiel: true, avance: true, pro: true },
   {
-    label: "Bases du référencement local",
+    label: "Pour apparaître sur Google près de chez vous",
     essentiel: true,
     avance: "Renforcé",
     pro: "Renforcé",

@@ -417,7 +417,7 @@ export function centsToEuroLabel(cents: number): string {
 
 /**
  * Options « à partir de » : plancher affiché en simulation, montant définitif
- * à l’échange (et gestes commerciaux possibles : QR / maquette offerts, etc.).
+ * à l’échange.
  */
 export const STARTING_PRICE_FEATURE_IDS = new Set([
   "qr_code",

@@ -22,6 +22,8 @@ type Props = {
   onPrint?: () => void;
   /** Masque le bloc d’actions (si la barre sticky du shell les porte). */
   hideActions?: boolean;
+  /** Masque le sous-titre « Récapitulatif » (déjà porté par le titre d’étape). */
+  hideEyebrow?: boolean;
 };
 
 /** Récapitulatif étape 5 — une composition, un total, un groupe d’actions. */
@@ -31,6 +33,7 @@ export function ConfigurationRecap({
   catalogStatus,
   onPrint,
   hideActions = false,
+  hideEyebrow = false,
 }: Props) {
   const trade = state.tradeSlug ? trades[state.tradeSlug] : null;
   const planId = state.planId as OfferTier | null;
@@ -59,7 +62,7 @@ export function ConfigurationRecap({
   return (
     <article className="cfg-detail-recap" id="simulation-print">
       <header className="cfg-detail-recap__head">
-        <p className="cfg-detail-recap__eyebrow">Récapitulatif</p>
+        {!hideEyebrow ? <p className="cfg-detail-recap__eyebrow">Récapitulatif</p> : null}
         <h2>Votre futur site</h2>
         <p className="cfg-detail-recap__lead">
           {state.profile.company || "Votre entreprise"}
@@ -99,10 +102,10 @@ export function ConfigurationRecap({
             <dt>Structure</dt>
             <dd>
               {planId === "essentiel"
-                ? "Vitrine one-page"
+                ? "Site d’une seule page"
                 : planId === "avance"
-                  ? "Site multipage"
-                  : "Site premium multipage"}
+                  ? "Site de plusieurs pages"
+                  : "Site premium de plusieurs pages"}
             </dd>
           </div>
           <div>

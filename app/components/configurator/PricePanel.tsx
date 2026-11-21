@@ -61,10 +61,8 @@ export function PricePanel({
       <h2>Votre site</h2>
       {!verified && (
         <p className="cfg-price__warn" role="status">
-          {catalogStatus === "migration_pending"
-            ? "Catalogue de secours — simulation uniquement, pas de devis contractuel."
-            : catalogMessage ||
-              "Catalogue non vérifié — les montants restent indicatifs."}
+          {catalogMessage ||
+            "Les tarifs affichés sont indicatifs. Un devis ferme sera confirmé après échange."}
         </p>
       )}
       {!compact && (
