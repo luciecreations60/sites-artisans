@@ -78,7 +78,8 @@ export function buildTrade(seed: Seed): TradeData {
     defaultLastName: seed.defaultLastName,
     defaultCompany: seed.defaultCompany,
     defaultCity: seed.defaultCity,
-    defaultPhone: "06 12 34 56 78",
+    /** Plage ARCEP œuvres audiovisuelles — non appelable (pas de lien tel: côté démos). */
+    defaultPhone: "06 39 98 12 34",
     defaultEmail: BRAND_EMAIL,
     palette: seed.palette,
     hero: img(

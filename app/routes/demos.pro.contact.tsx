@@ -1,8 +1,8 @@
 import { useOutletContext } from "react-router";
+import { DemoPhone } from "~/components/DemoPhone";
 import type { TradeData } from "~/data/types";
 import { demoCopy } from "~/lib/demoCopy";
 import { artisanName, companyName } from "~/lib/personalize";
-import { formatPhone } from "~/lib/format";
 
 export default function DemoProContact() {
   const { trade } = useOutletContext<{ trade: TradeData }>();
@@ -20,9 +20,7 @@ export default function DemoProContact() {
           <br />
           {artisanName(trade)} · {trade.defaultCity}
           <br />
-          <a href={`tel:${trade.defaultPhone.replace(/\s/g, "")}`}>
-            {formatPhone(trade.defaultPhone)}
-          </a>
+          <DemoPhone phone={trade.defaultPhone} />
         </p>
         <form
           className="card"

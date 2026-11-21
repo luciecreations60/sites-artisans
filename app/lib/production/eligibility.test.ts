@@ -92,7 +92,7 @@ describe("compte rendu de rendez-vous", () => {
       body: [
         "Entreprise : Dupont Plomberie Plus",
         "Ville : Crépy-en-Valois",
-        "Téléphone : 06 12 34 56 78",
+        "Téléphone : 06 39 98 12 34",
         "Option : estimateur en ligne",
         "Question : logo vectoriel disponible ?",
       ].join("\n"),

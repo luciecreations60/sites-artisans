@@ -1,6 +1,6 @@
 import { useOutletContext } from "react-router";
+import { DemoPhone } from "~/components/DemoPhone";
 import type { TradeData } from "~/data/types";
-import { formatPhone } from "~/lib/format";
 import { artisanName } from "~/lib/personalize";
 
 export default function DemoAvanceContact() {
@@ -17,9 +17,7 @@ export default function DemoAvanceContact() {
             {trade.defaultCity}
           </p>
           <p>
-            <a href={`tel:${trade.defaultPhone.replace(/\s/g, "")}`}>
-              {formatPhone(trade.defaultPhone)}
-            </a>
+            <DemoPhone phone={trade.defaultPhone} />
             <br />
             <a href={`mailto:${trade.defaultEmail}`}>{trade.defaultEmail}</a>
           </p>
