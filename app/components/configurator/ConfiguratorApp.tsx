@@ -11,7 +11,11 @@ import type { CatalogFeaturePublic, PublicCatalog } from "~/data/catalog/types";
 import type { OfferTier, TradeSlug } from "~/data/types";
 import { loadPublicCatalog } from "~/lib/catalog/api";
 import { classifyOption } from "~/lib/catalog/optionAvailability";
-import { centsToEuroLabel, optionSetupPriceLabel } from "~/lib/catalog/pricing";
+import {
+  calculateQuote,
+  centsToEuroLabel,
+  optionSetupPriceLabel,
+} from "~/lib/catalog/pricing";
 import {
   sanitizeDesiredFeatureIds,
   sanitizeFeatureQuantities,
@@ -47,6 +51,31 @@ function featureLookup(catalog: PublicCatalog, id: string): CatalogFeaturePublic
   );
 }
 
+function isSoonAvailable(
+  feature: CatalogFeaturePublic,
+  catalog: PublicCatalog,
+  planId: OfferTier | null,
+): boolean {
+  if (planId) {
+    return classifyOption(catalog, planId, feature.id).kind === "not_developed";
+  }
+  return feature.commercialKind === "not_developed" || feature.devStatus === "todo";
+}
+
+function includedInPlanNames(catalog: PublicCatalog, featureId: string): string[] {
+  return catalog.planFeatures
+    .filter((l) => l.featureId === featureId && l.inclusion === "included")
+    .map((l) => catalog.plans.find((p) => p.id === l.planId)?.name)
+    .filter((name): name is string => Boolean(name));
+}
+
+function formatIncludedPlans(names: string[]): string {
+  if (names.length === 0) return "Inclus dans votre formule";
+  if (names.length === 1) return `Inclus dans ${names[0]}`;
+  if (names.length === 2) return `Inclus dans ${names[0]} et ${names[1]}`;
+  return `Inclus dans ${names.slice(0, -1).join(", ")} et ${names[names.length - 1]}`;
+}
+
 export function ConfiguratorApp() {
   const [searchParams] = useSearchParams();
   const simulationHref = useHref("/configurateur/simulation");
@@ -68,7 +97,6 @@ export function ConfiguratorApp() {
       parcours: searchParams.get("parcours"),
       etape: searchParams.get("etape"),
     });
-    // Studio unique : path formule par défaut si une formule est déjà choisie.
     if (!loaded.path && loaded.planId) {
       loaded.path = "formula";
     }
@@ -139,6 +167,15 @@ export function ConfiguratorApp() {
     }
   }, [catalog, state.planId, state.desiredFeatureIds, state.featureQuantities]);
 
+  useEffect(() => {
+    if (!previewOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPreviewOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [previewOpen]);
+
   const recommendation = useMemo(() => {
     if (!catalog) return null;
     return recommendPlans(catalog, state.desiredFeatureIds, state.planId);
@@ -192,14 +229,16 @@ export function ConfiguratorApp() {
     feature: CatalogFeaturePublic,
     included: boolean,
   ): string => {
-    if (included) return "Incluse dans la formule";
+    if (included) return "Inclus dans votre formule";
     if (!state.planId) {
+      const names = includedInPlanNames(catalog!, feature.id);
+      if (names.length > 0) return formatIncludedPlans(names);
       if (feature.setupPriceCents != null) return `+${centsToEuroLabel(feature.setupPriceCents)}`;
       if (feature.billingType === "external") return "Prestataire externe";
-      return "Tarif selon formule";
+      return "Choisissez une formule pour voir le tarif";
     }
     const av = classifyOption(catalog!, state.planId, feature.id);
-    if (av.kind === "included") return "Incluse dans la formule";
+    if (av.kind === "included") return "Inclus dans votre formule";
     if (av.kind === "incompatible") return "Indisponible pour cette formule";
     if (av.kind === "study") return "Sur étude";
     if (av.kind === "not_developed") return "Bientôt disponible";
@@ -232,12 +271,8 @@ export function ConfiguratorApp() {
     setConfirmReset(false);
   };
 
-  const openPreview = () => {
-    setPreviewOpen(true);
-    requestAnimationFrame(() => {
-      previewRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  };
+  const openPreview = () => setPreviewOpen(true);
+  const closePreview = () => setPreviewOpen(false);
 
   if (!mounted || !catalog) {
     return (
@@ -256,10 +291,12 @@ export function ConfiguratorApp() {
 
   const recommendedFeatures = recommendedIds
     .map((id) => ({ id, feature: featureLookup(catalog, id) }))
-    .filter((x) => x.feature);
+    .filter((x) => x.feature)
+    .filter(({ feature }) => feature && !isSoonAvailable(feature, catalog, state.planId));
 
   const otherFeatures = catalog.features
     .filter((f) => !recommendedIds.includes(f.id))
+    .filter((f) => !isSoonAvailable(f, catalog, state.planId))
     .sort((a, b) => a.sortOrder - b.sortOrder);
 
   const includedForPlan = new Set(
@@ -273,7 +310,20 @@ export function ConfiguratorApp() {
   const previewFeatureIds = [...includedForPlan, ...state.desiredFeatureIds];
   const canRequest = Boolean(state.tradeSlug && state.planId);
 
+  const mobilePriceLabel = (() => {
+    if (!state.planId) return "Choisissez une formule";
+    const included = includedForPlan;
+    const extras = state.desiredFeatureIds.filter((id) => !included.has(id));
+    const quote = calculateQuote(catalog, {
+      planId: state.planId,
+      optionFeatureIds: extras,
+      optionQuantities: state.featureQuantities,
+    });
+    return centsToEuroLabel(quote.creationSubtotalCents);
+  })();
+
   const renderFeature = (id: string, feature: CatalogFeaturePublic) => {
+    if (isSoonAvailable(feature, catalog, state.planId)) return null;
     const checked = state.desiredFeatureIds.includes(id);
     const included = includedForPlan.has(id);
     const av = state.planId ? classifyOption(catalog, state.planId, id) : null;
@@ -299,11 +349,31 @@ export function ConfiguratorApp() {
     );
   };
 
+  const previewBlock = (
+    <>
+      <p className="cfg-side__preview-label">Aperçu en direct</p>
+      <SitePreview
+        tradeSlug={state.tradeSlug}
+        planId={state.planId}
+        profile={state.profile}
+        selectedFeatureIds={previewFeatureIds}
+      />
+      <PricePanel
+        catalog={catalog}
+        planId={state.planId}
+        desiredFeatureIds={state.desiredFeatureIds}
+        featureQuantities={state.featureQuantities}
+        catalogStatus={catalogStatus}
+        catalogMessage={catalogMessage}
+      />
+    </>
+  );
+
   return (
-    <div className="cfg-shell cfg-shell--studio">
+    <div className={`cfg-shell cfg-shell--studio${previewOpen ? " is-preview-open" : ""}`}>
       <div className="cfg-shell__main">
         <header className="cfg-header">
-          <p className="eyebrow">Studio</p>
+          <p className="eyebrow">Personnalisation</p>
           <h1>Personnalisez votre futur site.</h1>
           <p className="lead">
             Choisissez votre métier et votre formule, ajustez le nom, la ville et le style. L’aperçu
@@ -314,7 +384,12 @@ export function ConfiguratorApp() {
         <div className="cfg-layout cfg-layout--studio">
           <div className="cfg-panel">
             <section aria-labelledby="cfg-trade" className="cfg-studio-section">
-              <h2 id="cfg-trade">Votre métier</h2>
+              <h2 id="cfg-trade">
+                <span className="cfg-step-num" aria-hidden="true">
+                  1
+                </span>
+                Métier
+              </h2>
               <p className="text-muted">
                 Ce choix adapte les exemples, les recommandations et l’aperçu à votre activité.
               </p>
@@ -330,7 +405,6 @@ export function ConfiguratorApp() {
                     >
                       <img src={t.hero.src} alt="" />
                       <strong>{t.label}</strong>
-                      <span>{t.shortLabel}</span>
                     </button>
                   );
                 })}
@@ -338,7 +412,12 @@ export function ConfiguratorApp() {
             </section>
 
             <section aria-labelledby="cfg-plan" className="cfg-studio-section">
-              <h2 id="cfg-plan">Votre formule</h2>
+              <h2 id="cfg-plan">
+                <span className="cfg-step-num" aria-hidden="true">
+                  2
+                </span>
+                Formule
+              </h2>
               <p className="text-muted">
                 Trois formules de création. Les options ci-dessous s’ajoutent ensuite.
               </p>
@@ -363,7 +442,12 @@ export function ConfiguratorApp() {
             </section>
 
             <section aria-labelledby="cfg-identity" className="cfg-studio-section">
-              <h2 id="cfg-identity">Votre identité</h2>
+              <h2 id="cfg-identity">
+                <span className="cfg-step-num" aria-hidden="true">
+                  3
+                </span>
+                Identité
+              </h2>
               <p className="text-muted">
                 Ces informations s’affichent tout de suite dans l’aperçu. Vous pourrez les modifier
                 plus tard.
@@ -391,7 +475,7 @@ export function ConfiguratorApp() {
                   />
                 </label>
               </div>
-              <p className="style-picker__label">Couleur du thème</p>
+              <p className="style-picker__label cfg-style-label">Couleur du thème</p>
               <div className="style-swatches" role="listbox" aria-label="Couleur du thème">
                 {themePresets.map((theme) => (
                   <button
@@ -408,13 +492,15 @@ export function ConfiguratorApp() {
                   </button>
                 ))}
               </div>
-              <p className="style-picker__label">Style de police</p>
-              <div className="font-style-grid">
+              <p className="style-picker__label cfg-style-label cfg-style-label--after-swatches">
+                Style de police
+              </p>
+              <div className="font-style-grid cfg-font-grid">
                 {fontPresets.map((font) => (
                   <button
                     key={font.id}
                     type="button"
-                    className={`font-style-card${state.profile.fontId === font.id ? " is-active" : ""}`}
+                    className={`font-style-card cfg-font-card${state.profile.fontId === font.id ? " is-active" : ""}`}
                     onClick={() => update({ profile: { ...state.profile, fontId: font.id } })}
                     style={{ fontFamily: font.display }}
                   >
@@ -426,7 +512,12 @@ export function ConfiguratorApp() {
             </section>
 
             <section aria-labelledby="cfg-options" className="cfg-studio-section">
-              <h2 id="cfg-options">Options supplémentaires</h2>
+              <h2 id="cfg-options">
+                <span className="cfg-step-num" aria-hidden="true">
+                  4
+                </span>
+                Options
+              </h2>
               {!state.planId && (
                 <p className="cfg-hint">Choisissez d’abord une formule pour activer les options.</p>
               )}
@@ -445,7 +536,7 @@ export function ConfiguratorApp() {
                 </div>
               )}
 
-              <h3>Recommandé pour votre activité</h3>
+              <h3 className="cfg-options-heading">Recommandé pour votre activité</h3>
               <div className="cfg-feature-list">
                 {recommendedFeatures.length === 0 && (
                   <p className="text-muted">
@@ -459,61 +550,39 @@ export function ConfiguratorApp() {
                 )}
               </div>
 
-              <h3>Toutes les fonctionnalités</h3>
-              {(["presentation", "interactions", "services"] as const).map((cat) => {
-                const items = otherFeatures.filter((f) => f.category === cat);
-                if (!items.length) return null;
-                return (
-                  <div key={cat} className="cfg-feature-group">
-                    <h4>{CATEGORY_LABELS[cat]}</h4>
-                    <div className="cfg-feature-list">
-                      {items.map((feature) => renderFeature(feature.id, feature))}
+              <details className="cfg-all-options">
+                <summary>Voir toutes les options</summary>
+                {(["presentation", "interactions", "services"] as const).map((cat) => {
+                  const items = otherFeatures.filter((f) => f.category === cat);
+                  if (!items.length) return null;
+                  return (
+                    <div key={cat} className="cfg-feature-group">
+                      <h4 className="cfg-feature-group__title">{CATEGORY_LABELS[cat]}</h4>
+                      <div className="cfg-feature-list">
+                        {items.map((feature) => renderFeature(feature.id, feature))}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </details>
             </section>
-          </div>
 
-          <div className="cfg-side" id="cfg-preview-anchor" ref={previewRef}>
-            <button
-              type="button"
-              className="cfg-preview-toggle btn btn-outline"
-              onClick={() => {
-                if (previewOpen) setPreviewOpen(false);
-                else openPreview();
-              }}
-              aria-expanded={previewOpen}
-            >
-              {previewOpen ? "Masquer l’aperçu" : "Voir l’aperçu du site"}
-            </button>
-            <div className={`cfg-side__sticky${previewOpen ? " is-open" : ""}`}>
-              <p className="cfg-side__preview-label">Aperçu en direct</p>
-              <SitePreview
-                tradeSlug={state.tradeSlug}
-                planId={state.planId}
-                profile={state.profile}
-                selectedFeatureIds={previewFeatureIds}
-              />
-              <PricePanel
-                catalog={catalog}
-                planId={state.planId}
-                desiredFeatureIds={state.desiredFeatureIds}
-                featureQuantities={state.featureQuantities}
-                catalogStatus={catalogStatus}
-                catalogMessage={catalogMessage}
-              />
-            </div>
-          </div>
-
-          <div className="cfg-panel cfg-panel--footer">
-            <section aria-labelledby="cfg-recap" className="cfg-studio-section">
-              <h2 id="cfg-recap">Récapitulatif</h2>
-              {catalogStatus !== "ready" && (
+            <section aria-labelledby="cfg-recap" className="cfg-studio-section cfg-studio-section--recap">
+              <h2 id="cfg-recap">
+                <span className="cfg-step-num" aria-hidden="true">
+                  5
+                </span>
+                Récapitulatif
+              </h2>
+              {catalogStatus !== "ready" && catalogStatus !== "migration_pending" && (
                 <p className="cfg-price__warn" role="status">
-                  {catalogStatus === "migration_pending"
-                    ? "Catalogue de secours (STATIC) — les prix Supabase DEV ne s’appliquent pas tant que le catalogue n’est pas « ready »."
-                    : catalogMessage || "Catalogue non chargé depuis Supabase."}
+                  {catalogMessage ||
+                    "Les tarifs affichés sont indicatifs. Un devis ferme sera confirmé après échange."}
+                </p>
+              )}
+              {catalogStatus === "migration_pending" && (
+                <p className="cfg-price__warn" role="status">
+                  Les tarifs affichés sont indicatifs. Un devis ferme sera confirmé après échange.
                 </p>
               )}
               <ConfigurationRecap
@@ -521,64 +590,87 @@ export function ConfiguratorApp() {
                 catalog={catalog}
                 catalogStatus={catalogStatus}
                 hideActions
+                hideEyebrow
                 onPrint={() => {
                   saveConfiguratorState(state);
                   window.open(simulationHref, "_blank", "noopener,noreferrer");
                 }}
               />
             </section>
-
-            <div className="cfg-nav cfg-nav--sticky">
-              <button type="button" className="btn btn-ghost" onClick={onReset}>
-                {confirmReset ? "Confirmer recommencer" : "Recommencer"}
-              </button>
-              <div className="cfg-nav__right">
-                {state.tradeSlug && state.planId ? (
-                  <Link
-                    to={demoHrefFromConfig(state.tradeSlug, state.planId)}
-                    className="btn btn-ghost"
-                    onClick={() => saveConfiguratorState(state)}
-                  >
-                    {UX_LABELS.viewFullscreen}
-                  </Link>
-                ) : null}
-                <button
-                  type="button"
-                  className="btn btn-ghost"
-                  onClick={() => {
-                    saveConfiguratorState(state);
-                    window.open(simulationHref, "_blank", "noopener,noreferrer");
-                  }}
-                >
-                  Imprimer
-                </button>
-                {canRequest ? (
-                  <Link
-                    to="/configurateur/demande"
-                    className="btn btn-primary"
-                    onClick={() => saveConfiguratorState(state)}
-                  >
-                    Demander à être contacté
-                  </Link>
-                ) : (
-                  <button type="button" className="btn btn-primary" disabled>
-                    Demander à être contacté
-                  </button>
-                )}
-              </div>
-            </div>
           </div>
+
+          <aside className="cfg-side" id="cfg-preview-anchor" ref={previewRef}>
+            <div className="cfg-side__sticky cfg-side__sticky--desktop">{previewBlock}</div>
+          </aside>
         </div>
       </div>
 
-      <button
-        type="button"
-        className="cfg-preview-fab"
-        onClick={openPreview}
-        aria-controls="cfg-preview-anchor"
-      >
-        Voir l’aperçu
-      </button>
+      <div className="cfg-nav cfg-nav--sticky" aria-label="Actions de personnalisation">
+        <button type="button" className="btn btn-ghost" onClick={onReset}>
+          {confirmReset ? "Confirmer recommencer" : "Recommencer"}
+        </button>
+        <div className="cfg-nav__right">
+          {state.tradeSlug && state.planId ? (
+            <Link
+              to={demoHrefFromConfig(state.tradeSlug, state.planId)}
+              className="btn btn-ghost"
+              onClick={() => saveConfiguratorState(state)}
+            >
+              {UX_LABELS.viewFullscreen}
+            </Link>
+          ) : null}
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={() => {
+              saveConfiguratorState(state);
+              window.open(simulationHref, "_blank", "noopener,noreferrer");
+            }}
+          >
+            Imprimer
+          </button>
+          {canRequest ? (
+            <Link
+              to="/configurateur/demande"
+              className="btn btn-primary"
+              onClick={() => saveConfiguratorState(state)}
+            >
+              Demander à être contacté
+            </Link>
+          ) : (
+            <button type="button" className="btn btn-primary" disabled>
+              Demander à être contacté
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="cfg-mobile-bar" aria-label="Prix et aperçu">
+        <div className="cfg-mobile-bar__price">
+          <span>Estimation</span>
+          <strong>{mobilePriceLabel}</strong>
+        </div>
+        <button type="button" className="btn btn-primary" onClick={openPreview}>
+          Voir l’aperçu
+        </button>
+      </div>
+
+      {previewOpen ? (
+        <div
+          className="cfg-preview-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Aperçu en direct"
+        >
+          <div className="cfg-preview-overlay__bar">
+            <p>Aperçu en direct</p>
+            <button type="button" className="btn btn-outline" onClick={closePreview}>
+              Fermer
+            </button>
+          </div>
+          <div className="cfg-preview-overlay__body">{previewBlock}</div>
+        </div>
+      ) : null}
     </div>
   );
 }
