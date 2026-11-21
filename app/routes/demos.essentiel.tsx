@@ -179,10 +179,10 @@ export default function DemoEssentiel() {
             </p>
             <div className="hero-actions">
               <Link to={avanceContactHref} className="btn btn-primary">
-                Voir la demande de devis (Avancé)
+                Voir à quoi ressemble la demande de devis (version Avancé)
               </Link>
               <Link to={configurateurHref} className="btn btn-ghost">
-                Revenir à ma configuration
+                Revenir à mon aperçu
               </Link>
             </div>
           </div>

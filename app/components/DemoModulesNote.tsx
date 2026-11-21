@@ -11,8 +11,8 @@ export function DemoModulesNote({ modules }: Props) {
     <div className="demo-modules-note" role="status">
       <p>
         Certaines options de votre configuration n’ont pas encore de module interactif dans cette
-        démo ({modules.unavailableSelected.join(", ")}). Elles restent listées dans votre
-        configurateur sans être simulées ici.
+        démo ({modules.unavailableSelected.join(", ")}). Elles restent listées dans votre aperçu
+        sans être simulées ici.
       </p>
     </div>
   );

@@ -18,7 +18,7 @@ export default function Confidentialite() {
       intro={
         <>
           Cette politique décrit comment {id.tradeName} collecte et utilise les données
-          personnelles dans le cadre du site public, du configurateur, de l’espace client et du
+          personnelles dans le cadre du site public, de l’aperçu en ligne, de l’espace client et du
           suivi commercial. Elle s’inscrit dans le Règlement (UE) 2016/679 (RGPD) et la loi
           « Informatique et Libertés ».
         </>
@@ -55,7 +55,7 @@ export default function Confidentialite() {
                   votre demande.
                 </li>
                 <li>
-                  <strong>Demande commerciale (configurateur)</strong> — coordonnées, entreprise,
+                  <strong>Demande commerciale (aperçu en ligne)</strong> — coordonnées, entreprise,
                   métier, options choisies, montants de simulation : préparer un devis et le suivi
                   commercial.
                 </li>

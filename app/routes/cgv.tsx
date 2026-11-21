@@ -54,7 +54,7 @@ export default function Cgv() {
               <p>
                 Site AZ propose la conception et la livraison de sites vitrines pour artisans et
                 petites entreprises, selon des formules de création de référence, personnalisées
-                après échange. Le configurateur et les démonstrations en ligne sont indicatifs ; le
+                après échange. L’aperçu en ligne et les démonstrations sont indicatifs ; le
                 devis détaillé formalise la prestation.
               </p>
             </>
@@ -117,7 +117,7 @@ export default function Cgv() {
           content: (
             <>
               <p>
-                Une demande via le configurateur ou le formulaire de contact constitue une prise de
+                Une demande via l’aperçu en ligne ou le formulaire de contact constitue une prise de
                 contact, non une commande. La commande naît de l’acceptation écrite d’un devis émis
                 par Site AZ (référence type D-…), dans sa durée de validité.
               </p>

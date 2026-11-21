@@ -159,11 +159,11 @@ export function CommercialRequestForm({ catalog, catalogStatus, initialState }: 
       <div className="cfg-commercial">
         <h1>Votre projet est presque prêt</h1>
         <p className="text-muted">
-          Aucune configuration complète n’a été trouvée. Reprenez le configurateur avant d’envoyer
-          une demande.
+          Aucune configuration complète n’a été trouvée. Reprenez votre aperçu avant d’envoyer une
+          demande.
         </p>
         <Link to="/configurateur" className="btn btn-primary">
-          Ouvrir le configurateur
+          Voir mon site en exemple
         </Link>
       </div>
     );

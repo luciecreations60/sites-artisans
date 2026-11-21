@@ -242,7 +242,7 @@ export function Personalizer({ compact, variant = "default" }: Props) {
   return (
     <div className="personalizer personalizer--light">
       <p style={{ margin: "0 0 0.75rem", fontSize: "0.9375rem" }}>
-        <strong>{UX_LABELS.adjustPreview}</strong> — mêmes infos que le configurateur
+        <strong>{UX_LABELS.adjustPreview}</strong> — mêmes infos que votre aperçu
         (entreprise, ville, couleurs). Pour modules et tarif, utilisez «{" "}
         {UX_LABELS.personalizeMine} ».
       </p>

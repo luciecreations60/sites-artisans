@@ -240,7 +240,7 @@ export function ConfiguratorApp() {
   if (!mounted || !catalog) {
     return (
       <div className="cfg-loading">
-        <p>Préparation de votre configurateur…</p>
+        <p>Préparation de votre aperçu…</p>
       </div>
     );
   }

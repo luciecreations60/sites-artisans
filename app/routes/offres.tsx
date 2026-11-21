@@ -42,7 +42,7 @@ export default function Offres() {
                   to={`/configurateur?formule=${plan.tier}&parcours=formula`}
                   className="btn btn-primary"
                 >
-                  Personnaliser {plan.name}
+                  Voir mon site en exemple
                 </Link>
                 <Link to="/demos" className="btn btn-ghost">
                   Voir des exemples

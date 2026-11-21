@@ -55,7 +55,7 @@ export default function ConfigurateurSimulationPage() {
         />
         <p style={{ marginTop: "1.5rem" }}>
           <Link to="/configurateur" className="btn btn-ghost">
-            Retour au configurateur
+            Retour à mon aperçu
           </Link>
         </p>
       </div>

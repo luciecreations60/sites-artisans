@@ -65,7 +65,7 @@ function applyDemoSelectionToConfigurator(
 const UX_LABELS = {
   gallery: "Exemples",
   personalizeModel: "Personnaliser ce modèle",
-  personalizeMine: "Personnaliser mon site",
+  personalizeMine: "Voir mon site en exemple",
   viewFullscreen: "Voir le site en grand",
   comparePlans: "Comparer les formules",
   backToConfig: "Revenir à ma configuration",
@@ -126,7 +126,7 @@ describe("pont démo ↔ configurateur", () => {
   it("expose des libellés UX unifiés sans concurrence", () => {
     const labels = Object.values(UX_LABELS);
     assert.ok(labels.includes("Exemples"));
-    assert.ok(labels.includes("Personnaliser mon site"));
+    assert.ok(labels.includes("Voir mon site en exemple"));
     assert.ok(labels.includes("Voir le site en grand"));
     assert.ok(labels.includes("Revenir à ma configuration"));
     assert.equal(new Set(labels).size, labels.length);

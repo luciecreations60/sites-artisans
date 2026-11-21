@@ -92,7 +92,7 @@ export default function Home() {
             <p className="hero-value-prop">{valueProp}</p>
             <div className="hero-actions">
               <Link to="/configurateur" className="btn btn-primary">
-                Personnaliser mon futur site
+                Voir mon site en exemple
               </Link>
               <Link to="/offres" className="btn btn-outline">
                 Découvrir les offres
@@ -150,16 +150,16 @@ export default function Home() {
           <p className="eyebrow eyebrow--light">Essayez avec votre propre entreprise</p>
           <h2>Et si vous pouviez déjà vous voir dans votre futur site ?</h2>
           <p className="lead">
-            Pour composer votre formule et voir votre tarif évoluer, ouvrez le{" "}
+            Pour composer votre formule et voir votre tarif évoluer,{" "}
             <Link to="/configurateur" style={{ color: "var(--eyebrow-light)" }}>
-              configurateur
+              voyez votre site en exemple
             </Link>
             . Ci-dessous, personnalisez aussi les démonstrations avec votre métier, votre nom et
             vos couleurs.
           </p>
           <div className="hero-actions" style={{ marginBottom: "1.25rem" }}>
             <Link to="/configurateur" className="btn btn-primary">
-              Ouvrir le configurateur
+              Voir mon site en exemple
             </Link>
           </div>
           <Personalizer variant="immersive" />
@@ -261,7 +261,7 @@ export default function Home() {
                   to={`/configurateur?formule=${plan.tier}&parcours=formula`}
                   className="btn btn-ghost"
                 >
-                  Personnaliser
+                  Voir mon site en exemple
                 </Link>
               </article>
             ))}

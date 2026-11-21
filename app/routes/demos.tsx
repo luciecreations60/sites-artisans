@@ -60,7 +60,7 @@ export default function Demos() {
 
           <div className="hero-actions" style={{ marginTop: "2.5rem", justifyContent: "center" }}>
             <Link to="/configurateur" className="btn btn-primary">
-              C’est mon métier — {UX_LABELS.personalizeMine}
+              {UX_LABELS.personalizeMine}
             </Link>
           </div>
         </div>

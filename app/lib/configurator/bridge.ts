@@ -83,7 +83,8 @@ export function persistDemoEntry(
 export const UX_LABELS = {
   gallery: "Exemples",
   personalizeModel: "Personnaliser ce modèle",
-  personalizeMine: "Personnaliser mon site",
+  /** CTA unique vers /configurateur (URL inchangée). */
+  personalizeMine: "Voir mon site en exemple",
   viewFullscreen: "Voir le site en grand",
   comparePlans: "Comparer les formules",
   backToConfig: "Revenir à ma configuration",
