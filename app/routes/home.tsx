@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { Personalizer } from "~/components/Personalizer";
+import { PricingBreakdownCards } from "~/components/PricingBreakdownCards";
 import {
   commercialNotes,
   formatSetupPrice,
   homeValuePropLine,
   offerPlans,
 } from "~/data/offers";
-import { BRAND_NAME } from "~/lib/brand";
+import { BRAND_NAME, BRAND_PHONE } from "~/lib/brand";
 import { publicUrl } from "~/lib/publicUrl";
 
 /** Visuels métier existants (chemins réels sous public/img/). */
@@ -52,8 +53,12 @@ const journey = [
     text: "Votre site est adapté, puis vous pouvez le consulter et demander les ajustements prévus dans votre formule.",
   },
   {
+    title: "Choisissez hébergement et nom de domaine",
+    text: "Vous souscrivez l’hébergement et le nom de domaine chez le fournisseur de votre choix (souvent OVH). Je vous accompagne pas à pas pour l’ouverture du compte et le paramétrage.",
+  },
+  {
     title: "Votre site est en ligne",
-    text: "Je vous accompagne dans sa publication sur l’hébergement que vous avez choisi.",
+    text: "Je publie le site sur votre hébergement et je reste disponible pour les premiers réglages.",
   },
 ];
 
@@ -99,15 +104,15 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="marketing-hero__media" aria-hidden>
+          <div className="marketing-hero__media">
             {bothBroken ? (
               <div className="marketing-hero__fallback">Exemple de vitrine artisan</div>
             ) : (
               <>
-                <img
+                  <img
                   className={`marketing-hero__photo-main${mainBroken ? " is-broken" : ""}`}
                   src={HERO_IMAGES.main}
-                  alt=""
+                  alt="Site AZ — accueil : exemple de vitrine artisan"
                   width={720}
                   height={900}
                   onError={() => setMainBroken(true)}
@@ -115,9 +120,10 @@ export default function Home() {
                 <img
                   className={`marketing-hero__photo-secondary${secondaryBroken ? " is-broken" : ""}`}
                   src={HERO_IMAGES.secondary}
-                  alt=""
+                  alt="Site AZ — détail d’une réalisation artisan"
                   width={480}
                   height={384}
+                  loading="lazy"
                   onError={() => setSecondaryBroken(true)}
                 />
               </>
@@ -210,10 +216,10 @@ export default function Home() {
       <section className="section journey-section" aria-labelledby="journey-heading">
         <div className="container">
           <p className="eyebrow">Le parcours</p>
-          <h2 id="journey-heading">Quatre étapes, du premier aperçu à la mise en ligne.</h2>
+          <h2 id="journey-heading">Du premier aperçu à la mise en ligne.</h2>
           <p className="lead section-lead">
-            Vous avancez à votre rythme : personnalisation, échange, création, puis publication
-            sur l’hébergement que vous avez choisi.
+            Vous avancez à votre rythme : aperçu, échange, création, souscription de
+            l’hébergement avec mon accompagnement, puis mise en ligne.
           </p>
           <ol className="journey-grid">
             {journey.map((step, index) => (
@@ -266,9 +272,7 @@ export default function Home() {
               </article>
             ))}
           </div>
-          <p className="commercial-footnote text-muted">
-            {commercialNotes.hosting} {commercialNotes.maintenance}
-          </p>
+          <PricingBreakdownCards />
           <div className="hero-actions">
             <Link to="/offres" className="btn btn-outline">
               Voir le détail des offres
@@ -276,6 +280,35 @@ export default function Home() {
             <Link to="/comparatif" className="btn btn-ghost">
               Comparer les formules
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section about-me" aria-labelledby="about-me-heading">
+        <div className="container about-me__grid">
+          <div className="about-me__photo" aria-label="Photo à venir">
+            <span>[À COMPLÉTER — photo]</span>
+          </div>
+          <div>
+            <p className="eyebrow">Qui suis-je</p>
+            <h2 id="about-me-heading">[À COMPLÉTER — prénom / présentation]</h2>
+            <p className="lead">
+              [À COMPLÉTER — courte présentation : qui vous êtes, pour qui vous travaillez, ton
+              humain.]
+            </p>
+            <p className="text-muted">
+              Téléphone :{" "}
+              {BRAND_PHONE.startsWith("[") ? (
+                <span>{BRAND_PHONE}</span>
+              ) : (
+                <a href={`tel:${BRAND_PHONE.replace(/\s/g, "")}`}>{BRAND_PHONE}</a>
+              )}
+            </p>
+            <div className="hero-actions">
+              <Link to="/contact" className="btn btn-outline">
+                Me contacter
+              </Link>
+            </div>
           </div>
         </div>
       </section>

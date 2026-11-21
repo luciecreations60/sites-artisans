@@ -1,9 +1,6 @@
 import { Link } from "react-router";
-import {
-  commercialNotes,
-  formatSetupPrice,
-  offerPlans,
-} from "~/data/offers";
+import { PricingBreakdownCards } from "~/components/PricingBreakdownCards";
+import { formatSetupPrice, offerPlans } from "~/data/offers";
 
 export const meta = () => [{ title: "Offres — Site AZ" }];
 
@@ -52,23 +49,7 @@ export default function Offres() {
           ))}
         </div>
 
-        <aside className="pricing-notes" aria-label="Précisions tarifaires">
-          <h2 className="pricing-notes__title">Ce qui est compris — et les frais à prévoir à part</h2>
-          <ul className="pricing-notes__list">
-            <li>
-              <strong>Création du site</strong> — {commercialNotes.setupOnly}
-            </li>
-            <li>
-              <strong>Hébergement &amp; nom de domaine</strong> — {commercialNotes.hosting}
-            </li>
-            <li>
-              <strong>Maintenance (optionnelle)</strong> — {commercialNotes.maintenance}
-            </li>
-            <li>
-              <strong>Outils externes</strong> — {commercialNotes.thirdParty}
-            </li>
-          </ul>
-        </aside>
+        <PricingBreakdownCards />
 
         <p className="text-muted" style={{ marginTop: "2.5rem" }}>
           Besoin du détail ligne à ligne ?{" "}
