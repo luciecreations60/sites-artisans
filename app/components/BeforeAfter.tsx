@@ -61,10 +61,18 @@ export function BeforeAfter({ before, after, illustrative = true, caption }: Pro
       >
         <img
           className="before-after__img before-after__img--before"
-          src={before.src}
+          src={before.src.replace(/\.(jpe?g|png)$/i, ".webp")}
           alt={before.alt || "Avant"}
           loading="lazy"
+          decoding="async"
+          width={960}
+          height={640}
           onError={(e) => {
+            if (!e.currentTarget.dataset.fallback) {
+              e.currentTarget.dataset.fallback = "1";
+              e.currentTarget.src = before.src;
+              return;
+            }
             e.currentTarget.style.visibility = "hidden";
           }}
         />
@@ -74,10 +82,18 @@ export function BeforeAfter({ before, after, illustrative = true, caption }: Pro
         >
           <img
             className="before-after__img"
-            src={after.src}
+            src={after.src.replace(/\.(jpe?g|png)$/i, ".webp")}
             alt={after.alt || "Après"}
             loading="lazy"
+            decoding="async"
+            width={960}
+            height={640}
             onError={(e) => {
+              if (!e.currentTarget.dataset.fallback) {
+                e.currentTarget.dataset.fallback = "1";
+                e.currentTarget.src = after.src;
+                return;
+              }
               e.currentTarget.style.visibility = "hidden";
             }}
           />

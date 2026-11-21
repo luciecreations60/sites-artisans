@@ -1,6 +1,7 @@
 import { Link, Navigate, useLoaderData } from "react-router";
 import { DemoChrome } from "~/components/DemoChrome";
 import { DemoModulesNote } from "~/components/DemoModulesNote";
+import { OptimizedImage } from "~/components/OptimizedImage";
 import { TradeTheme } from "~/components/TradeTheme";
 import type { TradeData } from "~/data/types";
 import { demoCopy } from "~/lib/demoCopy";
@@ -73,7 +74,7 @@ export default function DemoEssentiel() {
             </div>
           </div>
           <div className="e-hero__media">
-            <img src={trade.hero.src} alt={trade.hero.alt} loading="eager" />
+            <OptimizedImage src={trade.hero.src} alt={trade.hero.alt} loading="eager" width={960} height={720} />
           </div>
         </section>
 
@@ -90,11 +91,13 @@ export default function DemoEssentiel() {
                   </span>
                 </p>
               </div>
-              <img
+              <OptimizedImage
                 className="media-rounded"
                 src={trade.atelier.src}
                 alt={trade.atelier.alt}
                 loading="lazy"
+                width={720}
+                height={540}
               />
             </div>
           </section>
@@ -128,7 +131,7 @@ export default function DemoEssentiel() {
             <div className="e-gallery">
               {trade.projects.slice(0, 3).map((p) => (
                 <figure key={p.id}>
-                  <img src={p.image.src} alt={p.image.alt} loading="lazy" />
+                  <OptimizedImage src={p.image.src} alt={p.image.alt} loading="lazy" width={640} height={480} />
                   <figcaption>
                     <strong>{p.title}</strong>
                     <span>{p.summary}</span>

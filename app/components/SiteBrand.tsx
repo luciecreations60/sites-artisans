@@ -1,4 +1,5 @@
 import { NavLink } from "react-router";
+import { OptimizedImage } from "~/components/OptimizedImage";
 import { BRAND_NAME } from "~/lib/brand";
 import { publicUrl } from "~/lib/publicUrl";
 
@@ -28,27 +29,26 @@ export function SiteBrand({
   const azSrc = publicUrl(onDark ? "brand/az-mark-on-dark.png" : "brand/az-mark.png");
 
   const content = markOnly ? (
-    <img
+    <OptimizedImage
       src={markSrc}
       alt={`${BRAND_NAME} — accueil`}
       className="site-brand__logo site-brand__logo--mark"
       width={36}
       height={36}
-      decoding="async"
+      loading="eager"
     />
   ) : (
     <>
       <span className={`site-brand__word${onDark ? " site-brand__word--on-dark" : ""}`} aria-hidden="true">
         Site
       </span>
-      <img
+      <OptimizedImage
         src={azSrc}
         alt=""
-        aria-hidden="true"
         className="site-brand__az"
         width={44}
         height={44}
-        decoding="async"
+        loading="eager"
       />
     </>
   );

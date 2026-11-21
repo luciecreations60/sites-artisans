@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { OptimizedImage } from "~/components/OptimizedImage";
 import { TRADE_SLUGS, trades } from "~/data/trades";
 import { tierLabels } from "~/data/offers";
 import { UX_LABELS } from "~/lib/configurator/bridge";
@@ -35,7 +36,13 @@ export default function Demos() {
                     className="demo-card__preview"
                     aria-label={`Voir un exemple de site ${trade.label}`}
                   >
-                    <img src={trade.hero.src} alt="" />
+                    <OptimizedImage
+                      src={trade.hero.src}
+                      alt={`Exemple de site ${trade.label}`}
+                      width={640}
+                      height={420}
+                      loading="lazy"
+                    />
                     <span className="demo-card__cta-overlay">Voir l’exemple</span>
                   </Link>
                   <div className="demo-card__body">

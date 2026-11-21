@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { Personalizer } from "~/components/Personalizer";
+import { OptimizedImage } from "~/components/OptimizedImage";
 import { PricingBreakdownCards } from "~/components/PricingBreakdownCards";
 import {
   commercialNotes,
@@ -109,15 +110,16 @@ export default function Home() {
               <div className="marketing-hero__fallback">Exemple de vitrine artisan</div>
             ) : (
               <>
-                  <img
+                  <OptimizedImage
                   className={`marketing-hero__photo-main${mainBroken ? " is-broken" : ""}`}
                   src={HERO_IMAGES.main}
                   alt="Site AZ — accueil : exemple de vitrine artisan"
                   width={720}
                   height={900}
+                  loading="eager"
                   onError={() => setMainBroken(true)}
                 />
-                <img
+                <OptimizedImage
                   className={`marketing-hero__photo-secondary${secondaryBroken ? " is-broken" : ""}`}
                   src={HERO_IMAGES.secondary}
                   alt="Site AZ — détail d’une réalisation artisan"
