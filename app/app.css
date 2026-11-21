@@ -430,6 +430,28 @@ ul {
 }
 
 /* ——— Site chrome ——— */
+.soft-launch-banner {
+  background: var(--sage-soft);
+  border-bottom: 1px solid color-mix(in srgb, var(--sage) 28%, var(--line));
+  color: var(--ink2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.soft-launch-banner__inner {
+  padding-block: 0.55rem;
+}
+
+.soft-launch-banner p {
+  margin: 0;
+}
+
+.soft-launch-banner a {
+  color: var(--accent-deep);
+  font-weight: 600;
+  text-underline-offset: 0.15em;
+}
+
 .site-header {
   position: sticky;
   top: 0;

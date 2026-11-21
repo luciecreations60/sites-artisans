@@ -2,17 +2,22 @@ import { Outlet, useLocation } from "react-router";
 import { BackToTop } from "~/components/BackToTop";
 import { SiteFooter } from "~/components/SiteFooter";
 import { SiteHeader } from "~/components/SiteHeader";
+import { SoftLaunchBanner } from "~/components/SoftLaunchBanner";
 
 export default function MarketingLayout() {
   const { pathname } = useLocation();
   const isAdmin = pathname.startsWith("/admin");
+  const isDemoShell =
+    pathname.startsWith("/demos/") || pathname.startsWith("/demo/");
+  const showPublicChrome = !isAdmin && !isDemoShell;
 
   return (
     <>
       <a className="skip-link" href="#contenu-principal">
         Aller au contenu
       </a>
-      {!isAdmin && <SiteHeader />}
+      {showPublicChrome && <SoftLaunchBanner />}
+      {showPublicChrome && <SiteHeader />}
       <div
         id="contenu-principal"
         className={`page-main${isAdmin ? " page-main--admin" : ""}`}
@@ -20,8 +25,8 @@ export default function MarketingLayout() {
       >
         <Outlet />
       </div>
-      {!isAdmin && <SiteFooter />}
-      {!isAdmin && <BackToTop />}
+      {showPublicChrome && <SiteFooter />}
+      {showPublicChrome && <BackToTop />}
     </>
   );
 }
