@@ -5,6 +5,7 @@ import {
   comparisonFeatures,
   formatSetupPrice,
   offerPlans,
+  VAT_FRANCHISE_NOTE,
 } from "~/data/offers";
 
 export const meta = () => [{ title: "Comparatif — Site AZ" }];
@@ -92,6 +93,9 @@ export default function Comparatif() {
             </div>
           ))}
         </div>
+        <p className="text-muted" style={{ marginTop: "0.75rem", fontSize: "0.9375rem" }}>
+          {VAT_FRANCHISE_NOTE}
+        </p>
 
         <div className="compare-scroll">
           <table className="compare-table">

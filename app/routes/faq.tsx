@@ -43,14 +43,19 @@ const items = [
   },
   {
     q: "Combien d’ajustements sont inclus ?",
-    a: <>[À VALIDER] — nombre d’ajustements inclus à préciser par formule.</>,
+    a: (
+      <>
+        1 ajustement inclus par mois, quelle que soit la formule (Essentiel, Avancé ou Pro). Au‑delà,
+        on en discute simplement.
+      </>
+    ),
   },
   {
     q: "Le site m’appartient-il ?",
     a: (
       <>
-        [À VALIDER] — oui : le site créé pour vous vous appartient. Le nom de domaine et
-        l’hébergement sont à votre nom chez le fournisseur que vous avez choisi.
+        Oui : le site créé pour vous vous appartient. Le nom de domaine et l’hébergement sont à
+        votre nom chez le fournisseur que vous avez choisi.
       </>
     ),
   },

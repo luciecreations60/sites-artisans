@@ -1,15 +1,17 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { Personalizer } from "~/components/Personalizer";
 import { OptimizedImage } from "~/components/OptimizedImage";
 import { PricingBreakdownCards } from "~/components/PricingBreakdownCards";
+import { TradeExamplesGrid } from "~/components/TradeExamplesGrid";
 import {
   commercialNotes,
   formatSetupPrice,
   homeValuePropLine,
   offerPlans,
+  VAT_FRANCHISE_NOTE,
 } from "~/data/offers";
 import { BRAND_NAME, BRAND_PHONE } from "~/lib/brand";
+import { UX_LABELS } from "~/lib/configurator/bridge";
 import { publicUrl } from "~/lib/publicUrl";
 
 /** Visuels métier existants (chemins réels sous public/img/). */
@@ -43,7 +45,7 @@ const solutions = [
 const journey = [
   {
     title: "Personnalisez votre futur site",
-    text: "Choisissez votre métier, votre identité visuelle et vos besoins. La simulation est personnalisable et pourra être modifiée.",
+    text: "Choisissez votre métier et votre formule, ajustez nom, ville et style. L’aperçu évolue tout de suite.",
   },
   {
     title: "Échangeons sur votre projet",
@@ -98,7 +100,7 @@ export default function Home() {
             <p className="hero-value-prop">{valueProp}</p>
             <div className="hero-actions">
               <Link to="/configurateur" className="btn btn-primary">
-                Voir mon site en exemple
+                {UX_LABELS.personalizeMine}
               </Link>
               <Link to="/offres" className="btn btn-outline">
                 Découvrir les offres
@@ -110,7 +112,7 @@ export default function Home() {
               <div className="marketing-hero__fallback">Exemple de vitrine artisan</div>
             ) : (
               <>
-                  <OptimizedImage
+                <OptimizedImage
                   className={`marketing-hero__photo-main${mainBroken ? " is-broken" : ""}`}
                   src={HERO_IMAGES.main}
                   alt="Site AZ — accueil : exemple de vitrine artisan"
@@ -153,24 +155,23 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="aw-personalizer" id="personnaliser">
+      <section className="section" id="personnaliser" aria-labelledby="exemples-heading">
         <div className="container">
-          <p className="eyebrow eyebrow--light">Essayez avec votre propre entreprise</p>
-          <h2>Et si vous pouviez déjà vous voir dans votre futur site ?</h2>
-          <p className="lead">
-            Pour composer votre formule et voir votre tarif évoluer,{" "}
-            <Link to="/configurateur" style={{ color: "var(--eyebrow-light)" }}>
-              voyez votre site en exemple
-            </Link>
-            . Ci-dessous, personnalisez aussi les démonstrations avec votre métier, votre nom et
-            vos couleurs.
+          <p className="eyebrow">Exemples par métier</p>
+          <h2 id="exemples-heading">Voyez ce que ça donne pour votre activité.</h2>
+          <p className="lead section-lead">
+            Un exemple fixe par métier et par formule. Ensuite, personnalisez votre site en direct
+            : nom, ville, couleurs, options.
           </p>
-          <div className="hero-actions" style={{ marginBottom: "1.25rem" }}>
+          <TradeExamplesGrid />
+          <div className="hero-actions" style={{ marginTop: "2rem", justifyContent: "center" }}>
             <Link to="/configurateur" className="btn btn-primary">
-              Voir mon site en exemple
+              {UX_LABELS.personalizeMine}
+            </Link>
+            <Link to="/demos" className="btn btn-outline">
+              Tous les exemples
             </Link>
           </div>
-          <Personalizer variant="immersive" />
         </div>
       </section>
 
@@ -260,6 +261,7 @@ export default function Home() {
                   <span className="offer-price__label">Création</span>
                   {formatSetupPrice(plan.setupPrice)}
                 </p>
+                <p className="offer-price__vat text-muted">{VAT_FRANCHISE_NOTE}</p>
                 <ul>
                   {plan.highlights.slice(0, 4).map((h) => (
                     <li key={h}>{h}</li>
@@ -269,7 +271,7 @@ export default function Home() {
                   to={`/configurateur?formule=${plan.tier}&parcours=formula`}
                   className="btn btn-ghost"
                 >
-                  Voir mon site en exemple
+                  {UX_LABELS.personalizeMine}
                 </Link>
               </article>
             ))}
@@ -293,10 +295,12 @@ export default function Home() {
           </div>
           <div>
             <p className="eyebrow">Qui suis-je</p>
-            <h2 id="about-me-heading">[À COMPLÉTER — prénom / présentation]</h2>
+            <h2 id="about-me-heading">Lucie Germain</h2>
             <p className="lead">
-              [À COMPLÉTER — courte présentation : qui vous êtes, pour qui vous travaillez, ton
-              humain.]
+              Je crée des sites simples et élégants pour les artisans et petites entreprises de
+              l’Oise (autour de Chantilly) — et aussi à distance partout en France. Mon objectif :
+              que votre savoir-faire soit visible en ligne, sans jargon ni usine à gaz. Vous me
+              parlez de votre métier ; je m’occupe du reste, de l’aperçu à la mise en ligne.
             </p>
             <p className="text-muted">
               Téléphone :{" "}

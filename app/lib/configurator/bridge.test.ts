@@ -38,8 +38,8 @@ function configuratorHrefFromDemo(
     metier: tradeSlug,
     formule: planId,
     parcours: "formula",
-    etape: String(opts?.step ?? 2),
   });
+  if (opts?.step != null) params.set("etape", String(opts.step));
   return `/configurateur?${params.toString()}`;
 }
 
@@ -57,7 +57,7 @@ function applyDemoSelectionToConfigurator(
     tradeSlug,
     planId,
     path: state.path ?? "formula",
-    step: 2,
+    step: 5,
     updatedAt: new Date().toISOString(),
   };
 }
@@ -65,7 +65,7 @@ function applyDemoSelectionToConfigurator(
 const UX_LABELS = {
   gallery: "Exemples",
   personalizeModel: "Personnaliser ce modèle",
-  personalizeMine: "Voir mon site en exemple",
+  personalizeMine: "Votre site en exemple",
   viewFullscreen: "Voir le site en grand",
   comparePlans: "Comparer les formules",
   backToConfig: "Revenir à ma configuration",
@@ -95,12 +95,12 @@ const baseState = (): ConfiguratorState => ({
 });
 
 describe("pont démo ↔ configurateur", () => {
-  it("ouvre le configurateur avec métier et formule à l’étape 2", () => {
+  it("ouvre le studio avec métier et formule", () => {
     const href = configuratorHrefFromDemo("electricien", "avance");
     assert.ok(href.includes("metier=electricien"));
     assert.ok(href.includes("formule=avance"));
     assert.ok(href.includes("parcours=formula"));
-    assert.ok(href.includes("etape=2"));
+    assert.ok(!href.includes("etape="));
   });
 
   it("conserve métier et formule vers la démo plein écran", () => {
@@ -126,7 +126,7 @@ describe("pont démo ↔ configurateur", () => {
   it("expose des libellés UX unifiés sans concurrence", () => {
     const labels = Object.values(UX_LABELS);
     assert.ok(labels.includes("Exemples"));
-    assert.ok(labels.includes("Voir mon site en exemple"));
+    assert.ok(labels.includes("Votre site en exemple"));
     assert.ok(labels.includes("Voir le site en grand"));
     assert.ok(labels.includes("Revenir à ma configuration"));
     assert.equal(new Set(labels).size, labels.length);

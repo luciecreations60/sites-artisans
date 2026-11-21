@@ -1,6 +1,12 @@
 import { Link } from "react-router";
 import { PricingBreakdownCards } from "~/components/PricingBreakdownCards";
-import { formatSetupPrice, offerPlans } from "~/data/offers";
+import {
+  commercialNotes,
+  formatSetupPrice,
+  offerPlans,
+  VAT_FRANCHISE_NOTE,
+} from "~/data/offers";
+import { UX_LABELS } from "~/lib/configurator/bridge";
 
 export const meta = () => [{ title: "Offres — Site AZ" }];
 
@@ -29,6 +35,7 @@ export default function Offres() {
                 <span className="offer-price__label">Création</span>
                 {formatSetupPrice(plan.setupPrice)}
               </p>
+              <p className="offer-price__vat text-muted">{VAT_FRANCHISE_NOTE}</p>
               <ul>
                 {plan.highlights.map((h) => (
                   <li key={h}>{h}</li>
@@ -39,7 +46,7 @@ export default function Offres() {
                   to={`/configurateur?formule=${plan.tier}&parcours=formula`}
                   className="btn btn-primary"
                 >
-                  Voir mon site en exemple
+                  {UX_LABELS.personalizeMine}
                 </Link>
                 <Link to="/demos" className="btn btn-ghost">
                   Voir des exemples
@@ -50,6 +57,7 @@ export default function Offres() {
         </div>
 
         <PricingBreakdownCards />
+        <p className="commercial-footnote text-muted">{commercialNotes.printExtras}</p>
 
         <p className="text-muted" style={{ marginTop: "2.5rem" }}>
           Besoin du détail ligne à ligne ?{" "}

@@ -4,25 +4,27 @@ import { formatEuro } from "~/lib/format";
 import { centsToEuroLabel } from "~/lib/catalog/pricing";
 
 /**
- * Source unique des formules marketing (accueil, offres, comparatif, pont configurateur).
+ * Source unique des formules marketing (accueil, offres, comparatif, pont studio).
  * Prix = STATIC_PLANS (catalogue). Highlights / lignes comparatif = ce fichier.
  *
- * Alignement catalogue (à confirmer) :
  * - Espace client : inclus dans les 3 formules (`client_space`)
  * - Prise de rendez-vous externe : option partout (`booking_external`)
  */
 
 /**
- * Passer à `true` lorsque le configurateur tarifaire est opérationnel.
+ * Passer à `true` lorsque le studio tarifaire est opérationnel.
  * Active la formulation définitive sur l’accueil (tarif immédiat).
  */
 export const PRICING_CONFIGURATOR_LIVE = true;
+
+/** Mentions TVA — micro-entreprise en franchise en base (art. 293 B du CGI). */
+export const VAT_FRANCHISE_NOTE = "TVA non applicable, art. 293 B du CGI";
 
 export const HOME_VALUE_PROP = {
   interim:
     "Choisissez votre métier, personnalisez votre futur site et découvrez nos offres en toute transparence.",
   final:
-    "Choisissez votre métier, personnalisez votre site et estimez votre tarif en quelques étapes. Le devis détaillé suit après échange.",
+    "Choisissez votre métier, personnalisez votre site et estimez votre tarif en direct. Le devis détaillé suit après échange.",
 } as const;
 
 export function homeValuePropLine(): string {
@@ -58,19 +60,20 @@ export function formatSetupPriceCents(cents: number): string {
 
 /**
  * Notes commerciales partagées — création vs frais tiers vs maintenance.
- * Hébergement : prix indicatifs OVH Starter (renouvellement ~2,59 € HT/mois, oct. 2026).
- * Maintenance : forfait Site AZ facultatif (hébergement non inclus).
+ * Hébergement : prix indicatifs OVH (fournisseur assujetti → HT chez OVH).
+ * Prix Site AZ : franchise en base de TVA → pas de « HT », mention 293 B.
  */
 export const commercialNotes = {
-  setupOnly: "Prix de création de référence — devis détaillé après échange.",
+  setupOnly: `Prix de création de référence — ${VAT_FRANCHISE_NOTE}. Devis détaillé après échange.`,
+  vatNote: VAT_FRANCHISE_NOTE,
   hosting:
     "À votre charge auprès d’OVH (ou d’un autre fournisseur) : à partir d’environ 2,60 € HT/mois (~31 € HT/an) pour un hébergement Starter au tarif de renouvellement. Nom de domaine souvent offert la 1re année, puis quelques euros par an. Vous souscrivez et payez directement le fournisseur — je vous accompagne pour le paramétrage et la prise en main.",
   hostingShort:
-    "Vous souscrivez l’hébergement et le nom de domaine chez OVH (ou un autre fournisseur). Indicatif : dès environ 2,60 € HT/mois. Je vous accompagne pour le paramétrage.",
-  maintenance:
-    "Facultative, à partir de 29 € HT/mois : mises à jour techniques, surveillance, sauvegardes et petites corrections sur le site. L’hébergement et le nom de domaine restent séparés (chez OVH ou autre). Jamais imposée.",
-  maintenanceShort:
-    "Facultative, dès 29 € HT/mois : mises à jour, surveillance, sauvegardes et petites corrections. Jamais imposée.",
+    "Vous souscrivez l’hébergement et le nom de domaine chez OVH (ou un autre fournisseur). Indicatif : dès environ 2,60 € HT/mois (tarif fournisseur). Je vous accompagne pour le paramétrage.",
+  maintenance: `Facultative, à partir de 29 € / mois (${VAT_FRANCHISE_NOTE}) : mises à jour techniques, surveillance, sauvegardes et petites corrections sur le site. L’hébergement et le nom de domaine restent séparés (chez OVH ou autre). Jamais imposée.`,
+  maintenanceShort: `Facultative, dès 29 € / mois (${VAT_FRANCHISE_NOTE}) : mises à jour, surveillance, sauvegardes et petites corrections. Jamais imposée.`,
+  printExtras:
+    "Extras print & communication (QR code, actualités, carte de visite, flyer…) : tarifs « à partir de » dans l’aperçu. En conversation, un geste commercial est possible — par ex. QR code offert ou maquette flyer / carte offerte selon le projet. Impression toujours à votre charge.",
   thirdParty:
     "Les outils métier externes (agenda, paiement, etc.) restent à votre charge auprès de leurs éditeurs. Sur le site, on peut simplement intégrer un lien vers ces outils.",
   /** Note de bas de page du comparatif — lignes marquées *. */
@@ -81,7 +84,7 @@ export const commercialNotes = {
 /**
  * Points forts affichés sur Accueil / Offres.
  * Cohérents avec le catalogue : espace client inclus partout ;
- * prise de rendez-vous = option (outil / lien externe), pas « inclus Pro ».
+ * prise de rendez-vous = option (outil / lien externe).
  */
 const HIGHLIGHTS: Record<OfferTier, string[]> = {
   essentiel: [
@@ -90,6 +93,7 @@ const HIGHLIGHTS: Record<OfferTier, string[]> = {
     "Présentation de vos services",
     "Quelques réalisations",
     "Espace client pour le suivi de projet",
+    "1 ajustement inclus par mois",
     "Adapté mobile",
   ],
   avance: [
@@ -98,6 +102,7 @@ const HIGHLIGHTS: Record<OfferTier, string[]> = {
     "Demande de devis guidée",
     "Zone d’intervention visible",
     "Espace client pour le suivi de projet",
+    "1 ajustement inclus par mois",
   ],
   pro: [
     "Design immersif et pages détaillées",
@@ -106,6 +111,7 @@ const HIGHLIGHTS: Record<OfferTier, string[]> = {
     "Formulaire de contact",
     "Prise de rendez-vous en option (outil externe)",
     "Espace client pour le suivi de projet",
+    "1 ajustement inclus par mois",
     "Accompagnement contenu au lancement",
   ],
 };
@@ -134,22 +140,18 @@ export const comparisonFeatures: OfferFeature[] = [
     pro: "Sur-mesure immersif",
   },
   { label: "Présentation des services", essentiel: "Liste simple", avance: "Pages détaillées", pro: "Pages + mise en avant" },
-  {
-    label: "Galerie / réalisations",
-    essentiel: "3 projets",
-    avance: "Galerie filtrable",
-    pro: "Fiches projet détaillées",
-  },
-  { label: "Photos avant / après", essentiel: false, avance: false, pro: true },
+  { label: "Galerie / réalisations", essentiel: "3 projets", avance: "Galerie filtrable", pro: "Fiches projet détaillées" },
+  { label: "Photos avant / après", essentiel: "Option (+150 €)", avance: "Option (+150 €)", pro: true },
   { label: "Formulaire de contact", essentiel: true, avance: true, pro: true },
   { label: "Bouton d’appel sur mobile", essentiel: true, avance: true, pro: true },
-  { label: "Demande de devis", essentiel: false, avance: "Formulaire guidé", pro: "Guidé + estimateur" },
-  { label: "Estimateur en ligne", essentiel: false, avance: false, pro: true },
+  { label: "Demande de devis", essentiel: "Option (+90 €)", avance: "Formulaire guidé", pro: "Guidé + estimateur" },
+  { label: "Estimateur en ligne", essentiel: "Option (+180 €)", avance: "Option (+180 €)", pro: true },
+  { label: "Galerie filtrable", essentiel: "Option (+120 €)", avance: true, pro: true },
   {
     label: "Prise de rendez-vous",
-    essentiel: "Option (outil externe)*",
-    avance: "Option (outil externe)*",
-    pro: "Option (outil externe)*",
+    essentiel: "Option (+49 € mise en place)*",
+    avance: "Option (+49 € mise en place)*",
+    pro: "Option (+49 € mise en place)*",
   },
   { label: "Zone d’intervention", essentiel: "Mention", avance: "Mise en avant", pro: "Mise en avant" },
   { label: "Avis clients", essentiel: true, avance: true, pro: true },
@@ -174,9 +176,9 @@ export const comparisonFeatures: OfferFeature[] = [
   },
   {
     label: "Maintenance Site AZ",
-    essentiel: "Facultative (dès 29 € HT/mois)",
-    avance: "Facultative (dès 29 € HT/mois)",
-    pro: "Facultative (dès 29 € HT/mois)",
+    essentiel: `Facultative (dès 29 € / mois)`,
+    avance: `Facultative (dès 29 € / mois)`,
+    pro: `Facultative (dès 29 € / mois)`,
   },
   { label: "Espace client suivi de projet", essentiel: "Inclus", avance: "Inclus", pro: "Inclus" },
   {
@@ -187,9 +189,9 @@ export const comparisonFeatures: OfferFeature[] = [
   },
   {
     label: "Nombre d’ajustements inclus",
-    essentiel: "[À COMPLÉTER]",
-    avance: "[À COMPLÉTER]",
-    pro: "[À COMPLÉTER]",
+    essentiel: "1 par mois",
+    avance: "1 par mois",
+    pro: "1 par mois",
   },
   {
     label: "Délai indicatif",
