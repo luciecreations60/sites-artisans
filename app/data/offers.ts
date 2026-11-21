@@ -72,8 +72,10 @@ export const commercialNotes = {
     "À votre charge auprès d’OVH (ou d’un autre fournisseur) : à partir d’environ 2,60 € HT/mois (~31 € HT/an) pour un hébergement Starter au tarif de renouvellement. Nom de domaine : quelques euros par an (parfois gratuit la 1re année chez le fournisseur). Vous souscrivez et payez directement le fournisseur — je vous accompagne pour le paramétrage et la prise en main.",
   hostingShort:
     "Vous souscrivez l’hébergement et le nom de domaine chez OVH (ou un autre fournisseur). Indicatif : dès environ 2,60 € HT/mois (tarif fournisseur). Je vous accompagne pour le paramétrage.",
-  maintenance: `Facultative, à partir de 29 € / mois (${VAT_FRANCHISE_NOTE}) : mises à jour techniques, surveillance, sauvegardes et petites corrections sur le site. L’hébergement et le nom de domaine restent séparés (chez OVH ou autre). Jamais imposée.`,
-  maintenanceShort: `Facultative, dès 29 € / mois (${VAT_FRANCHISE_NOTE}) : mises à jour, surveillance, sauvegardes et petites corrections. Jamais imposée.`,
+  maintenance:
+    "Facultative, à partir de 29 € / mois : mises à jour techniques, surveillance, sauvegardes et petites corrections sur le site. L’hébergement et le nom de domaine restent séparés (chez OVH ou autre). Jamais imposée.",
+  maintenanceShort:
+    "Facultative, dès 29 € / mois : mises à jour, surveillance, sauvegardes et petites corrections. Jamais imposée.",
   printExtras:
     "Extras print & communication (QR code, actualités, carte de visite, flyer…) : tarifs « à partir de » dans l’aperçu. Impression toujours à votre charge.",
   thirdParty:

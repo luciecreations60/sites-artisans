@@ -5650,8 +5650,6 @@ button.linkish {
 }
 
 .cfg-nav--sticky {
-  position: sticky;
-  bottom: 0;
   z-index: 20;
   margin-top: 1.5rem;
   margin-inline: auto;
@@ -5661,6 +5659,13 @@ button.linkish {
   background: color-mix(in srgb, var(--paper) 92%, transparent);
   backdrop-filter: blur(8px);
   border-top: 1px solid var(--line);
+}
+
+@media (min-width: 1025px) {
+  .cfg-nav--sticky {
+    position: sticky;
+    bottom: 0;
+  }
 }
 
 .cfg-shell--studio .cfg-shell__main {
