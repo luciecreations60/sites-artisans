@@ -35,6 +35,7 @@ export function SiteFooter() {
         <div>
           <h4>Informations</h4>
           <div className="footer-links">
+            <Link to="/faq">FAQ</Link>
             <Link to="/mentions-legales">Mentions légales</Link>
             <Link to="/cgv">Conditions générales</Link>
             <Link to="/confidentialite">Confidentialité</Link>

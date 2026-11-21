@@ -16,6 +16,7 @@ export default [
     route("configurateur/simulation", "./routes/configurateur.simulation.tsx"),
     route("demos", "./routes/demos.tsx"),
     route("contact", "./routes/contact.tsx"),
+    route("faq", "./routes/faq.tsx"),
     route("mentions-legales", "./routes/mentions-legales.tsx"),
     route("cgv", "./routes/cgv.tsx"),
     route("confidentialite", "./routes/confidentialite.tsx"),
