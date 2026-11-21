@@ -63,8 +63,10 @@ function pick(value: string | undefined, fallback: string): string {
 export function applyProfile(trade: TradeData, profile: Profile | null): TradeData {
   if (!profile) return trade;
   const theme = getThemePreset(profile.themeId);
+  const cityEntered = Boolean(profile.city?.trim());
   return {
     ...trade,
+    // Champs vides → valeurs d’exemple du métier (jamais une chaîne vide dans les phrases).
     defaultFirstName: pick(profile.firstName, trade.defaultFirstName),
     defaultLastName: pick(profile.lastName, trade.defaultLastName),
     defaultCompany: pick(profile.company, trade.defaultCompany),
@@ -86,7 +88,13 @@ export function applyProfile(trade: TradeData, profile: Profile | null): TradeDa
       : trade.palette,
     projects: trade.projects.map((p) => ({
       ...p,
+      // Ville saisie → projets ; sinon conserver l’exemple métier.
       location: pick(profile.city, p.location),
+    })),
+    testimonials: trade.testimonials.map((t) => ({
+      ...t,
+      // Ville saisie → témoignages ; sinon sans ville (pas la ville d’exemple forcée).
+      city: cityEntered ? profile.city.trim() : "",
     })),
   };
 }

@@ -161,7 +161,8 @@ export default function DemoEssentiel() {
                   <blockquote key={t.name}>
                     <p>« {t.text} »</p>
                     <footer>
-                      — {t.name}, {t.city}
+                      — {t.name}
+                      {t.city.trim() ? `, ${t.city}` : ""}
                     </footer>
                   </blockquote>
                 ))}
