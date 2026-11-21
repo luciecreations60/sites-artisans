@@ -42,9 +42,12 @@ const items = [
     q: "Comment modifier mes photos et textes après la mise en ligne ?",
     a: (
       <>
-        Vous me demandez une modification (1 ajustement inclus par mois dans toutes les formules).
-        Si vous avez la maintenance, les petites corrections courantes sont prises en charge dans
-        ce cadre. Pour les changements simples, je peux aussi vous montrer comment faire vous-même.
+        Pour un changement de contenu simple (texte, photo, téléphone…), utilisez l’ajustement
+        inclus dans votre formule : 1 par mois, Essentiel, Avancé ou Pro. La maintenance à 29 € /
+        mois, si vous la prenez, couvre le suivi technique (mises à jour, surveillance, sauvegardes)
+        et les petites corrections dans ce cadre — ce n’est pas la même chose. Pour les changements
+        simples, je peux aussi vous montrer comment faire vous-même. Une refonte plus large passe
+        par un devis.
       </>
     ),
   },
@@ -52,8 +55,10 @@ const items = [
     q: "Combien d’ajustements sont inclus ?",
     a: (
       <>
-        1 ajustement inclus par mois, quelle que soit la formule (Essentiel, Avancé ou Pro). Au‑delà,
-        on en discute simplement.
+        1 ajustement de contenu simple par mois (texte, photo, coordonnées…), quelle que soit la
+        formule (Essentiel, Avancé ou Pro). Au‑delà, on en discute simplement. La maintenance
+        facultative à 29 € / mois reste un suivi technique à part ; elle ne remplace pas cet
+        ajustement, et n’est pas obligatoire pour en bénéficier.
       </>
     ),
   },

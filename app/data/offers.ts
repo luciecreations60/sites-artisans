@@ -73,9 +73,9 @@ export const commercialNotes = {
   hostingShort:
     "Vous souscrivez l’hébergement et le nom de domaine chez OVH (ou un autre fournisseur). Indicatif : dès environ 2,60 € HT/mois (tarif fournisseur). Je vous accompagne pour le paramétrage.",
   maintenance:
-    "Facultative, à partir de 29 € / mois : mises à jour techniques, surveillance, sauvegardes et petites corrections sur le site. L’hébergement et le nom de domaine restent séparés (chez OVH ou autre). Jamais imposée.",
+    "Facultative, à partir de 29 € / mois : suivi technique (mises à jour, surveillance, sauvegardes) et petites corrections dans ce cadre. Distinct de l’ajustement de contenu inclus dans votre formule. L’hébergement et le nom de domaine restent séparés (chez OVH ou autre). Jamais imposée.",
   maintenanceShort:
-    "Facultative, dès 29 € / mois : mises à jour, surveillance, sauvegardes et petites corrections. Jamais imposée.",
+    "Facultative, dès 29 € / mois : suivi technique (mises à jour, surveillance, sauvegardes) et petites corrections. Distinct de l’ajustement de contenu inclus dans la formule. Jamais imposée.",
   printExtras:
     "Extras print & communication (QR code, actualités, carte de visite, flyer…) : tarifs « à partir de » dans l’aperçu. Impression toujours à votre charge.",
   thirdParty:
