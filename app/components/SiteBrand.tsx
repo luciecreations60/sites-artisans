@@ -30,7 +30,7 @@ export function SiteBrand({
   const content = markOnly ? (
     <img
       src={markSrc}
-      alt=""
+      alt={`${BRAND_NAME} — accueil`}
       className="site-brand__logo site-brand__logo--mark"
       width={36}
       height={36}
