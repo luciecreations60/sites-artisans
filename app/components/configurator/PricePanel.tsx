@@ -184,11 +184,10 @@ export function PricePanel({
       {!compact && (
         <>
           <p className="cfg-price__footnote">{commercialNotes.hosting}</p>
-          <p className="cfg-price__footnote">{commercialNotes.printExtras}</p>
           <p className="cfg-price__footnote">
             {verified
-              ? "Simulation indicative — un devis ferme nécessite une validation après échange."
-              : "Simulation sur catalogue de secours — aucun devis contractuel ne peut être validé ainsi."}
+              ? "Tarif indicatif — un devis ferme est confirmé après échange."
+              : "Les tarifs affichés sont indicatifs. Un devis ferme sera confirmé après échange."}
           </p>
         </>
       )}

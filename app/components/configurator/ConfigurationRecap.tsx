@@ -67,8 +67,8 @@ export function ConfigurationRecap({
           {state.profile.city ? ` · ${state.profile.city}` : ""}
         </p>
         <p className="text-muted cfg-detail-recap__legal">
-          Simulation commerciale — ce n’est pas un devis signé
-          {contractual ? "" : " · catalogue de secours (non contractuel)"}.
+          Ceci est un aperçu de tarif, pas un devis signé. Le montant ferme est confirmé après
+          échange.
         </p>
       </header>
 

@@ -36,7 +36,7 @@ function isMissingRelationError(message: string | undefined): boolean {
   );
 }
 
-/** Réseau / CORS / projet Supabase injoignable — on bascule sur le catalogue de secours. */
+/** Réseau / CORS / projet Supabase injoignable — bascule sur le catalogue local. */
 function isNetworkCatalogError(message: string | undefined): boolean {
   if (!message) return false;
   const m = message.toLowerCase();
@@ -49,8 +49,9 @@ function isNetworkCatalogError(message: string | undefined): boolean {
   );
 }
 
+/** Message public artisan — le détail technique reste en console. */
 const NETWORK_CATALOG_MESSAGE =
-  "Catalogue en ligne injoignable — simulation sur catalogue de secours (non contractuel).";
+  "Les tarifs affichés sont indicatifs. Un devis ferme sera confirmé après échange.";
 
 function mapPlan(row: Record<string, unknown>): CatalogPlan {
   return {
@@ -116,6 +117,7 @@ export async function loadPublicCatalog(): Promise<CatalogLoadState> {
         return { status: "migration_pending", catalog: fallback };
       }
       if (isNetworkCatalogError(plansRes.error.message)) {
+        console.warn("[Site AZ] Catalogue distant injoignable:", plansRes.error.message);
         return { status: "error", message: NETWORK_CATALOG_MESSAGE, catalog: fallback };
       }
       return {
@@ -148,6 +150,7 @@ export async function loadPublicCatalog(): Promise<CatalogLoadState> {
         return { status: "migration_pending", catalog: fallback };
       }
       if (isNetworkCatalogError(msg)) {
+        console.warn("[Site AZ] Catalogue distant injoignable:", msg);
         return { status: "error", message: NETWORK_CATALOG_MESSAGE, catalog: fallback };
       }
       return { status: "error", message: msg, catalog: fallback };
@@ -183,6 +186,7 @@ export async function loadPublicCatalog(): Promise<CatalogLoadState> {
   } catch (err) {
     const raw = err instanceof Error ? err.message : String(err);
     if (isNetworkCatalogError(raw) || isNetworkCatalogError(String(err))) {
+      console.warn("[Site AZ] Catalogue distant injoignable:", err);
       return { status: "error", message: NETWORK_CATALOG_MESSAGE, catalog: fallback };
     }
     return {

@@ -90,12 +90,13 @@ export function ConfiguratorApp() {
         );
         if (res.status === "error") setCatalogMessage(res.message);
       })
-      .catch(() => {
+      .catch((err) => {
         if (!active) return;
+        console.warn("[Site AZ] Catalogue distant injoignable — catalogue local.", err);
         setCatalog(getStaticPublicCatalog());
         setCatalogStatus("error");
         setCatalogMessage(
-          "Catalogue en ligne injoignable — simulation sur catalogue de secours (non contractuel).",
+          "Les tarifs affichés sont indicatifs. Un devis ferme sera confirmé après échange.",
         );
       });
     return () => {
