@@ -163,7 +163,7 @@ export function CommercialRequestForm({ catalog, catalogStatus, initialState }: 
           demande.
         </p>
         <Link to="/configurateur" className="btn btn-primary">
-          Votre site en exemple
+          Voir mon site en exemple
         </Link>
       </div>
     );
