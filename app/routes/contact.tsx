@@ -129,10 +129,10 @@ export default function Contact() {
           ) : (
             <form onSubmit={onSubmit} noValidate>
               {!configured && (
-                <p className="form-error" role="status">
-                  L’envoi en ligne sera activé dès que le service de formulaire sera branché.
-                  En attendant, vous pouvez m’écrire à{" "}
-                  <a href={`mailto:${BRAND_EMAIL}`}>{BRAND_EMAIL}</a>.
+                <p className="contact-form-note" role="status">
+                  Vous pouvez m’écrire à{" "}
+                  <a href={`mailto:${BRAND_EMAIL}`}>{BRAND_EMAIL}</a>
+                  . Le formulaire en ligne sera disponible dès qu’il sera branché.
                 </p>
               )}
 
