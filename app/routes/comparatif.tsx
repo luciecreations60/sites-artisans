@@ -3,6 +3,7 @@ import { TermHint, TERM_TIPS } from "~/components/TermHint";
 import {
   commercialNotes,
   comparisonFeatures,
+  DELIVERY_DELAY_NOTE,
   formatSetupPrice,
   offerPlans,
   VAT_FRANCHISE_NOTE,
@@ -121,6 +122,9 @@ export default function Comparatif() {
 
         <p className="commercial-footnote text-muted" id="a-votre-charge">
           {commercialNotes.atYourChargeFootnote}
+        </p>
+        <p className="commercial-footnote text-muted" id="delais">
+          {DELIVERY_DELAY_NOTE}
         </p>
         <p className="commercial-footnote text-muted">
           {commercialNotes.hosting}

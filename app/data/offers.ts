@@ -77,7 +77,7 @@ export const commercialNotes = {
   maintenanceShort:
     "Facultative, dès 29 € / mois : mises à jour, surveillance, sauvegardes et petites corrections. Jamais imposée.",
   printExtras:
-    "Extras print & communication (QR code, actualités, carte de visite, flyer…) : tarifs « à partir de » dans l’aperçu. Impression toujours à votre charge.",
+    "Extras print & communication (QR code, actualités, carte de visite, flyer…) : payants de base (tarifs « à partir de » dans l’aperçu). Ils peuvent être offerts en cadeau lors d’une négociation commerciale. Impression toujours à votre charge.",
   thirdParty:
     "Les outils métier externes (agenda, paiement, etc.) restent à votre charge auprès de leurs éditeurs. Sur le site, on peut simplement intégrer un lien vers ces outils.",
   /** Note de bas de page du comparatif — lignes marquées *. */
@@ -199,11 +199,19 @@ export const comparisonFeatures: OfferFeature[] = [
   },
   {
     label: "Délai indicatif",
-    essentiel: "[À COMPLÉTER]",
-    avance: "[À COMPLÉTER]",
-    pro: "[À COMPLÉTER]",
+    essentiel: "≈ 1 semaine",
+    avance: "≈ 2 semaines",
+    pro: "≈ 3 semaines",
   },
 ];
+
+/**
+ * Délais = jours ouvrés après réception des éléments nécessaires
+ * (photos, textes / idées de textes, logo s’il existe, coordonnées).
+ * Essentiel ≈ 5–7 j · Avancé ≈ 10–14 j · Pro ≈ 15–21 j.
+ */
+export const DELIVERY_DELAY_NOTE =
+  "Délais indicatifs en jours ouvrés, à compter de la réception de vos éléments (photos, textes, logo, coordonnées). Essentiel ≈ 1 semaine · Avancé ≈ 2 semaines · Pro ≈ 3 semaines.";
 
 export const tierLabels: Record<OfferTier, string> = {
   essentiel: "Essentiel",

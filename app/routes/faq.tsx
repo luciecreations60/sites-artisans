@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { TermHint, TERM_TIPS } from "~/components/TermHint";
+import { DELIVERY_DELAY_NOTE } from "~/data/offers";
 import { brandTitle } from "~/lib/brand";
 
 export const meta = () => [{ title: brandTitle("FAQ") }];
@@ -14,7 +15,7 @@ const items = [
         site (exemple : mon-entreprise.fr).{" "}
         <TermHint tip={TERM_TIPS.hebergement}>L’hébergement</TermHint> est l’endroit où le site est
         stocké pour être visible sur Internet. Vous les souscrivez chez un fournisseur (souvent
-        OVH) ; je vous accompagne pour le paramétrage. [À VALIDER]
+        OVH) ; je vous accompagne pour le paramétrage.
       </>
     ),
   },
@@ -22,22 +23,28 @@ const items = [
     q: "Que dois-je fournir ?",
     a: (
       <>
-        En général : photos de vos réalisations, textes ou idées de textes, logo s’il existe, et
-        vos coordonnées. Si quelque chose manque, on avance quand même avec ce que vous avez. [À
-        VALIDER]
+        En général : photos de vos réalisations (environ 3 pour Essentiel / Avancé, 5 ou plus pour
+        Pro), textes ou idées de textes, logo s’il existe, et vos coordonnées. Si quelque chose
+        manque, on avance quand même avec ce que vous avez — et on complète ensuite.
       </>
     ),
   },
   {
     q: "Combien de temps ça prend ?",
-    a: <>[À VALIDER] — délai indicatif à préciser par formule (voir aussi le comparatif).</>,
+    a: (
+      <>
+        {DELIVERY_DELAY_NOTE} Le délai exact est confirmé après notre échange, selon vos éléments
+        et les options choisies.
+      </>
+    ),
   },
   {
     q: "Comment modifier mes photos et textes après la mise en ligne ?",
     a: (
       <>
-        [À VALIDER] — selon la formule et la maintenance éventuelle : vous me demandez une
-        modification, ou je vous montre comment faire les changements simples vous-même.
+        Vous me demandez une modification (1 ajustement inclus par mois dans toutes les formules).
+        Si vous avez la maintenance, les petites corrections courantes sont prises en charge dans
+        ce cadre. Pour les changements simples, je peux aussi vous montrer comment faire vous-même.
       </>
     ),
   },
@@ -67,10 +74,7 @@ export default function Faq() {
       <div className="container" style={{ maxWidth: "44rem" }}>
         <p className="eyebrow">Questions fréquentes</p>
         <h1>FAQ</h1>
-        <p className="lead">
-          Réponses en français simple. Les passages marqués [À VALIDER] seront confirmés avant
-          l’ouverture.
-        </p>
+        <p className="lead">Réponses en français simple.</p>
         <div className="faq-list">
           {items.map((item) => (
             <details key={item.q} className="faq-item">

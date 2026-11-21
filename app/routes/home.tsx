@@ -294,8 +294,15 @@ export default function Home() {
 
       <section className="section about-me" aria-labelledby="about-me-heading">
         <div className="container about-me__grid">
-          <div className="about-me__photo" aria-label="Photo à venir">
-            <span>[À COMPLÉTER — photo]</span>
+          <div className="about-me__photo">
+            <OptimizedImage
+              className="about-me__img"
+              src={publicUrl("img/brand/lucie-placeholder.jpg")}
+              alt="Portrait provisoire — à remplacer par une photo de Lucie Germain"
+              width={720}
+              height={900}
+              loading="lazy"
+            />
           </div>
           <div>
             <p className="eyebrow">Qui suis-je</p>
