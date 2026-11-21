@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { TermHint, TERM_TIPS } from "~/components/TermHint";
 import {
   commercialNotes,
   comparisonFeatures,
@@ -7,6 +8,29 @@ import {
 } from "~/data/offers";
 
 export const meta = () => [{ title: "Comparatif — Site AZ" }];
+
+const LABEL_HINTS: Record<string, { tip: string; display?: string }> = {
+  "Design & direction artistique": {
+    tip: TERM_TIPS.directionArtistique,
+    display: "Design & direction artistique",
+  },
+  "Estimateur en ligne": {
+    tip: TERM_TIPS.estimateur,
+  },
+  "Bases du référencement local": {
+    tip: TERM_TIPS.referencementLocal,
+    display: "Pour apparaître sur Google près de chez vous",
+  },
+  "Nom de domaine*": {
+    tip: TERM_TIPS.nomDeDomaine,
+  },
+  "Hébergement*": {
+    tip: TERM_TIPS.hebergement,
+  },
+  "Accompagnement rédaction": {
+    tip: TERM_TIPS.storytelling,
+  },
+};
 
 function cell(value: boolean | string) {
   if (value === true) return "Oui";
@@ -23,7 +47,28 @@ function cell(value: boolean | string) {
       </>
     );
   }
+  if (typeof value === "string" && value.includes("HT")) {
+    return (
+      <>
+        {value.replace(/\s*HT/, "")}{" "}
+        <TermHint tip={TERM_TIPS.ht}>HT</TermHint>
+      </>
+    );
+  }
+  if (typeof value === "string" && value.includes("storytelling")) {
+    return (
+      <>
+        Textes + <TermHint tip={TERM_TIPS.storytelling}>storytelling</TermHint>
+      </>
+    );
+  }
   return value;
+}
+
+function rowLabel(label: string) {
+  const hint = LABEL_HINTS[label];
+  if (!hint) return cell(label);
+  return <TermHint tip={hint.tip}>{hint.display ?? label}</TermHint>;
 }
 
 export default function Comparatif() {
@@ -61,7 +106,7 @@ export default function Comparatif() {
             <tbody>
               {comparisonFeatures.map((row) => (
                 <tr key={row.label}>
-                  <th scope="row">{cell(row.label)}</th>
+                  <th scope="row">{rowLabel(row.label)}</th>
                   <td>{cell(row.essentiel)}</td>
                   <td>{cell(row.avance)}</td>
                   <td>{cell(row.pro)}</td>

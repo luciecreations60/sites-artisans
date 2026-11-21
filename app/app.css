@@ -430,6 +430,66 @@ ul {
 }
 
 /* ——— Site chrome ——— */
+.term-hint {
+  display: inline;
+  position: relative;
+}
+
+.term-hint__trigger {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.1rem 0.15rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline dotted color-mix(in srgb, var(--accent-deep) 70%, transparent);
+  text-underline-offset: 0.2em;
+  min-height: 44px;
+}
+
+.term-hint__trigger:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 2px;
+}
+
+.term-hint__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: var(--accent-deep);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.term-hint__tip {
+  display: block;
+  margin-top: 0.35rem;
+  max-width: 36rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+  color: var(--ink2);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  box-shadow: var(--shadow);
+}
+
+.term-hint__tip[hidden] {
+  display: none;
+}
+
 .soft-launch-banner {
   background: var(--sage-soft);
   border-bottom: 1px solid color-mix(in srgb, var(--sage) 28%, var(--line));

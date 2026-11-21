@@ -121,7 +121,12 @@ export const offerPlans: OfferPlan[] = STATIC_PLANS.map((plan) => ({
 }));
 
 export const comparisonFeatures: OfferFeature[] = [
-  { label: "Nombre de pages", essentiel: "1 page", avance: "5 pages environ", pro: "8 pages et plus" },
+  {
+    label: "Nombre de pages",
+    essentiel: "1 page",
+    avance: "Plusieurs pages (environ 5)",
+    pro: "Plusieurs pages (8 et plus)",
+  },
   {
     label: "Design & direction artistique",
     essentiel: "Sobre et clair",
