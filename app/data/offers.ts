@@ -77,7 +77,7 @@ export const commercialNotes = {
   maintenanceShort:
     "Facultative, dès 29 € / mois : mises à jour, surveillance, sauvegardes et petites corrections. Jamais imposée.",
   printExtras:
-    "Extras print & communication (QR code, actualités, carte de visite, flyer…) : payants de base (tarifs « à partir de » dans l’aperçu). Ils peuvent être offerts en cadeau lors d’une négociation commerciale. Impression toujours à votre charge.",
+    "Extras print & communication (QR code, actualités, carte de visite, flyer…) : tarifs « à partir de » dans l’aperçu. Impression toujours à votre charge.",
   thirdParty:
     "Les outils métier externes (agenda, paiement, etc.) restent à votre charge auprès de leurs éditeurs. Sur le site, on peut simplement intégrer un lien vers ces outils.",
   /** Note de bas de page du comparatif — lignes marquées *. */
