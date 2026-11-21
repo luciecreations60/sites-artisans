@@ -44,7 +44,14 @@ export default function EspaceClientConnexion() {
   return (
     <section className="section">
       <div className="container" style={{ maxWidth: "28rem" }}>
+        <p className="eyebrow">Accès clients</p>
         <h1>Connexion</h1>
+        <p className="lead">Réservé aux clients Site AZ</p>
+        <noscript>
+          <p className="form-error" role="alert">
+            JavaScript est nécessaire pour vous connecter. Activez-le dans votre navigateur.
+          </p>
+        </noscript>
         <p className="text-muted">Espace client et administration Site AZ.</p>
         <form className="stack-form" onSubmit={onSubmit}>
           <label>

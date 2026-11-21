@@ -1,11 +1,20 @@
 import { Link } from "react-router";
+import { UX_LABELS } from "~/lib/configurator/bridge";
 
 export function PortalLanding() {
   return (
     <section className="section">
-      <div className="container">
+      <div className="container" style={{ maxWidth: "36rem" }}>
+        <p className="eyebrow">Accès clients</p>
         <h1>Espace client</h1>
-        <p className="lead">
+        <p className="lead">Réservé aux clients Site AZ</p>
+        <noscript>
+          <p className="form-error" role="alert">
+            JavaScript est nécessaire pour vous connecter. Activez-le dans votre navigateur, ou
+            utilisez la page Contact.
+          </p>
+        </noscript>
+        <p>
           Suivez l’avancement de votre site, consultez vos documents et déposez une demande de
           modification — sans interface compliquée.
         </p>
@@ -31,18 +40,25 @@ export function PortalSetupNeeded() {
 
   return (
     <section className="section">
-      <div className="container">
+      <div className="container" style={{ maxWidth: "36rem" }}>
+        <p className="eyebrow">Accès clients</p>
         <h1>Espace client</h1>
-        <p className="lead">
+        <p className="lead">Réservé aux clients Site AZ</p>
+        <noscript>
+          <p className="form-error" role="alert">
+            JavaScript est nécessaire pour l’espace client. Activez-le, ou écrivez via Contact.
+          </p>
+        </noscript>
+        <p>
           L’espace client sera disponible au lancement de l’activité (1<sup>er</sup> janvier 2027).
         </p>
         <p className="text-muted" style={{ maxWidth: "52ch" }}>
-          En attendant, vous pouvez découvrir les offres, personnaliser un aperçu de site et nous
-          écrire — nous vous répondons sous 24 à 48 h.
+          En attendant, vous pouvez découvrir les offres, essayer un aperçu de site et m’écrire —
+          réponse sous 24 à 48 h.
         </p>
         <div className="hero-actions" style={{ marginTop: "1.25rem" }}>
           <Link to="/configurateur" className="btn btn-primary">
-            Personnaliser mon site
+            {UX_LABELS.personalizeMine}
           </Link>
           <Link to="/contact" className="btn btn-ghost">
             Nous contacter
