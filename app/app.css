@@ -1592,6 +1592,37 @@ ul {
   resize: vertical;
 }
 
+.form-consent__label {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.form-consent__label input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  min-width: 1.15rem;
+  margin-top: 0.15rem;
+  accent-color: var(--sage-deep, #4a7368);
+}
+
+.contact-coords {
+  padding-left: 1.1em;
+  margin: 1rem 0 0;
+}
+
+.contact-coords a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.contact-success h2 {
+  margin-top: 0;
+}
+
 .contact-layout {
   display: grid;
   gap: 2rem;

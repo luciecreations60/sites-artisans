@@ -3,6 +3,8 @@ export const BRAND_NAME = "Site AZ";
 export const BRAND_TAGLINE = "Sites web pour artisans";
 export const BRAND_TAGLINE_SHORT = "Simples · Élégants · Efficaces";
 export const BRAND_EMAIL = "contact@site-az.fr";
+/** Téléphone public — à renseigner avant ouverture. */
+export const BRAND_PHONE = "[À COMPLÉTER]";
 export const BRAND_TITLE = `${BRAND_NAME} — ${BRAND_TAGLINE}`;
 
 /** Couleurs planche (alignées sur `app.css` :root). */

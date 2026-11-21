@@ -24,10 +24,10 @@ export default function DemoAvanceDevis() {
     return (
       <main className="section">
         <div className="container">
-          <h1>Demande enregistrée (démo)</h1>
+          <h1>Demande enregistrée (démonstration)</h1>
           <p className="text-muted">
-            Aucune donnée n’a été transmise. Sur votre site, ce formulaire enverrait un e-mail ou
-            une notification.
+            Ceci est un aperçu : aucune donnée n’a été envoyée. Sur le vrai site d’un artisan, ce
+            formulaire enverrait la demande à sa boîte mail (ou à un outil de suivi).
           </p>
         </div>
       </main>
