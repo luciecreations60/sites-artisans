@@ -1570,6 +1570,39 @@ select:focus-visible {
   gap: 0.55rem 1rem;
 }
 
+.demo-chrome__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+}
+
+.demo-chrome__hint {
+  opacity: 0.85;
+}
+
+.demo-chrome__cta {
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.875rem;
+}
+
+.demo-chrome__text-link {
+  color: #f7f1e7 !important;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-weight: 600;
+  font-size: 0.875rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.demo-chrome__text-link:hover,
+.demo-chrome__text-link:focus-visible {
+  color: #fff !important;
+}
+
 .demo-tier-switch {
   display: inline-flex;
   flex-wrap: wrap;
@@ -2517,6 +2550,9 @@ select:focus-visible {
 
 .sg-hero__media {
   position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  isolation: isolate;
 }
 
 .sg-hero__media img {
@@ -2528,13 +2564,15 @@ select:focus-visible {
 
 .sg-hero__overlap {
   position: absolute;
-  right: -8%;
-  bottom: -8%;
-  width: 48%;
+  right: 6%;
+  bottom: 6%;
+  width: 46%;
+  max-width: calc(100% - 12%);
   aspect-ratio: 1;
   object-fit: cover;
-  border: 8px solid var(--paper);
+  border: 6px solid var(--paper);
   border-radius: 4px;
+  z-index: 1;
 }
 
 .sg-hero__intro {
@@ -2763,9 +2801,16 @@ select:focus-visible {
 }
 
 .r-shell .btn-primary {
-  background: var(--accent);
-  color: #12151a;
-  border-color: var(--accent);
+  background: #3b1f5c;
+  color: #f7f2ea;
+  border-color: #3b1f5c;
+}
+
+.r-shell .btn-primary:hover,
+.r-shell .btn-primary:focus-visible {
+  background: #2f184a;
+  color: #fffaf3;
+  border-color: #2f184a;
 }
 
 .r-shell .btn-ghost {
@@ -2778,7 +2823,7 @@ select:focus-visible {
 }
 
 .r-shell .demo-nav a {
-  color: #b8c2ce;
+  color: #d5dbe4;
   font-family: var(--font-body);
   font-size: 0.8125rem;
   letter-spacing: 0.02em;
@@ -2787,7 +2832,10 @@ select:focus-visible {
 }
 
 .r-shell .demo-nav a.active {
-  color: var(--accent);
+  color: #fff8ef;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
 }
 
 .r-shell .demo-chrome {
@@ -2827,12 +2875,13 @@ select:focus-visible {
 
 .r-topbar {
   padding: 1.25rem 0 0.5rem;
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  letter-spacing: -0.01em;
+  text-transform: none;
+  font-weight: 500;
+  color: #f4efe6;
+  line-height: 1.2;
 }
 
 .r-home {

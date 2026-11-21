@@ -99,40 +99,23 @@ export function DemoChrome({ tradeLabel, tradeSlug, tier }: Props) {
             "Démonstration personnalisée"
           ) : (
             <>
-              Contenu illustratif ·{" "}
+              <span className="demo-chrome__hint">Contenu illustratif</span>
               <Link
                 to={configuratorHrefFromDemo(tradeSlug, tier)}
-                className="btn btn-ghost"
-                style={{
-                  padding: "0.35rem 0.65rem",
-                  fontSize: "0.875rem",
-                  color: "#fff",
-                  borderColor: "#ffffff55",
-                  minHeight: 44,
-                }}
+                className="btn btn-primary demo-chrome__cta"
                 onClick={onPersonalize}
               >
                 {UX_LABELS.personalizeModel}
               </Link>
-              {showBackToConfig && (
-                <>
-                  {" · "}
-                  <Link
-                    to={configuratorHrefFromDemo(tradeSlug, tier, { step: 5 })}
-                    className="btn btn-ghost"
-                    style={{
-                      padding: "0.35rem 0.65rem",
-                      fontSize: "0.875rem",
-                      color: "#fff",
-                      borderColor: "#ffffff55",
-                      minHeight: 44,
-                    }}
-                    onClick={onPersonalize}
-                  >
-                    {UX_LABELS.backToConfig}
-                  </Link>
-                </>
-              )}
+              {showBackToConfig ? (
+                <Link
+                  to={configuratorHrefFromDemo(tradeSlug, tier, { step: 5 })}
+                  className="demo-chrome__text-link"
+                  onClick={onPersonalize}
+                >
+                  {UX_LABELS.backToConfig}
+                </Link>
+              ) : null}
             </>
           )}
         </p>

@@ -15,6 +15,14 @@ export default function DemoAvanceHome() {
   const contactHref = useDemoHref(trade.slug, "/avance/contact");
   const modules = useDemoModules("avance");
   const copy = demoCopy(trade);
+  const overlapImage =
+    trade.projects.find((p) => p.image.src !== trade.hero.src)?.image ?? trade.atelier;
+  const aboutImage =
+    trade.portrait.src !== overlapImage.src && trade.portrait.src !== trade.hero.src
+      ? trade.portrait
+      : trade.projects.find(
+          (p) => p.image.src !== overlapImage.src && p.image.src !== trade.hero.src,
+        )?.image ?? trade.portrait;
 
   return (
     <main>
@@ -45,13 +53,18 @@ export default function DemoAvanceHome() {
         </div>
         <div className="sg-hero__media">
           <img src={trade.hero.src} alt={trade.hero.alt} loading="eager" />
-          <img className="sg-hero__overlap" src={trade.atelier.src} alt={trade.atelier.alt} loading="lazy" />
+          <img
+            className="sg-hero__overlap"
+            src={overlapImage.src}
+            alt={overlapImage.alt}
+            loading="lazy"
+          />
         </div>
       </section>
 
       <section className="sg-split">
         <div className="container sg-split__grid">
-          <img src={trade.portrait.src} alt={trade.portrait.alt} loading="lazy" />
+          <img src={aboutImage.src} alt={aboutImage.alt} loading="lazy" />
           <div>
             <p className="sg-kicker">Savoir-faire</p>
             <h2>Une présentation plus complète de votre entreprise</h2>

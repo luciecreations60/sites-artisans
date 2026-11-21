@@ -40,6 +40,10 @@ export default function DemoProDevis() {
           <form className="card" onSubmit={onSubmit} noValidate>
             <h2 style={{ fontSize: "1.15rem" }}>Être rappelé</h2>
             <div className="form-field">
+              <label htmlFor="pro-rappel-nom">Nom</label>
+              <input id="pro-rappel-nom" name="nom" type="text" required autoComplete="name" />
+            </div>
+            <div className="form-field">
               <label htmlFor="tel">Téléphone</label>
               <input id="tel" name="tel" type="tel" required autoComplete="tel" />
             </div>
