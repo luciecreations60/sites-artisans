@@ -5,24 +5,33 @@ type Props = {
   children: ReactNode;
   /** Explication courte en français simple. */
   tip: string;
+  /** Empêche le retour à la ligne dans le libellé (ex. titres de carte). */
+  nowrap?: boolean;
 };
 
 /**
  * Info-bulle utilisable au clavier et au toucher (pas seulement au survol).
  * Bouton + aria-expanded / aria-controls.
  */
-export function TermHint({ children, tip }: Props) {
+export function TermHint({ children, tip, nowrap = false }: Props) {
   const [open, setOpen] = useState(false);
   const tipId = useId();
 
   return (
-    <span className={`term-hint${open ? " is-open" : ""}`}>
+    <span className={`term-hint${nowrap ? " term-hint--nowrap" : ""}${open ? " is-open" : ""}`}>
       <button
         type="button"
         className="term-hint__trigger"
         aria-expanded={open}
         aria-controls={tipId}
         onClick={() => setOpen((v) => !v)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setOpen((v) => !v);
+          }
+          if (e.key === "Escape") setOpen(false);
+        }}
         onBlur={(e) => {
           if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node)) {
             setOpen(false);
@@ -47,6 +56,9 @@ export const TERM_TIPS = {
     "L’endroit où votre site « vit » sur Internet, pour que vos clients puissent l’ouvrir.",
   nomDeDomaine:
     "L’adresse de votre site (exemple : mon-entreprise.fr) que l’on tape dans le navigateur.",
+  hebergementEtDomaine:
+    "L’hébergement est l’endroit où le site est stocké ; le nom de domaine est l’adresse (ex. mon-entreprise.fr). Vous les souscrivez chez un fournisseur ; je vous accompagne pour le paramétrage.",
+  tvaFranchise: "Pas de TVA à ajouter au prix.",
   ht: "Hors taxes : prix avant TVA. Si vous êtes en franchise en base de TVA, le montant affiché est en pratique ce que vous payez.",
   multipage: "Un site avec plusieurs pages (accueil, services, réalisations…), pas une seule page.",
   estimateur:

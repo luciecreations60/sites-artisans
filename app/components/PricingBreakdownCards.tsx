@@ -11,10 +11,10 @@ export function PricingBreakdownCards() {
           <p className="text-muted">{commercialNotes.setupOnly}</p>
         </article>
         <article className="pricing-card">
-          <h3>
-            <TermHint tip={TERM_TIPS.hebergement}>Hébergement</TermHint>
-            {" et "}
-            <TermHint tip={TERM_TIPS.nomDeDomaine}>nom de domaine</TermHint>
+          <h3 className="pricing-card__title-inline">
+            <TermHint tip={TERM_TIPS.hebergementEtDomaine} nowrap>
+              Hébergement et nom de domaine
+            </TermHint>
           </h3>
           <p className="text-muted">{commercialNotes.hostingShort}</p>
         </article>

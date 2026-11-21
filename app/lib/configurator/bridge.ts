@@ -84,7 +84,7 @@ export const UX_LABELS = {
   gallery: "Exemples",
   personalizeModel: "Personnaliser ce modèle",
   /** CTA unique vers /configurateur (URL inchangée). */
-  personalizeMine: "Votre site en exemple",
+  personalizeMine: "Voir mon site en exemple",
   viewFullscreen: "Voir le site en grand",
   comparePlans: "Comparer les formules",
   backToConfig: "Revenir à ma configuration",

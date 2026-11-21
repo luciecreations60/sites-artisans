@@ -64,8 +64,10 @@ export function formatSetupPriceCents(cents: number): string {
  * Prix Site AZ : franchise en base de TVA → pas de « HT », mention 293 B.
  */
 export const commercialNotes = {
-  setupOnly: `Prix de création de référence — ${VAT_FRANCHISE_NOTE}. Devis détaillé après échange.`,
+  setupOnly: "À partir de 490 €, une seule fois. Devis détaillé après échange.",
+  priceNetNote: "Prix net, sans TVA",
   vatNote: VAT_FRANCHISE_NOTE,
+  vatTip: "Pas de TVA à ajouter au prix affiché (micro-entreprise en franchise en base).",
   hosting:
     "À votre charge auprès d’OVH (ou d’un autre fournisseur) : à partir d’environ 2,60 € HT/mois (~31 € HT/an) pour un hébergement Starter au tarif de renouvellement. Nom de domaine : quelques euros par an (parfois gratuit la 1re année chez le fournisseur). Vous souscrivez et payez directement le fournisseur — je vous accompagne pour le paramétrage et la prise en main.",
   hostingShort:

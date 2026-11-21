@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { OptimizedImage } from "~/components/OptimizedImage";
 import { PricingBreakdownCards } from "~/components/PricingBreakdownCards";
+import { TermHint, TERM_TIPS } from "~/components/TermHint";
 import { TradeExamplesGrid } from "~/components/TradeExamplesGrid";
 import {
   commercialNotes,
@@ -243,8 +244,8 @@ export default function Home() {
           <p className="eyebrow">Les offres</p>
           <h2>Trois formules de création, une même exigence.</h2>
           <p className="text-muted section-lead">
-            {commercialNotes.setupOnly} L’hébergement n’est pas inclus ; la maintenance reste
-            facultative.
+            Prix de départ pour les artisans et petites entreprises. L’hébergement n’est pas inclus ;
+            la maintenance reste facultative.
           </p>
           <div className="grid grid-3 offer-grid">
             {offerPlans.map((plan) => (
@@ -261,7 +262,7 @@ export default function Home() {
                   <span className="offer-price__label">Création</span>
                   {formatSetupPrice(plan.setupPrice)}
                 </p>
-                <p className="offer-price__vat text-muted">{VAT_FRANCHISE_NOTE}</p>
+                <p className="offer-price__net text-muted">{commercialNotes.priceNetNote}</p>
                 <ul>
                   {plan.highlights.slice(0, 4).map((h) => (
                     <li key={h}>{h}</li>
@@ -271,11 +272,14 @@ export default function Home() {
                   to={`/configurateur?formule=${plan.tier}&parcours=formula`}
                   className="btn btn-ghost"
                 >
-                  {UX_LABELS.personalizeMine}
+                  Voir l’exemple {plan.name}
                 </Link>
               </article>
             ))}
           </div>
+          <p className="offer-vat-note text-muted">
+            <TermHint tip={TERM_TIPS.tvaFranchise}>{VAT_FRANCHISE_NOTE}</TermHint>
+          </p>
           <PricingBreakdownCards />
           <div className="hero-actions">
             <Link to="/offres" className="btn btn-outline">

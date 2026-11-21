@@ -18,9 +18,8 @@ const LABEL_HINTS: Record<string, { tip: string; display?: string }> = {
   "Estimateur en ligne": {
     tip: TERM_TIPS.estimateur,
   },
-  "Bases du référencement local": {
+  "Pour apparaître sur Google près de chez vous": {
     tip: TERM_TIPS.referencementLocal,
-    display: "Pour apparaître sur Google près de chez vous",
   },
   "Nom de domaine*": {
     tip: TERM_TIPS.nomDeDomaine,
@@ -82,19 +81,19 @@ export default function Comparatif() {
           interminable.
         </p>
 
-        <div className="compare-prices" aria-label="Prix de création de référence">
+        <div className="compare-prices" aria-label="Prix de départ">
           {offerPlans.map((plan) => (
             <div key={plan.tier} className="compare-prices__item">
               <span className="compare-prices__name">{plan.name}</span>
               <span className="compare-prices__amount">
                 {formatSetupPrice(plan.setupPrice)}
               </span>
-              <span className="compare-prices__hint">création</span>
+              <span className="compare-prices__hint">création · {commercialNotes.priceNetNote}</span>
             </div>
           ))}
         </div>
-        <p className="text-muted" style={{ marginTop: "0.75rem", fontSize: "0.9375rem" }}>
-          {VAT_FRANCHISE_NOTE}
+        <p className="offer-vat-note text-muted">
+          <TermHint tip={TERM_TIPS.tvaFranchise}>{VAT_FRANCHISE_NOTE}</TermHint>
         </p>
 
         <div className="compare-scroll">

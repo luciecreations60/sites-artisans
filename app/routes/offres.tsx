@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { PricingBreakdownCards } from "~/components/PricingBreakdownCards";
+import { TermHint, TERM_TIPS } from "~/components/TermHint";
 import {
   commercialNotes,
   formatSetupPrice,
@@ -17,8 +18,8 @@ export default function Offres() {
         <p className="eyebrow">Les formules</p>
         <h1>Trois offres, une même exigence.</h1>
         <p className="lead">
-          Prix de création de référence pour les artisans et petites entreprises. Chaque projet
-          est ajusté après un premier échange — sans abonnement mensuel obligatoire.
+          Prix de départ pour les artisans et petites entreprises. Chaque projet est ajusté après
+          un premier échange — sans abonnement mensuel obligatoire.
         </p>
         <div className="grid grid-3 offer-grid">
           {offerPlans.map((plan) => (
@@ -35,7 +36,7 @@ export default function Offres() {
                 <span className="offer-price__label">Création</span>
                 {formatSetupPrice(plan.setupPrice)}
               </p>
-              <p className="offer-price__vat text-muted">{VAT_FRANCHISE_NOTE}</p>
+              <p className="offer-price__net text-muted">{commercialNotes.priceNetNote}</p>
               <ul>
                 {plan.highlights.map((h) => (
                   <li key={h}>{h}</li>
@@ -46,15 +47,18 @@ export default function Offres() {
                   to={`/configurateur?formule=${plan.tier}&parcours=formula`}
                   className="btn btn-primary"
                 >
-                  {UX_LABELS.personalizeMine}
+                  Voir l’exemple {plan.name}
                 </Link>
-                <Link to="/demos" className="btn btn-ghost">
-                  Voir des exemples
+                <Link to="/configurateur" className="btn btn-ghost">
+                  {UX_LABELS.personalizeMine}
                 </Link>
               </div>
             </article>
           ))}
         </div>
+        <p className="offer-vat-note text-muted">
+          <TermHint tip={TERM_TIPS.tvaFranchise}>{VAT_FRANCHISE_NOTE}</TermHint>
+        </p>
 
         <PricingBreakdownCards />
         <p className="commercial-footnote text-muted">{commercialNotes.printExtras}</p>

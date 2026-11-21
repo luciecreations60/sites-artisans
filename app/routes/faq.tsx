@@ -11,8 +11,8 @@ const items = [
       <>
         Le{" "}
         <TermHint tip={TERM_TIPS.nomDeDomaine}>nom de domaine</TermHint> est l’adresse de votre
-        site (exemple : mon-entreprise.fr). L’
-        <TermHint tip={TERM_TIPS.hebergement}>hébergement</TermHint> est l’endroit où le site est
+        site (exemple : mon-entreprise.fr).{" "}
+        <TermHint tip={TERM_TIPS.hebergement}>L’hébergement</TermHint> est l’endroit où le site est
         stocké pour être visible sur Internet. Vous les souscrivez chez un fournisseur (souvent
         OVH) ; je vous accompagne pour le paramétrage. [À VALIDER]
       </>
