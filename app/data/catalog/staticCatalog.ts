@@ -588,8 +588,7 @@ export const STATIC_FEATURES: CatalogFeature[] = [
     id: "qr_code",
     category: "services",
     name: "QR code",
-    description:
-      "QR code pointant vers votre site ou une page clé. À partir de 29 € — souvent offert en geste commercial avec la création du site.",
+    description: "QR code pointant vers votre site ou une page clé. À partir de 29 €.",
     setupPriceCents: 2900,
     recurringPriceCents: null,
     billingType: "setup",
@@ -606,7 +605,7 @@ export const STATIC_FEATURES: CatalogFeature[] = [
       featureId: "qr_code",
       configMinutes: 20,
       complexity: "low",
-      profitabilityNote: "À partir de 29 € — geste commercial fréquent (offert)",
+      profitabilityNote: "À partir de 29 €",
     },
   }),
   f({
@@ -614,7 +613,7 @@ export const STATIC_FEATURES: CatalogFeature[] = [
     category: "services",
     name: "Carte de visite",
     description:
-      "Conception d’une carte de visite coordonnée au site (impression à votre charge). À partir de 90 € — maquette parfois offerte selon le projet.",
+      "Conception d’une carte de visite coordonnée au site (impression à votre charge). À partir de 90 €.",
     setupPriceCents: 9000,
     recurringPriceCents: null,
     billingType: "setup",
@@ -631,7 +630,7 @@ export const STATIC_FEATURES: CatalogFeature[] = [
       featureId: "business_card",
       configMinutes: 90,
       complexity: "medium",
-      profitabilityNote: "À partir de 90 € — impression hors scope ; geste maquette possible",
+      profitabilityNote: "À partir de 90 € — impression hors scope",
     },
   }),
   f({
@@ -639,7 +638,7 @@ export const STATIC_FEATURES: CatalogFeature[] = [
     category: "services",
     name: "Flyer",
     description:
-      "Conception d’un flyer coordonné au site (impression à votre charge). À partir de 120 € — maquette parfois offerte en geste commercial.",
+      "Conception d’un flyer coordonné au site (impression à votre charge). À partir de 120 €.",
     setupPriceCents: 12000,
     recurringPriceCents: null,
     billingType: "setup",
@@ -656,7 +655,7 @@ export const STATIC_FEATURES: CatalogFeature[] = [
       featureId: "flyer",
       configMinutes: 120,
       complexity: "medium",
-      profitabilityNote: "À partir de 120 € — impression hors scope ; geste maquette possible",
+      profitabilityNote: "À partir de 120 € — impression hors scope",
     },
   }),
   f({
