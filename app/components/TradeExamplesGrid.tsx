@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { OptimizedImage } from "~/components/OptimizedImage";
 import { sortedTradeSlugs, trades } from "~/data/trades";
 import { tierLabels } from "~/data/offers";
 
@@ -11,7 +12,7 @@ export function TradeExamplesGrid({ limit }: Props) {
   const slugs = sortedTradeSlugs().slice(0, limit);
 
   return (
-    <div className="grid grid-3">
+    <div className="grid grid-3 trade-examples-grid">
       {slugs.map((slug) => {
         const trade = trades[slug];
         return (
@@ -21,7 +22,15 @@ export function TradeExamplesGrid({ limit }: Props) {
               className="demo-card__preview"
               aria-label={`Voir un exemple de site ${trade.label}`}
             >
-              <img src={trade.hero.src} alt="" />
+              <OptimizedImage
+                src={trade.hero.src}
+                alt=""
+                width={480}
+                height={360}
+                role="card"
+                loading="lazy"
+                fetchPriority="low"
+              />
               <span className="demo-card__cta-overlay">Voir l’exemple</span>
             </Link>
             <div className="demo-card__body">

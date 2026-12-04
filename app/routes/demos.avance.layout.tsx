@@ -4,11 +4,14 @@ import { TradeTheme } from "~/components/TradeTheme";
 import type { TradeData } from "~/data/types";
 import { demoCopy } from "~/lib/demoCopy";
 import { applyTierMedia } from "~/lib/demoMedia";
+import { demoFontLinks } from "~/lib/fonts";
 import { companyName } from "~/lib/personalize";
 import { useProspectDemo } from "~/lib/ProspectDemoContext";
 import { demoTradeLoader, useResolveDemoTrade } from "~/lib/resolveDemoTrade";
 import { useAppliedTrade } from "~/lib/useAppliedTrade";
 import { useDemoBasePath, useDemoSearch } from "~/lib/useDemoPaths";
+
+export const links = () => [...demoFontLinks];
 
 export function loader({ params }: { params: { trade?: string } }) {
   return demoTradeLoader(params);

@@ -2167,12 +2167,27 @@ select:focus-visible {
   color: inherit;
 }
 
+.demo-card picture {
+  display: block;
+  width: 100%;
+}
+
 .demo-card img {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   width: 100%;
   display: block;
   transition: transform 0.35s ease;
+}
+
+/* Sous la ligne de flottaison : moins de travail de rendu initial */
+.trust-band,
+.trade-examples-section,
+.journey-section,
+.cfg-studio-section,
+.demo-card--trade {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }
 
 .demo-card__preview:hover img,

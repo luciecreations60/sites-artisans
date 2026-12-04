@@ -13,6 +13,7 @@ import {
 } from "~/data/offers";
 import { BRAND_NAME, BRAND_PHONE } from "~/lib/brand";
 import { UX_LABELS } from "~/lib/configurator/bridge";
+import { buildWebpSrcSet, defaultSizesForRole, toWebpSrc } from "~/lib/responsiveImage";
 import { publicUrl } from "~/lib/publicUrl";
 
 /** Visuels métier existants (chemins réels sous public/img/). */
@@ -20,6 +21,20 @@ const HERO_IMAGES = {
   main: publicUrl("img/plombier/essentiel/01-hero.jpg"),
   secondary: publicUrl("img/plombier/essentiel/02-about.jpg"),
 } as const;
+
+const HERO_SIZES = defaultSizesForRole("hero");
+const HERO_WEBP_SRCSET = buildWebpSrcSet(HERO_IMAGES.main);
+
+export const links = () => [
+  {
+    rel: "preload",
+    as: "image",
+    href: toWebpSrc(HERO_IMAGES.main),
+    type: "image/webp",
+    imageSrcSet: HERO_WEBP_SRCSET,
+    imageSizes: HERO_SIZES,
+  },
+];
 
 export const meta = () => [
   { title: `${BRAND_NAME} — Sites simples pour artisans` },
@@ -119,7 +134,9 @@ export default function Home() {
                   alt="Site AZ — accueil : exemple de vitrine artisan"
                   width={720}
                   height={900}
+                  role="hero"
                   loading="eager"
+                  fetchPriority="high"
                   onError={() => setMainBroken(true)}
                 />
                 <OptimizedImage
@@ -128,7 +145,9 @@ export default function Home() {
                   alt="Site AZ — détail d’une réalisation artisan"
                   width={480}
                   height={384}
+                  role="card"
                   loading="lazy"
+                  fetchPriority="low"
                   onError={() => setSecondaryBroken(true)}
                 />
               </>
@@ -156,7 +175,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section" id="personnaliser" aria-labelledby="exemples-heading">
+      <section
+        className="section trade-examples-section"
+        id="personnaliser"
+        aria-labelledby="exemples-heading"
+      >
         <div className="container">
           <p className="eyebrow">Exemples par métier</p>
           <h2 id="exemples-heading">Voyez ce que ça donne pour votre activité.</h2>

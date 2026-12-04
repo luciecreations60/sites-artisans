@@ -130,9 +130,9 @@ export default function Contact() {
             <form onSubmit={onSubmit} noValidate>
               {!configured && (
                 <p className="contact-form-note" role="status">
-                  Vous pouvez m’écrire à{" "}
-                  <a href={`mailto:${BRAND_EMAIL}`}>{BRAND_EMAIL}</a>
-                  . Le formulaire en ligne sera disponible dès qu’il sera branché.
+                  Remplissez le formulaire puis cliquez sur « Ouvrir un e-mail » : votre messagerie
+                  s’ouvre avec le message prêt à envoyer à{" "}
+                  <a href={`mailto:${BRAND_EMAIL}`}>{BRAND_EMAIL}</a>.
                 </p>
               )}
 
@@ -243,14 +243,36 @@ export default function Contact() {
                 </p>
               )}
 
-              <button
-                type="submit"
-                className="btn btn-primary"
-                disabled={busy || !configured}
-                aria-describedby={formError ? formErrorId : undefined}
-              >
-                {busy ? "Envoi en cours…" : "Envoyer ma demande"}
-              </button>
+              {configured ? (
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={busy}
+                  aria-describedby={formError ? formErrorId : undefined}
+                >
+                  {busy ? "Envoi en cours…" : "Envoyer ma demande"}
+                </button>
+              ) : (
+                <a
+                  className="btn btn-primary"
+                  href={`mailto:${BRAND_EMAIL}?subject=${encodeURIComponent(
+                    `Contact ${BRAND_NAME} — ${name.trim() || "demande"}`,
+                  )}&body=${encodeURIComponent(
+                    [
+                      name.trim() && `Nom : ${name.trim()}`,
+                      email.trim() && `E-mail : ${email.trim()}`,
+                      phone.trim() && `Téléphone : ${phone.trim()}`,
+                      "",
+                      message.trim() || "(Décrivez votre besoin ici)",
+                      summary ? `\n—\nRécap aperçu :\n${summary}` : "",
+                    ]
+                      .filter(Boolean)
+                      .join("\n"),
+                  )}`}
+                >
+                  Ouvrir un e-mail
+                </a>
+              )}
             </form>
           )}
         </div>

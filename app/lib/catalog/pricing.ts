@@ -146,7 +146,7 @@ export function calculateQuote(catalog: PublicCatalog, selection: PricingSelecti
         label: featureId,
         kind: "skipped",
         amountCents: null,
-        reason: "Fonctionnalité inconnue",
+        reason: "Non disponible pour le moment",
       });
       continue;
     }
@@ -276,8 +276,8 @@ export function calculateQuote(catalog: PublicCatalog, selection: PricingSelecti
         amountCents: null,
         reason:
           feature.commercialKind === "included" && !hasSitesArtisansPrice(feature)
-            ? "Aucune règle de formule explicite — à associer en admin (non facturé)"
-            : "Fonctionnalité indisponible ou non commercialisable",
+            ? "Non proposé pour le moment"
+            : "Non commercialisable pour le moment",
       });
       continue;
     }

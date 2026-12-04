@@ -2,6 +2,9 @@ import { Link, useLoaderData } from "react-router";
 import { requireTrade } from "~/data/trades";
 import { tierLabels } from "~/data/offers";
 import type { OfferTier } from "~/data/types";
+import { demoFontLinks } from "~/lib/fonts";
+
+export const links = () => [...demoFontLinks];
 
 export const meta = ({ data }: { data?: { trade: { label: string } } }) => [
   { title: data ? `Démo ${data.trade.label} — Site AZ` : "Démo — Site AZ" },

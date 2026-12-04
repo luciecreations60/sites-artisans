@@ -31,6 +31,7 @@ import {
 import type { ConfiguratorState } from "~/lib/configurator/types";
 import { demoHrefFromConfig, UX_LABELS } from "~/lib/configurator/bridge";
 import { ensureClientLocalId } from "~/lib/commercial/buildPayload";
+import { OptimizedImage } from "~/components/OptimizedImage";
 import { ConfigurationRecap } from "./ConfigurationRecap";
 import { SitePreview } from "./SitePreview";
 import { PricePanel } from "./PricePanel";
@@ -60,6 +61,24 @@ function isSoonAvailable(
     return classifyOption(catalog, planId, feature.id).kind === "not_developed";
   }
   return feature.commercialKind === "not_developed" || feature.devStatus === "todo";
+}
+
+/** Masque les options non commercialisables (évite les libellés techniques côté prospect). */
+function isHiddenFromProspect(
+  feature: CatalogFeaturePublic,
+  catalog: PublicCatalog,
+  planId: OfferTier | null,
+): boolean {
+  if (isSoonAvailable(feature, catalog, planId)) return true;
+  if (!planId) {
+    return (
+      feature.commercialKind === "unavailable" ||
+      feature.commercialKind === "not_developed" ||
+      !feature.isAvailable
+    );
+  }
+  const kind = classifyOption(catalog, planId, feature.id).kind;
+  return kind === "unavailable" || kind === "unpriced" || kind === "not_developed";
 }
 
 function includedInPlanNames(catalog: PublicCatalog, featureId: string): string[] {
@@ -243,7 +262,7 @@ export function ConfiguratorApp() {
     if (av.kind === "study") return "Sur étude";
     if (av.kind === "not_developed") return "Bientôt disponible";
     if (av.kind === "unpriced" || av.kind === "unavailable") {
-      return av.reason ?? "Non commercialisable";
+      return "Non proposé pour le moment";
     }
     if (feature.setupPriceCents != null && feature.recurringPriceCents != null) {
       return `${optionSetupPriceLabel(feature.id, feature.setupPriceCents)} + ${centsToEuroLabel(feature.recurringPriceCents)}/mois`;
@@ -277,7 +296,7 @@ export function ConfiguratorApp() {
   if (!mounted || !catalog) {
     return (
       <div className="cfg-loading">
-        <p>Préparation de votre aperçu…</p>
+        <p>Préparation de votre studio…</p>
       </div>
     );
   }
@@ -292,11 +311,13 @@ export function ConfiguratorApp() {
   const recommendedFeatures = recommendedIds
     .map((id) => ({ id, feature: featureLookup(catalog, id) }))
     .filter((x) => x.feature)
-    .filter(({ feature }) => feature && !isSoonAvailable(feature, catalog, state.planId));
+    .filter(
+      ({ feature }) => feature && !isHiddenFromProspect(feature, catalog, state.planId),
+    );
 
   const otherFeatures = catalog.features
     .filter((f) => !recommendedIds.includes(f.id))
-    .filter((f) => !isSoonAvailable(f, catalog, state.planId))
+    .filter((f) => !isHiddenFromProspect(f, catalog, state.planId))
     .sort((a, b) => a.sortOrder - b.sortOrder);
 
   const includedForPlan = new Set(
@@ -323,7 +344,7 @@ export function ConfiguratorApp() {
   })();
 
   const renderFeature = (id: string, feature: CatalogFeaturePublic) => {
-    if (isSoonAvailable(feature, catalog, state.planId)) return null;
+    if (isHiddenFromProspect(feature, catalog, state.planId)) return null;
     const checked = state.desiredFeatureIds.includes(id);
     const included = includedForPlan.has(id);
     const av = state.planId ? classifyOption(catalog, state.planId, id) : null;
@@ -403,7 +424,15 @@ export function ConfiguratorApp() {
                       className={`cfg-trade-card${state.tradeSlug === slug ? " is-selected" : ""}`}
                       onClick={() => update({ tradeSlug: slug as TradeSlug })}
                     >
-                      <img src={t.hero.src} alt="" />
+                      <OptimizedImage
+                        src={t.hero.src}
+                        alt=""
+                        width={320}
+                        height={240}
+                        role="thumb"
+                        loading="lazy"
+                        fetchPriority="low"
+                      />
                       <strong>{t.label}</strong>
                     </button>
                   );

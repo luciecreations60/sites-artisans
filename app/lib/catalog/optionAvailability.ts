@@ -69,7 +69,7 @@ export function classifyOption(
       kind: "unavailable",
       selectable: false,
       planInclusion,
-      reason: "Fonctionnalité inconnue",
+      reason: "Non disponible pour le moment",
     };
   }
 
@@ -83,7 +83,7 @@ export function classifyOption(
       kind: "incompatible",
       selectable: false,
       planInclusion,
-      reason: `Indisponible avec la formule ${planId}`,
+      reason: "Indisponible avec cette formule",
     };
   }
 
@@ -94,7 +94,7 @@ export function classifyOption(
       kind: "unavailable",
       selectable: false,
       planInclusion,
-      reason: "Aucune règle de formule — à associer en admin catalogue",
+      reason: "Non proposé pour le moment",
     };
   }
 
@@ -104,7 +104,7 @@ export function classifyOption(
       kind: "not_developed",
       selectable: false,
       planInclusion,
-      reason: "Module non développé",
+      reason: "Bientôt disponible",
     };
   }
 

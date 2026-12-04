@@ -9,18 +9,14 @@ import {
 } from "react-router";
 import appStyles from "./app.css?url";
 import { BRAND_TITLE } from "~/lib/brand";
+import { criticalFontLinks } from "~/lib/fonts";
 import { publicUrl } from "~/lib/publicUrl";
 
 export const links = () => [
   { rel: "icon", href: publicUrl("favicon.png"), type: "image/png", sizes: "32x32" },
   { rel: "icon", href: publicUrl("favicon-48.png"), type: "image/png", sizes: "48x48" },
   { rel: "apple-touch-icon", href: publicUrl("brand/apple-touch-icon.png"), sizes: "180x180" },
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Bitter:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@400;500;600;700&display=swap",
-  },
+  ...criticalFontLinks,
   { rel: "stylesheet", href: appStyles },
 ];
 

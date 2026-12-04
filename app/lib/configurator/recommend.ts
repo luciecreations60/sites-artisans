@@ -137,7 +137,24 @@ export function recommendPlans(
 
   if (currentPlanId && currentPlanId !== best.planId) {
     const current = scenarios.find((s) => s.planId === currentPlanId);
-    if (current?.complete && current.creationTotalCents > best.creationTotalCents) {
+    const currentIdx = order.indexOf(currentPlanId);
+    const bestIdx = order.indexOf(best.planId);
+    const isDowngrade = bestIdx >= 0 && currentIdx >= 0 && bestIdx < currentIdx;
+    const currentIncluded = new Set(
+      catalog.planFeatures
+        .filter((l) => l.planId === currentPlanId && l.inclusion === "included")
+        .map((l) => l.featureId),
+    );
+    // Options vraiment choisies en plus de ce qu’inclut déjà la formule courante.
+    const desiresBeyondIncluded = desiredFeatureIds.filter((id) => !currentIncluded.has(id));
+    // Ne pas pousser une formule inférieure si l’utilisateur n’a pas d’option
+    // complémentaire à arbitrer — le choix de formule est alors volontaire.
+    const downgradeWithoutExtras = isDowngrade && desiresBeyondIncluded.length === 0;
+    if (
+      !downgradeWithoutExtras &&
+      current?.complete &&
+      current.creationTotalCents > best.creationTotalCents
+    ) {
       savingsVsCurrentCents = current.creationTotalCents - best.creationTotalCents;
       message = `Une formule pourrait mieux vous convenir. ${best.planName} couvre vos besoins sélectionnés et vous pourriez économiser ${centsToEuroLabel(savingsVsCurrentCents)} en la choisissant.`;
     }

@@ -109,6 +109,7 @@ export const plombier = buildTrade({
   ],
   estimator: {
     label: "Estimation dépannage",
+    quantityLabel: "Nombre d’interventions",
     options: [
       { id: "debouchage", label: "Débouchage simple", base: 120, unit: "€" },
       { id: "fuite", label: "Recherche de fuite", base: 180, unit: "€" },

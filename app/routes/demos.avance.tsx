@@ -1,10 +1,11 @@
 import { Link, useOutletContext } from "react-router";
+import { DemoModulesNote } from "~/components/DemoModulesNote";
+import { OptimizedImage } from "~/components/OptimizedImage";
 import type { TradeData } from "~/data/types";
 import { demoCopy } from "~/lib/demoCopy";
 import { artisanName, companyName } from "~/lib/personalize";
 import { useDemoHref } from "~/lib/useDemoPaths";
 import { useDemoModules } from "~/lib/templates/useDemoModules";
-import { DemoModulesNote } from "~/components/DemoModulesNote";
 
 /** Accueil Avancé — éditorial multipage, compositions enrichies. */
 export default function DemoAvanceHome() {
@@ -52,19 +53,37 @@ export default function DemoAvanceHome() {
           </div>
         </div>
         <div className="sg-hero__media">
-          <img src={trade.hero.src} alt={trade.hero.alt} loading="eager" />
-          <img
+          <OptimizedImage
+            src={trade.hero.src}
+            alt={trade.hero.alt}
+            loading="eager"
+            fetchPriority="high"
+            role="hero"
+            width={960}
+            height={720}
+          />
+          <OptimizedImage
             className="sg-hero__overlap"
             src={overlapImage.src}
             alt={overlapImage.alt}
             loading="lazy"
+            role="card"
+            width={480}
+            height={360}
           />
         </div>
       </section>
 
       <section className="sg-split">
         <div className="container sg-split__grid">
-          <img src={aboutImage.src} alt={aboutImage.alt} loading="lazy" />
+          <OptimizedImage
+            src={aboutImage.src}
+            alt={aboutImage.alt}
+            loading="lazy"
+            role="content"
+            width={800}
+            height={600}
+          />
           <div>
             <p className="sg-kicker">Savoir-faire</p>
             <h2>Une présentation plus complète de votre entreprise</h2>

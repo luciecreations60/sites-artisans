@@ -35,6 +35,8 @@ export function SiteBrand({
       width={markOnly ? 36 : 168}
       height={markOnly ? 36 : 52}
       loading="eager"
+      fetchPriority="high"
+      responsive={false}
     />
   );
 

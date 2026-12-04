@@ -1,4 +1,5 @@
 import { useEffect, useState, type CSSProperties } from "react";
+import { OptimizedImage } from "~/components/OptimizedImage";
 import type { OfferTier, TradeSlug } from "~/data/types";
 import { trades } from "~/data/trades";
 import { getFontPreset, getThemePreset } from "~/data/stylePresets";
@@ -146,7 +147,15 @@ export function SitePreview({
         {activePage === "accueil" && (
           <>
             <div className={`cfg-preview__hero${isPro ? " cfg-preview__hero--pro" : ""}`}>
-              <img src={heroSrc} alt="" />
+              <OptimizedImage
+                src={heroSrc}
+                alt=""
+                width={640}
+                height={400}
+                role="card"
+                loading="lazy"
+                fetchPriority="low"
+              />
               <div className="cfg-preview__hero-copy">
                 <p className="cfg-preview__eyebrow">{specialty}</p>
                 <h3 style={{ fontFamily: "var(--cfg-display)" }}>{company}</h3>

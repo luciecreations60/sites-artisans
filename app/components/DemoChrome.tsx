@@ -24,10 +24,17 @@ function isTradeSlug(value: string): value is TradeSlug {
   return (TRADE_SLUGS as string[]).includes(value);
 }
 
-function hasSavedConfiguration(): boolean {
+/** Vrai seulement si le studio a vraiment été utilisé (pas un simple parcours démo). */
+function hasStudioConfiguration(): boolean {
   try {
     const state = loadConfiguratorState();
-    return Boolean(state.tradeSlug && state.planId);
+    if (!state.tradeSlug || !state.planId) return false;
+    const profileTouched = Boolean(
+      state.profile.company?.trim() || state.profile.city?.trim(),
+    );
+    const hasOptions = state.desiredFeatureIds.length > 0;
+    const visitedStudio = Boolean(state.clientLocalId);
+    return visitedStudio || profileTouched || hasOptions;
   } catch {
     return false;
   }
@@ -36,7 +43,7 @@ function hasSavedConfiguration(): boolean {
 export function DemoChrome({ tradeLabel, tradeSlug, tier }: Props) {
   const location = useLocation();
   const prospect = useProspectDemo();
-  const showBackToConfig = !prospect && hasSavedConfiguration();
+  const showBackToConfig = !prospect && hasStudioConfiguration();
 
   const pathSlug = prospect ? prospect.demo.public_slug : tradeSlug;
   const basePrefix = prospect ? "/demo" : "/demos";
@@ -83,11 +90,6 @@ export function DemoChrome({ tradeLabel, tradeSlug, tier }: Props) {
                 }
                 className={t === tier ? "is-active" : undefined}
                 aria-current={t === tier ? "page" : undefined}
-                onClick={() => {
-                  if (!prospect && isTradeSlug(tradeSlug)) {
-                    persistDemoEntry(tradeSlug, t);
-                  }
-                }}
               >
                 {tierLabels[t]}
               </Link>

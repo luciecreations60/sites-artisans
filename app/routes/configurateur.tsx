@@ -1,4 +1,7 @@
 import { ConfiguratorApp } from "~/components/configurator/ConfiguratorApp";
+import { demoFontLinks } from "~/lib/fonts";
+
+export const links = () => [...demoFontLinks];
 
 export const meta = () => [
   { title: "Personnaliser mon site — Site AZ" },

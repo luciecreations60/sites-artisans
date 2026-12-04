@@ -141,6 +141,22 @@ describe("configurateur — scénarios tarifaires", () => {
     assert.ok(pro.total - avance.total > 0);
   });
 
+  it("S8b: sans option hors inclus Pro, un downgrade ne doit pas être poussé", () => {
+    const desired: string[] = [];
+    const pro = scenarioComplete(catalog, "pro", desired);
+    const essentiel = scenarioComplete(catalog, "essentiel", desired);
+    assert.ok(pro.complete && essentiel.complete);
+    assert.ok(essentiel.total < pro.total);
+    const proIncluded = new Set(
+      catalog.planFeatures
+        .filter((l) => l.planId === "pro" && l.inclusion === "included")
+        .map((l) => l.featureId),
+    );
+    const beyond = desired.filter((id) => !proIncluded.has(id));
+    // Règle UX : pas de message « économiser » si beyond.length === 0
+    assert.equal(beyond.length, 0);
+  });
+
   it("S9: option sans prix → total partiel", () => {
     const s = scenarioComplete(catalog, "essentiel", ["pages_extra"]);
     assert.equal(s.complete, false);

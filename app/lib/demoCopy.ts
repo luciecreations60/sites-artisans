@@ -154,7 +154,7 @@ export function demoCopy(trade: TradeData): DemoCopy {
     bookCta: "Demander un devis",
     beforeAfterCaption:
       "Exemple illustratif — comparaison avant / après (démonstration, pas un chantier réel).",
-    quantityLabel: "Surface ou quantité",
+    quantityLabel: "Nombre d’interventions",
     detailHint: "Surface, délai, précisions…",
     heroLead,
     placeLabel,
@@ -181,8 +181,9 @@ export function estimatorQuantityLabel(
   if (custom) return custom;
   const u = (unit ?? "").toLowerCase();
   if (u.includes("m²") || u.includes("m2")) return "Surface (m²)";
-  if (u === "€" || u.includes("forfait")) return demoCopy(trade).quantityLabel;
+  if (u === "€" || u.includes("forfait")) return "Nombre d’interventions";
   if (u.includes("h")) return "Durée (heures)";
+  if (u.includes("u") || u.includes("pièce") || u.includes("pce")) return "Quantité";
   if (u) return `Quantité (${unit})`;
   return demoCopy(trade).quantityLabel;
 }

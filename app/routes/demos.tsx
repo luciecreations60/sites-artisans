@@ -1,6 +1,9 @@
 import { Link } from "react-router";
 import { TradeExamplesGrid } from "~/components/TradeExamplesGrid";
 import { UX_LABELS } from "~/lib/configurator/bridge";
+import { demoFontLinks } from "~/lib/fonts";
+
+export const links = () => [...demoFontLinks];
 
 export const meta = () => [{ title: "Exemples — Site AZ" }];
 

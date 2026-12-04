@@ -1,6 +1,7 @@
 import { Link, useOutletContext } from "react-router";
 import { BeforeAfter, BeforeAfterPlaceholder } from "~/components/BeforeAfter";
 import { DemoModulesNote } from "~/components/DemoModulesNote";
+import { OptimizedImage } from "~/components/OptimizedImage";
 import type { TradeData } from "~/data/types";
 import { demoCopy } from "~/lib/demoCopy";
 import { artisanName, companyName } from "~/lib/personalize";
@@ -91,7 +92,14 @@ export default function DemoProHome() {
               </Link>
             </div>
           </div>
-          <img src={trade.atelier.src} alt={trade.atelier.alt} loading="lazy" />
+          <OptimizedImage
+            src={trade.atelier.src}
+            alt={trade.atelier.alt}
+            loading="lazy"
+            role="content"
+            width={800}
+            height={600}
+          />
         </div>
       </section>
 
@@ -108,7 +116,14 @@ export default function DemoProHome() {
                 to={`${basePath}/pro/realisations/${p.id}${q}`}
                 className={`r-showcase__card r-showcase__card--${i + 1}`}
               >
-                <img src={p.image.src} alt={p.image.alt} loading="lazy" />
+                <OptimizedImage
+                  src={p.image.src}
+                  alt={p.image.alt}
+                  loading="lazy"
+                  role="card"
+                  width={640}
+                  height={480}
+                />
                 <span>
                   <strong>{p.title}</strong>
                   <em>{p.location}</em>

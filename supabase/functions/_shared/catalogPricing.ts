@@ -147,7 +147,7 @@ export function calculateServerQuote(
         label: featureId,
         kind: "skipped",
         amountCents: null,
-        reason: "Fonctionnalité inconnue",
+        reason: "Non disponible pour le moment",
       });
       continue;
     }

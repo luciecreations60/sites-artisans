@@ -2,11 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { Outlet, useParams, useSearchParams } from "react-router";
 import { ErrorState, LoadingState } from "~/components/portal/PortalUi";
 import { AuthProvider, useAuth } from "~/lib/auth";
+import { demoFontLinks } from "~/lib/fonts";
 import { isAdminRole } from "~/lib/portal";
 import { ProspectDemoProvider } from "~/lib/ProspectDemoContext";
 import { normalizeOfferTiers } from "~/lib/prospectDemo";
 import type { ProspectDemo, PublicProspectDemo } from "~/lib/prospectDemo.types";
 import { getSupabase } from "~/lib/supabase";
+
+export const links = () => [...demoFontLinks];
 
 type LoadState =
   | { status: "loading" }

@@ -6,6 +6,7 @@ import { TradeTheme } from "~/components/TradeTheme";
 import type { TradeData } from "~/data/types";
 import { demoCopy } from "~/lib/demoCopy";
 import { applyTierMedia } from "~/lib/demoMedia";
+import { demoFontLinks } from "~/lib/fonts";
 import { artisanName, companyName } from "~/lib/personalize";
 import { DemoPhone } from "~/components/DemoPhone";
 import { useProspectDemo } from "~/lib/ProspectDemoContext";
@@ -13,6 +14,8 @@ import { demoTradeLoader, useResolveDemoTrade } from "~/lib/resolveDemoTrade";
 import { useAppliedTrade } from "~/lib/useAppliedTrade";
 import { useDemoHref, useDemoBasePath, useDemoSearch } from "~/lib/useDemoPaths";
 import { useDemoModules } from "~/lib/templates/useDemoModules";
+
+export const links = () => [...demoFontLinks];
 
 export function loader({ params }: { params: { trade?: string } }) {
   return demoTradeLoader(params);
@@ -74,7 +77,15 @@ export default function DemoEssentiel() {
             </div>
           </div>
           <div className="e-hero__media">
-            <OptimizedImage src={trade.hero.src} alt={trade.hero.alt} loading="eager" width={960} height={720} />
+            <OptimizedImage
+              src={trade.hero.src}
+              alt={trade.hero.alt}
+              loading="eager"
+              fetchPriority="high"
+              role="hero"
+              width={960}
+              height={720}
+            />
           </div>
         </section>
 
@@ -184,7 +195,7 @@ export default function DemoEssentiel() {
                 Voir à quoi ressemble la demande de devis (version Avancé)
               </Link>
               <Link to={configurateurHref} className="btn btn-ghost">
-                Revenir à mon aperçu
+                Personnaliser ce modèle
               </Link>
             </div>
           </div>
