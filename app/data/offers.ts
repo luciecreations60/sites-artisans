@@ -13,7 +13,7 @@ export const HOME_VALUE_PROP = {
   interim:
     "Choisissez votre métier, personnalisez votre futur site et découvrez nos offres en toute transparence.",
   final:
-    "Choisissez votre métier, personnalisez votre site et estimez votre tarif en direct. Le devis détaillé suit après échange.",
+    "Choisissez votre métier, voyez le rendu, et le prix de création s’affiche tout de suite.",
 } as const;
 
 export function homeValuePropLine(): string {
@@ -69,25 +69,25 @@ export const commercialNotes = {
 
 const HIGHLIGHTS: Record<OfferTier, string[]> = {
   essentiel: [
-    "Une page unique soignée",
-    "Coordonnées et formulaire de contact",
-    "Présentation de vos services",
-    "Quelques réalisations",
-    "Adapté mobile",
+    "Une page pour être appelé",
+    "Vos services et vos coordonnées en clair",
+    "Quelques réalisations en photos",
+    "Lisible sur le téléphone",
+    "Textes de base rédigés avec vous",
   ],
   avance: [
-    "Plusieurs pages (accueil, services, réalisations…)",
-    "Filtrage des projets par type",
-    "Demande de devis guidée",
-    "Zone d’intervention visible",
-    "Espace client pour le suivi de projet",
+    "Plusieurs pages pour présenter votre savoir-faire",
+    "Vos réalisations en photos",
+    "Une demande de devis pour vos clients",
+    "Votre zone d’intervention visible",
+    "Le suivi de la création dans votre espace",
   ],
   pro: [
-    "Design immersif et pages détaillées",
-    "Fiches projet avec photos avant / après",
-    "Estimateur indicatif en ligne",
-    "Formulaire de contact / demande de rendez-vous",
-    "Accompagnement contenu au lancement",
+    "Le détail de vos réalisations, avec avant / après",
+    "Un estimateur pour les gens qui comparent",
+    "Prise de contact ou demande de rendez-vous",
+    "Des textes qui racontent votre métier",
+    "Un site plus immersif",
   ],
 };
 
