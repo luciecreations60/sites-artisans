@@ -13,8 +13,8 @@ import { publicUrl } from "~/lib/publicUrl";
 
 /** Visuels métier existants (chemins réels sous public/img/). */
 const HERO_IMAGES = {
-  main: publicUrl("img/plombier/essentiel/01-hero.jpg"),
-  secondary: publicUrl("img/plombier/essentiel/02-about.jpg"),
+  main: publicUrl("img/boulanger/avance/01-hero.jpg"),
+  secondary: publicUrl("img/coiffure/essentiel/01-hero.jpg"),
 } as const;
 
 export const meta = () => [
@@ -152,7 +152,7 @@ export default function Home() {
           <h2 id="exemples-heading">Voyez ce que ça donne pour votre activité.</h2>
           <p className="lead section-lead">
             Un exemple fixe par métier et par formule. Ensuite, personnalisez votre site en direct
-            dans le studio : nom, ville, couleurs, options.
+            dans le configurateur : nom, ville, couleurs, options.
           </p>
           <TradeExamplesGrid />
           <div className="hero-actions" style={{ marginTop: "2rem", justifyContent: "center" }}>
@@ -243,7 +243,7 @@ export default function Home() {
                 key={plan.tier}
                 className={`offer-card${plan.tier === "avance" ? " offer-card--featured" : ""}`}
               >
-                {plan.tier === "avance" && <span className="offer-chip">Le plus choisi</span>}
+                {plan.tier === "avance" && <span className="offer-chip">Recommandée</span>}
                 <h3>{plan.name}</h3>
                 <p className="text-muted" style={{ margin: 0 }}>
                   {plan.tagline}

@@ -104,7 +104,7 @@ export function BeforeAfter({ before, after, illustrative = true, caption }: Pro
       <figcaption id={labelId} className="before-after__caption">
         {illustrative
           ? (caption ??
-            "Exemple illustratif — comparaison avant / après (démonstration, pas une réalisation réelle).")
+            "Exemple illustratif — photos avant / après à titre d’illustration.")
           : "Comparaison avant / après."}
       </figcaption>
     </figure>
@@ -115,10 +115,7 @@ export function BeforeAfter({ before, after, illustrative = true, caption }: Pro
 export function BeforeAfterPlaceholder() {
   return (
     <div className="before-after before-after--empty" role="status">
-      <p>
-        Module avant / après prêt — ajoutez une paire de photos cohérentes pour l’activer sur votre
-        site.
-      </p>
+      <p>Les photos avant / après de ce projet seront ajoutées prochainement.</p>
     </div>
   );
 }

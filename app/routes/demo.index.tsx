@@ -12,7 +12,7 @@ const blurbs: Record<OfferTier, string> = {
   pro: "Version premium avec estimateur et fiches projet.",
 };
 
-export const meta = () => [{ title: "Démo personnalisée — Site AZ" }];
+export const meta = () => [{ title: "Exemple personnalisé — Site AZ" }];
 
 export default function ProspectDemoHub() {
   const prospect = useProspectDemo();
@@ -46,7 +46,7 @@ export default function ProspectDemoHub() {
                 to={`/demo/${demo.public_slug}/${tier === "essentiel" ? "essentiel" : tier}${q}`}
                 className="btn btn-primary"
               >
-                Ouvrir la démo
+                Ouvrir l’exemple
               </Link>
             </article>
           ))}

@@ -107,4 +107,12 @@ export const boulanger = buildTrade({
       answer: "Livraison gratuite en centre-ville de Lille à partir de 80 € pour les professionnels.",
     },
   ],
+  estimator: {
+    label: "Estimation commande",
+    options: [
+      { id: "viennoiseries", label: "Plateau viennoiseries", base: 1.4, unit: "pièce" },
+      { id: "buffet", label: "Buffet petit-déjeuner", base: 8, unit: "personne" },
+      { id: "gateau", label: "Gâteau sur commande", base: 4.5, unit: "part" },
+    ],
+  },
 });

@@ -76,7 +76,7 @@ export default function EspaceClientActivation() {
     }
     const sb = getSupabase();
     if (!sb) {
-      setError("Supabase non configuré.");
+      setError("Service temporairement indisponible. Veuillez réessayer plus tard.");
       return;
     }
     setBusy(true);
@@ -109,7 +109,7 @@ export default function EspaceClientActivation() {
       <section className="section">
         <div className="container">
           <h1>Activation</h1>
-          <p className="text-muted">Configurez d’abord les variables Supabase (.env).</p>
+          <p className="text-muted">Le service d’activation est temporairement indisponible. Réessayez plus tard.</p>
         </div>
       </section>
     );

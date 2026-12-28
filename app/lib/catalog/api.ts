@@ -50,7 +50,7 @@ function isNetworkCatalogError(message: string | undefined): boolean {
 }
 
 const NETWORK_CATALOG_MESSAGE =
-  "Catalogue en ligne injoignable — simulation sur catalogue de secours (non contractuel).";
+  "Tarifs indicatifs — le devis définitif sera confirmé après échange.";
 
 function mapPlan(row: Record<string, unknown>): CatalogPlan {
   return {

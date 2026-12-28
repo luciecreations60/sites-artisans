@@ -68,7 +68,7 @@ export function ConfigurationRecap({
         </p>
         <p className="text-muted cfg-detail-recap__legal">
           Simulation commerciale — ce n’est pas un devis signé
-          {contractual ? "" : " · catalogue de secours (non contractuel)"}.
+          {contractual ? "" : " · simulation indicative (non contractuel)"}.
         </p>
       </header>
 

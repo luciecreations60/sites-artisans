@@ -133,7 +133,7 @@ function ProspectDemoLayoutInner() {
     return (
       <section className="section">
         <div className="container">
-          <LoadingState label="Chargement de la démo…" />
+          <LoadingState label="Chargement de l’exemple…" />
         </div>
       </section>
     );
@@ -143,7 +143,7 @@ function ProspectDemoLayoutInner() {
     return (
       <section className="section">
         <div className="container">
-          <ErrorState message="Cette démo n’est pas disponible." />
+          <ErrorState message="Cet exemple n’est pas disponible." />
         </div>
       </section>
     );

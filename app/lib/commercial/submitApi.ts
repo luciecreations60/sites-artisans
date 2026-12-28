@@ -8,7 +8,7 @@ export async function submitCommercialRequest(
     return {
       ok: false,
       error:
-        "Enregistrement en ligne indisponible (Supabase non configuré). Votre configuration locale est conservée.",
+        "Enregistrement temporairement indisponible. Votre configuration est bien conservée sur votre appareil.",
       code: "migration_pending",
     };
   }
@@ -16,7 +16,7 @@ export async function submitCommercialRequest(
   if (!sb) {
     return {
       ok: false,
-      error: "Client Supabase indisponible. Réessayez plus tard.",
+      error: "Enregistrement temporairement indisponible. Réessayez plus tard.",
       code: "migration_pending",
     };
   }

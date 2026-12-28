@@ -1,3 +1,4 @@
+import { useState, type FormEvent } from "react";
 import { useOutletContext } from "react-router";
 import type { TradeData } from "~/data/types";
 import { demoCopy } from "~/lib/demoCopy";
@@ -7,13 +8,21 @@ import { formatPhone } from "~/lib/format";
 export default function DemoProContact() {
   const { trade } = useOutletContext<{ trade: TradeData }>();
   const copy = demoCopy(trade);
+  const [status, setStatus] = useState<string | null>(null);
+
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatus(
+      "Ceci est un exemple : le rendez-vous n’a pas été enregistré. Sur votre site, la demande arrivera dans votre boîte mail.",
+    );
+  };
 
   return (
     <main className="section">
       <div className="container" style={{ maxWidth: "40rem" }}>
         <h1>{copy.contactCta}</h1>
         <p className="text-muted">
-          Formulaire type rendez-vous pour la formule Pro — démonstration sans envoi serveur.
+          Exemple de formulaire de rendez-vous. Aucun message n’est envoyé depuis cette page.
         </p>
         <p>
           <strong>{companyName(trade)}</strong>
@@ -24,13 +33,7 @@ export default function DemoProContact() {
             {formatPhone(trade.defaultPhone)}
           </a>
         </p>
-        <form
-          className="card"
-          onSubmit={(e) => {
-            e.preventDefault();
-            alert("Démonstration — rendez-vous non enregistré.");
-          }}
-        >
+        <form className="card" onSubmit={onSubmit}>
           <div className="form-field">
             <label htmlFor="motif">Motif</label>
             <select id="motif" name="motif" required defaultValue="">
@@ -53,8 +56,13 @@ export default function DemoProContact() {
             <textarea id="notes" name="notes" placeholder={copy.detailHint} />
           </div>
           <button type="submit" className="btn btn-primary">
-            Confirmer (démo)
+            Confirmer
           </button>
+          {status ? (
+            <p className="demo-form-status" role="status">
+              {status}
+            </p>
+          ) : null}
         </form>
       </div>
     </main>

@@ -35,7 +35,7 @@ export default function EspaceClientConnexion() {
       <section className="section">
         <div className="container">
           <h1>Connexion</h1>
-          <p className="text-muted">Configurez d’abord les variables Supabase (.env).</p>
+          <p className="text-muted">La connexion est temporairement indisponible. Réessayez plus tard.</p>
         </div>
       </section>
     );

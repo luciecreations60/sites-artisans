@@ -58,7 +58,7 @@ export function Estimator({ trade, demoMode = true, devisPath = "/pro/devis" }: 
       <h3>{estimator.label}</h3>
       <p className="text-muted" style={{ fontSize: "0.9375rem" }}>
         {demoMode
-          ? "Barème de démonstration fictif — non contractuel. Sur un site client, ces montants seront les vôtres."
+          ? "Barème d’exemple, non contractuel. Sur votre site, ces montants seront les vôtres."
           : "Montant indicatif — un devis précis nécessite souvent une visite ou des photos."}
       </p>
       <div className="grid grid-2 estimator__fields">

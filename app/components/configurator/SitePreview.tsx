@@ -241,7 +241,7 @@ export function SitePreview({
                 ))}
               </div>
               {isPro && show("gallery_before_after") && (
-                <p className="cfg-preview__badge">Module avant / après</p>
+                <p className="cfg-preview__badge">Avant / après</p>
               )}
             </section>
           </div>

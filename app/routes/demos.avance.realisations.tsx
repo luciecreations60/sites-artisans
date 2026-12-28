@@ -27,8 +27,8 @@ export default function DemoAvanceRealisations() {
       <div className="container">
         <h1>{copy.galleryHeading}</h1>
         <p className="text-muted">
-          Exemples illustratifs — {trade.projects.length} projets de démonstration. Les photos
-          seront remplacées par celles du client en production.
+          Exemples illustratifs — {trade.projects.length} projets. Sur votre site, ce seront vos
+          propres photos.
         </p>
         {modules.gallery_filtered ? (
           <div style={{ margin: "1rem 0" }} role="group" aria-label="Filtrer par thème">

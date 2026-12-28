@@ -85,7 +85,7 @@ export function Personalizer({ compact, variant = "default" }: Props) {
         </div>
         <p className="style-picker__hint">
           {themePresets.find((t) => t.id === profile.themeId)?.label ?? "Sauge"} — appliqué aux
-          démos
+          exemples
         </p>
       </div>
       <div style={{ gridColumn: "1 / -1" }}>

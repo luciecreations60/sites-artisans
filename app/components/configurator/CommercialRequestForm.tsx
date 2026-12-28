@@ -225,7 +225,7 @@ export function CommercialRequestForm({ catalog, catalogStatus, initialState }: 
             to={`/demos/${state.tradeSlug}/${state.planId}`}
             className="btn btn-ghost"
           >
-            Voir la démonstration
+            Voir l’exemple
           </Link>
         </div>
       </div>
@@ -241,7 +241,7 @@ export function CommercialRequestForm({ catalog, catalogStatus, initialState }: 
       <p className="text-muted">
         Métier, formule, options, couleurs et budget calculé sont déjà connus — pas de ressaisie.
         {catalogStatus !== "ready"
-          ? " Attention : le catalogue serveur n’est pas prêt ; l’enregistrement pourra être refusé."
+          ? " Les tarifs affichés sont indicatifs ; nous confirmerons votre devis définitif lors de notre échange."
           : ""}
       </p>
 

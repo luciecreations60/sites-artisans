@@ -86,7 +86,7 @@ export default function DemoEssentiel() {
                 <p className="e-about__name">
                   <strong>{artisanName(trade)}</strong>
                   <span>
-                    {trade.defaultCity} — démonstration illustrative
+                    {trade.defaultCity} — exemple de site
                   </span>
                 </p>
               </div>
@@ -123,7 +123,7 @@ export default function DemoEssentiel() {
           <section className="e-work" id="realisations">
             <h2>{copy.galleryHeading}</h2>
             <p className="text-muted e-section-intro">
-              Exemples illustratifs pour la démonstration — à remplacer par vos photos.
+              Exemples illustratifs — sur votre site, ce seront vos propres photos.
             </p>
             <div className="e-gallery">
               {trade.projects.slice(0, 3).map((p) => (
@@ -151,7 +151,7 @@ export default function DemoEssentiel() {
             <div className="container e-band__inner">
               <h2>Ils en parlent</h2>
               <p className="text-muted e-section-intro">
-                Témoignages d’exemple pour la démo — non attribués à de vrais clients.
+                Avis illustratifs — sur votre site, ce seront ceux de vos clients.
               </p>
               <div className="e-quotes">
                 {trade.testimonials.map((t) => (

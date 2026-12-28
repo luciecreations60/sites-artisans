@@ -13,7 +13,7 @@ export default function DemoProDevis() {
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus(
-      "Démonstration uniquement — aucun message n’a été envoyé. Sur un site client, ce formulaire sera relié à votre boîte mail ou à votre CRM.",
+      "Ceci est un exemple : aucun message n’a été envoyé. Sur votre site, la demande arrivera dans votre boîte mail.",
     );
   };
 
@@ -24,7 +24,7 @@ export default function DemoProDevis() {
         <div>
           <h1>Devis & estimation</h1>
           <p className="text-muted">
-            Estimateur des prestations de l’artisan (barème de démo fictif) — distinct du tarif de
+            Estimateur des prestations de l’artisan (barème d’exemple) — distinct du tarif de
             création du site Site AZ.
           </p>
           {modules.estimator ? (

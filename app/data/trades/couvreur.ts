@@ -107,4 +107,12 @@ export const couvreur = buildTrade({
       answer: "Souvent oui pour une réfection ; pour une réparation localisée, un nacelle ou échafaudage partiel suffit.",
     },
   ],
+  estimator: {
+    label: "Estimation toiture",
+    options: [
+      { id: "reparation", label: "Réparation localisée", base: 45, unit: "m²" },
+      { id: "refection", label: "Réfection tuiles", base: 85, unit: "m²" },
+      { id: "gouttieres", label: "Gouttières zinc", base: 45, unit: "ml" },
+    ],
+  },
 });
