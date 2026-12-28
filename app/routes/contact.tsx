@@ -100,7 +100,7 @@ export default function Contact() {
             </form>
           )}
           <p className="text-muted" style={{ marginTop: "1rem", fontSize: "0.875rem" }}>
-            Formulaire de démonstration — ouvre votre messagerie.{" "}
+            Le bouton ouvre votre messagerie pour m’écrire.{" "}
             <Link to="/">Retour à l’accueil</Link>
           </p>
         </div>

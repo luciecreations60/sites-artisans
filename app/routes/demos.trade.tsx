@@ -4,7 +4,7 @@ import { tierLabels } from "~/data/offers";
 import type { OfferTier } from "~/data/types";
 
 export const meta = ({ data }: { data?: { trade: { label: string } } }) => [
-  { title: data ? `Démo ${data.trade.label} — Site AZ` : "Démo — Site AZ" },
+  { title: data ? `Exemple ${data.trade.label} — Site AZ` : "Exemple — Site AZ" },
 ];
 
 export function loader({ params }: { params: { trade?: string } }) {
@@ -24,7 +24,7 @@ export default function DemoTradePicker() {
     <section className="section">
       <div className="container">
         <p>
-          <Link to="/demos">← Démos</Link>
+          <Link to="/demos">← Exemples</Link>
         </p>
         <h1>{trade.label} — choisir une formule</h1>
         <p className="text-muted">{trade.tagline}</p>
@@ -34,7 +34,7 @@ export default function DemoTradePicker() {
               <h2>{tierLabels[tier]}</h2>
               <p className="text-muted">{blurb}</p>
               <Link to={`/demos/${trade.slug}/${path}`} className="btn btn-primary">
-                Ouvrir la démo
+                Ouvrir l’exemple
               </Link>
             </article>
           ))}

@@ -94,7 +94,7 @@ export function classifyOption(
       kind: "unavailable",
       selectable: false,
       planInclusion,
-      reason: "Aucune règle de formule — à associer en admin catalogue",
+      reason: "Indisponible pour le moment",
     };
   }
 
@@ -104,7 +104,7 @@ export function classifyOption(
       kind: "not_developed",
       selectable: false,
       planInclusion,
-      reason: "Module non développé",
+      reason: "Bientôt disponible",
     };
   }
 
@@ -124,7 +124,7 @@ export function classifyOption(
       kind: "unavailable",
       selectable: false,
       planInclusion,
-      reason: "Indisponible commercialement",
+      reason: "Indisponible pour le moment",
     };
   }
 
@@ -160,7 +160,7 @@ export function classifyOption(
       kind: "unpriced",
       selectable: false,
       planInclusion,
-      reason: "Sans tarif validé",
+      reason: "Tarif à confirmer",
     };
   }
 
@@ -178,7 +178,7 @@ export function classifyOption(
     kind: "unpriced",
     selectable: false,
     planInclusion,
-    reason: "Non commercialisable pour le moment",
+    reason: "Indisponible pour le moment",
   };
 }
 

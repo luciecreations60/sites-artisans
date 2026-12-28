@@ -1291,6 +1291,37 @@ ul {
   gap: 0.55rem 1rem;
 }
 
+.demo-chrome__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.demo-chrome__btn {
+  padding: 0.28rem 0.7rem;
+  font-size: 0.8125rem;
+  color: #fff;
+  border-color: #ffffff55;
+}
+
+.demo-chrome__btn:hover {
+  color: #fff;
+  border-color: #ffffffaa;
+}
+
+.demo-chrome__back {
+  color: #fff;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  opacity: 0.9;
+}
+
+.demo-chrome__back:hover {
+  opacity: 1;
+}
+
 .demo-tier-switch {
   display: inline-flex;
   flex-wrap: wrap;
@@ -5208,6 +5239,12 @@ button.linkish {
   background: rgba(28, 34, 44, 0.92);
   color: #f4efe6;
   border-color: rgba(244, 239, 230, 0.28);
+}
+
+@media (max-width: 1024px) {
+  body:has(.cfg-preview-fab) .back-to-top {
+    bottom: calc(4.7rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 .form-required {

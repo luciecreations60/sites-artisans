@@ -23,7 +23,7 @@ export default function Offres() {
               key={plan.tier}
               className={`offer-card${plan.tier === "avance" ? " offer-card--featured" : ""}`}
             >
-              {plan.tier === "avance" && <span className="offer-chip">Le plus choisi</span>}
+              {plan.tier === "avance" && <span className="offer-chip">Recommandée</span>}
               <h2 style={{ fontSize: "1.75rem" }}>{plan.name}</h2>
               <p className="text-muted" style={{ margin: 0 }}>
                 {plan.tagline}

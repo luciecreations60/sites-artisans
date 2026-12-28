@@ -62,7 +62,7 @@ export function demoCopy(trade: TradeData): DemoCopy {
       quoteCta: "Demander un devis",
       bookCta: "Réserver",
       beforeAfterCaption:
-        "Exemple illustratif — comparaison avant / après (démonstration, pas une prestation réelle).",
+        "Exemple illustratif — photos avant / après à titre d’illustration.",
       quantityLabel: "Nombre de prestations",
       detailHint: "Soin souhaité, disponibilité, précisions…",
       heroLead,
@@ -90,7 +90,7 @@ export function demoCopy(trade: TradeData): DemoCopy {
       quoteCta: "Demander un devis",
       bookCta: "Commander",
       beforeAfterCaption:
-        "Exemple illustratif — comparaison avant / après (démonstration, pas une commande réelle).",
+        "Exemple illustratif — photos avant / après à titre d’illustration.",
       quantityLabel: "Quantité",
       detailHint: "Produit, quantité, date souhaitée…",
       heroLead,
@@ -119,7 +119,7 @@ export function demoCopy(trade: TradeData): DemoCopy {
       quoteCta: "Demander un devis",
       bookCta: "Prendre rendez-vous",
       beforeAfterCaption:
-        "Exemple illustratif — comparaison avant / après (démonstration, pas une intervention réelle).",
+        "Exemple illustratif — photos avant / après à titre d’illustration.",
       quantityLabel: "Quantité",
       detailHint: "Nature de la demande, délai, précisions…",
       heroLead,
@@ -153,14 +153,14 @@ export function demoCopy(trade: TradeData): DemoCopy {
     quoteCta: "Demander un devis",
     bookCta: "Demander un devis",
     beforeAfterCaption:
-      "Exemple illustratif — comparaison avant / après (démonstration, pas un chantier réel).",
+      "Exemple illustratif — photos avant / après à titre d’illustration.",
     quantityLabel: "Surface ou quantité",
     detailHint: "Surface, délai, précisions…",
     heroLead,
     placeLabel,
     areaTitle: "Zone d’intervention",
     areaText: (city) =>
-      `Intervention autour de ${city} et communes voisines — rayon adapté lors de la mise en production.`,
+      `Intervention autour de ${city} et communes voisines.`,
     contactTitle: "Parlons de votre projet",
     projectDetailCta: "Voir un projet en détail",
     servicesLead: (city) => `Intervention à ${city} et alentours.`,

@@ -36,7 +36,11 @@ function applyPackMedia(
     ...trade,
     hero: img(trade.slug, pack.hero, `${trade.label} — ${trade.specialty}`),
     atelier: img(trade.slug, pack.about, `${trade.label} — espace de travail`),
-    portrait: img(trade.slug, pack.about, `Portrait — ${trade.label.toLowerCase()}`),
+    portrait: img(
+      trade.slug,
+      pack.realisations[0] ?? pack.about,
+      trade.projects[0]?.title ?? `Réalisation — ${trade.label.toLowerCase()}`,
+    ),
     projects,
   };
 }

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useOutletContext } from "react-router";
-import { BeforeAfter, BeforeAfterPlaceholder } from "~/components/BeforeAfter";
+import { BeforeAfter } from "~/components/BeforeAfter";
 import { demoCopy } from "~/lib/demoCopy";
 import { DemoModulesNote } from "~/components/DemoModulesNote";
 import type { TradeData } from "~/data/types";
@@ -33,26 +33,19 @@ export default function DemoProRealisations() {
       <div className="container">
         <h1>{copy.galleryHeading}</h1>
         <p className="text-muted">
-          Galerie premium — exemples illustratifs. Chaque fiche détaillée est accessible en formule
-          Pro.
+          Exemples illustratifs. Chaque fiche détaillée est accessible en formule Pro.
         </p>
 
-        {modules.gallery_before_after ? (
+        {modules.gallery_before_after && baProject?.before && baProject.after ? (
           <section className="r-ba" style={{ paddingTop: "1.5rem" }}>
             <p className="r-label">Avant / après</p>
-            <h2 style={{ fontSize: "1.35rem" }}>
-              {baProject?.title ?? "Module prêt à personnaliser"}
-            </h2>
-            {baProject?.before && baProject.after ? (
-              <BeforeAfter
-                before={baProject.before}
-                after={baProject.after}
-                illustrative
-                caption={copy.beforeAfterCaption}
-              />
-            ) : (
-              <BeforeAfterPlaceholder />
-            )}
+            <h2 style={{ fontSize: "1.35rem" }}>{baProject.title}</h2>
+            <BeforeAfter
+              before={baProject.before}
+              after={baProject.after}
+              illustrative
+              caption={copy.beforeAfterCaption}
+            />
           </section>
         ) : null}
 

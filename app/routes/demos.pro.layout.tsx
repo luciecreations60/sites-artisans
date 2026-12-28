@@ -41,7 +41,7 @@ export default function DemoProLayout() {
       <DemoChrome tradeLabel={trade.label} tradeSlug={trade.slug} tier="pro" />
       <div className="container">
         <div className="r-topbar">{companyName(trade)}</div>
-        <nav className="demo-nav" aria-label="Navigation démo Pro">
+        <nav className="demo-nav" aria-label="Navigation de l’exemple Pro">
           {nav.map((item) => {
             const href = `${basePath}/${item.path}${q}`;
             const active =

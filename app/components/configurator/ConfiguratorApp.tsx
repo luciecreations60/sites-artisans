@@ -95,7 +95,7 @@ export function ConfiguratorApp() {
         setCatalog(getStaticPublicCatalog());
         setCatalogStatus("error");
         setCatalogMessage(
-          "Catalogue en ligne injoignable — simulation sur catalogue de secours (non contractuel).",
+          "Tarifs indicatifs — le devis définitif sera confirmé après échange.",
         );
       });
     return () => {
@@ -203,7 +203,7 @@ export function ConfiguratorApp() {
     if (av.kind === "study") return "Sur étude";
     if (av.kind === "not_developed") return "Bientôt disponible";
     if (av.kind === "unpriced" || av.kind === "unavailable") {
-      return av.reason ?? "Non commercialisable";
+      return "Indisponible pour le moment";
     }
     if (feature.setupPriceCents != null && feature.recurringPriceCents != null) {
       return `${optionSetupPriceLabel(feature.id, feature.setupPriceCents)} + ${centsToEuroLabel(feature.recurringPriceCents)}/mois`;
@@ -241,7 +241,7 @@ export function ConfiguratorApp() {
   if (!mounted || !catalog) {
     return (
       <div className="cfg-loading">
-        <p>Préparation de votre studio…</p>
+        <p>Préparation de votre configurateur…</p>
       </div>
     );
   }
@@ -511,8 +511,8 @@ export function ConfiguratorApp() {
               {catalogStatus !== "ready" && (
                 <p className="cfg-price__warn" role="status">
                   {catalogStatus === "migration_pending"
-                    ? "Catalogue de secours (STATIC) — les prix Supabase DEV ne s’appliquent pas tant que le catalogue n’est pas « ready »."
-                    : catalogMessage || "Catalogue non chargé depuis Supabase."}
+                    ? "Les tarifs affichés sont indicatifs pour le moment. Le devis définitif sera confirmé après échange."
+                    : catalogMessage || "Les tarifs n’ont pas pu être actualisés. Les montants restent indicatifs."}
                 </p>
               )}
               <ConfigurationRecap

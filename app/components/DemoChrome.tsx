@@ -53,7 +53,7 @@ export function DemoChrome({ tradeLabel, tradeSlug, tier }: Props) {
           <p style={{ margin: 0 }}>
             {prospect ? (
               <>
-                <Link to={`/demo/${pathSlug}${previewQ}`}>Démo personnalisée</Link>
+                <Link to={`/demo/${pathSlug}${previewQ}`}>Exemple personnalisé</Link>
                 {" · "}
                 {tierLabels[tier]} — {tradeLabel}
               </>
@@ -85,56 +85,35 @@ export function DemoChrome({ tradeLabel, tradeSlug, tier }: Props) {
             ))}
           </div>
         </div>
-        <p style={{ margin: 0, opacity: 0.85 }}>
+        <div className="demo-chrome__actions">
           {prospect ? (
-            "Démonstration personnalisée"
+            <p style={{ margin: 0, opacity: 0.85 }}>Exemple personnalisé</p>
           ) : (
             <>
-              Contenu illustratif ·{" "}
               <button
                 type="button"
-                className="btn btn-ghost"
-                style={{
-                  padding: "0.2rem 0.5rem",
-                  fontSize: "0.8125rem",
-                  color: "#fff",
-                  borderColor: "#ffffff55",
-                }}
+                className="btn btn-ghost demo-chrome__btn"
                 onClick={() => setShowPersonalizer((v) => !v)}
               >
-                {showPersonalizer ? "Masquer" : UX_LABELS.adjustPreview}
+                {showPersonalizer ? "Masquer les réglages" : UX_LABELS.adjustPreview}
               </button>
-              {" · "}
               <Link
                 to={configuratorHrefFromDemo(tradeSlug, tier)}
-                className="btn btn-ghost"
-                style={{
-                  padding: "0.2rem 0.5rem",
-                  fontSize: "0.8125rem",
-                  color: "#fff",
-                  borderColor: "#ffffff55",
-                }}
+                className="btn btn-ghost demo-chrome__btn"
                 onClick={onPersonalize}
               >
                 {UX_LABELS.personalizeModel}
               </Link>
-              {" · "}
               <Link
                 to={configuratorHrefFromDemo(tradeSlug, tier, { step: 5 })}
-                className="btn btn-ghost"
-                style={{
-                  padding: "0.2rem 0.5rem",
-                  fontSize: "0.8125rem",
-                  color: "#fff",
-                  borderColor: "#ffffff55",
-                }}
+                className="demo-chrome__back"
                 onClick={onPersonalize}
               >
                 {UX_LABELS.backToConfig}
               </Link>
             </>
           )}
-        </p>
+        </div>
       </div>
       {!prospect && showPersonalizer && (
         <div className="container" style={{ paddingBottom: "0.75rem" }}>

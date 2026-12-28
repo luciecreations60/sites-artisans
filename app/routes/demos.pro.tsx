@@ -1,5 +1,5 @@
 import { Link, useOutletContext } from "react-router";
-import { BeforeAfter, BeforeAfterPlaceholder } from "~/components/BeforeAfter";
+import { BeforeAfter } from "~/components/BeforeAfter";
 import { DemoModulesNote } from "~/components/DemoModulesNote";
 import type { TradeData } from "~/data/types";
 import { demoCopy } from "~/lib/demoCopy";
@@ -57,21 +57,17 @@ export default function DemoProHome() {
         </div>
       </section>
 
-      {modules.gallery_before_after && (
+      {modules.gallery_before_after && hasBa && featured?.before && featured?.after && (
         <section className="section section--tight r-ba">
           <div className="container">
             <p className="r-label">Avant / après</p>
-            <h2>{featured?.title ?? "Transformation"}</h2>
-            {hasBa && featured?.before && featured?.after ? (
-              <BeforeAfter
-                before={featured.before}
-                after={featured.after}
-                illustrative
-                caption={copy.beforeAfterCaption}
-              />
-            ) : (
-              <BeforeAfterPlaceholder />
-            )}
+            <h2>{featured.title}</h2>
+            <BeforeAfter
+              before={featured.before}
+              after={featured.after}
+              illustrative
+              caption={copy.beforeAfterCaption}
+            />
           </div>
         </section>
       )}
@@ -125,7 +121,7 @@ export default function DemoProHome() {
             <div>
               <p className="r-label">Outil métier</p>
               <h2>Estimateur indicatif</h2>
-              <p>Fourchette non contractuelle — barème de démonstration à personnaliser.</p>
+              <p>Fourchette non contractuelle — sur votre site, ces montants seront les vôtres.</p>
             </div>
             <Link to={devisHref} className="btn btn-primary">
               Essayer l’estimateur

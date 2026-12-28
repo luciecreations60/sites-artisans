@@ -24,7 +24,7 @@ export default function DemoAvanceDevis() {
     return (
       <main className="section">
         <div className="container">
-          <h1>Demande enregistrée (démo)</h1>
+          <h1>Exemple : demande non envoyée</h1>
           <p className="text-muted">
             Aucune donnée n’a été transmise. Sur votre site, ce formulaire enverrait un e-mail ou
             une notification.
@@ -130,7 +130,7 @@ export default function DemoAvanceDevis() {
               </button>
             )}
             <button type="submit" className="btn btn-primary">
-              {step < steps.length - 1 ? "Continuer" : "Envoyer (démo)"}
+              {step < steps.length - 1 ? "Continuer" : "Envoyer l’exemple"}
             </button>
           </div>
         </form>

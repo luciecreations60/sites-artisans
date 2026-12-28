@@ -62,9 +62,9 @@ export function PricePanel({
       {!verified && (
         <p className="cfg-price__warn" role="status">
           {catalogStatus === "migration_pending"
-            ? "Catalogue de secours — simulation uniquement, pas de devis contractuel."
+            ? "Tarifs indicatifs — le devis définitif sera confirmé après échange."
             : catalogMessage ||
-              "Catalogue non vérifié — les montants restent indicatifs."}
+              "Montants indicatifs — le devis définitif sera confirmé après échange."}
         </p>
       )}
       {!compact && (
@@ -188,7 +188,7 @@ export function PricePanel({
           <p className="cfg-price__footnote">
             {verified
               ? "Simulation indicative — un devis ferme nécessite une validation après échange."
-              : "Simulation sur catalogue de secours — aucun devis contractuel ne peut être validé ainsi."}
+              : "Tarifs indicatifs — le devis définitif sera confirmé après échange."}
           </p>
         </>
       )}

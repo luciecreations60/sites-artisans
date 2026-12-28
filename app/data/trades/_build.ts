@@ -93,8 +93,8 @@ export function buildTrade(seed: Seed): TradeData {
     ),
     portrait: img(
       seed.slug,
-      pack ? pack.about : "avance_2",
-      `Portrait artisan ${seed.label.toLowerCase()}`,
+      pack ? pack.realisations[0] ?? pack.about : "avance_3",
+      seed.projectTitles[0],
     ),
     about: seed.about,
     services: seed.services,

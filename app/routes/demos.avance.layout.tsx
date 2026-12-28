@@ -48,7 +48,7 @@ export default function DemoAvanceLayout() {
             {trade.defaultCity} · {trade.label}
           </p>
         </div>
-        <nav className="demo-nav" aria-label="Navigation démo">
+        <nav className="demo-nav" aria-label="Navigation de l’exemple">
           {nav.map((item) => {
             const href = `${basePath}/${item.path}${q}`;
             const active =

@@ -203,7 +203,7 @@ export function calculateQuote(catalog: PublicCatalog, selection: PricingSelecti
         label: feature.name,
         kind: "skipped",
         amountCents: null,
-        reason: "Non encore développée",
+        reason: "Bientôt disponible",
       });
       continue;
     }
@@ -235,7 +235,7 @@ export function calculateQuote(catalog: PublicCatalog, selection: PricingSelecti
         label: feature.name,
         kind: "skipped",
         amountCents: null,
-        reason: "Prix non défini — non commandable à 0 €",
+        reason: "Tarif à confirmer",
       });
       continue;
     }
@@ -247,7 +247,7 @@ export function calculateQuote(catalog: PublicCatalog, selection: PricingSelecti
           label: feature.name,
           kind: "skipped",
           amountCents: null,
-          reason: "Fonctionnalité indisponible ou non commercialisable",
+          reason: "Fonctionnalité indisponible pour le moment",
         });
         continue;
       }
@@ -276,8 +276,8 @@ export function calculateQuote(catalog: PublicCatalog, selection: PricingSelecti
         amountCents: null,
         reason:
           feature.commercialKind === "included" && !hasSitesArtisansPrice(feature)
-            ? "Aucune règle de formule explicite — à associer en admin (non facturé)"
-            : "Fonctionnalité indisponible ou non commercialisable",
+            ? "Inclus sans supplément pour le moment"
+            : "Fonctionnalité indisponible pour le moment",
       });
       continue;
     }
@@ -369,7 +369,7 @@ export function calculateQuote(catalog: PublicCatalog, selection: PricingSelecti
 
   if (catalog.source !== "supabase") {
     warnings.push(
-      "Catalogue de secours — simulation uniquement, pas de devis contractuel.",
+      "Tarifs indicatifs — le devis définitif sera confirmé après échange.",
     );
   } else {
     warnings.push(
@@ -460,6 +460,7 @@ export function quoteHasBlockingIssues(result: PricingResult): boolean {
     result.skipped.some(
       (s) =>
         s.kind === "study" ||
+        s.reason?.includes("Tarif à confirmer") ||
         s.reason?.includes("Prix non défini") ||
         s.reason?.includes("Aucun tarif") ||
         s.reason?.includes("chiffrage incomplet"),

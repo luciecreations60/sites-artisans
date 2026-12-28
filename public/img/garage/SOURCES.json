@@ -1,259 +1,261 @@
 {
-  "updatedAt": "2026-10-02T19:24:08.607Z",
+  "updatedAt": "2026-12-28T15:31:30.193371Z",
   "duplicateCheck": {
     "files": 28,
-    "uniqueHashes": 28
+    "uniqueHashes": 17
   },
   "images": [
-    {
-      "file": "garage/avance/01-hero.jpg",
-      "offer": "avance",
-      "role": "hero",
-      "origin": "local-kept",
-      "previousFile": "avance_1.jpg",
-      "bytes": 114773
-    },
-    {
-      "file": "garage/avance/02-about.jpg",
-      "offer": "avance",
-      "role": "about",
-      "origin": "local-kept",
-      "previousFile": "avance_2.jpg",
-      "bytes": 61142
-    },
     {
       "file": "garage/essentiel/01-hero.jpg",
       "offer": "essentiel",
       "role": "hero",
-      "origin": "Unsplash",
-      "unsplashId": "1492144534655-ae79c964c9d7",
-      "unsplashUrl": "https://unsplash.com/photos/1492144534655-ae79c964c9d7",
-      "bytes": 105254
+      "origin": "Pexels",
+      "pexelsId": "4116231",
+      "pexelsUrl": "https://www.pexels.com/photo/4116231/",
+      "bytes": 301777
     },
     {
       "file": "garage/essentiel/02-about.jpg",
       "offer": "essentiel",
       "role": "about",
-      "origin": "Unsplash",
-      "unsplashId": "1503376780353-7e6692767b70",
-      "unsplashUrl": "https://unsplash.com/photos/1503376780353-7e6692767b70",
-      "bytes": 236500
+      "origin": "Pexels",
+      "pexelsId": "34337558",
+      "pexelsUrl": "https://www.pexels.com/photo/34337558/",
+      "bytes": 311348
     },
     {
       "file": "garage/essentiel/03-realisation-revision-complete-citadine.jpg",
       "offer": "essentiel",
       "role": "realisation-revision-complete-citadine",
-      "origin": "Unsplash",
-      "unsplashId": "1494976388531-d1058494cdd8",
-      "unsplashUrl": "https://unsplash.com/photos/1494976388531-d1058494cdd8",
-      "bytes": 215455
+      "origin": "Pexels",
+      "pexelsId": "13065690",
+      "pexelsUrl": "https://www.pexels.com/photo/13065690/",
+      "bytes": 211134
     },
     {
       "file": "garage/essentiel/04-realisation-freins-avant-suv.jpg",
       "offer": "essentiel",
       "role": "realisation-freins-avant-suv",
-      "origin": "Unsplash",
-      "unsplashId": "1497366216548-37526070297c",
-      "unsplashUrl": "https://unsplash.com/photos/1497366216548-37526070297c",
-      "bytes": 206245
+      "origin": "Pexels",
+      "pexelsId": "30470930",
+      "pexelsUrl": "https://www.pexels.com/photo/30470930/",
+      "bytes": 174042
     },
     {
       "file": "garage/essentiel/05-realisation-distribution-diesel.jpg",
       "offer": "essentiel",
       "role": "realisation-distribution-diesel",
-      "origin": "Unsplash",
-      "unsplashId": "1493809842364-78817add7ffb",
-      "unsplashUrl": "https://unsplash.com/photos/1493809842364-78817add7ffb",
-      "bytes": 287385
+      "origin": "Pexels",
+      "pexelsId": "5121549",
+      "pexelsUrl": "https://www.pexels.com/photo/5121549/",
+      "bytes": 219385
+    },
+    {
+      "file": "garage/avance/01-hero.jpg",
+      "offer": "avance",
+      "role": "hero",
+      "origin": "Pexels",
+      "pexelsId": "8986119",
+      "pexelsUrl": "https://www.pexels.com/photo/8986119/",
+      "bytes": 255596
+    },
+    {
+      "file": "garage/avance/02-about.jpg",
+      "offer": "avance",
+      "role": "about",
+      "origin": "Pexels",
+      "pexelsId": "2244746",
+      "pexelsUrl": "https://www.pexels.com/photo/2244746/",
+      "bytes": 291689
     },
     {
       "file": "garage/avance/03-realisation-revision-complete-citadine.jpg",
       "offer": "avance",
       "role": "realisation-revision-complete-citadine",
-      "origin": "Unsplash",
-      "unsplashId": "1600585154340-be6161a56a0c",
-      "unsplashUrl": "https://unsplash.com/photos/1600585154340-be6161a56a0c",
-      "bytes": 441642
+      "origin": "Pexels",
+      "pexelsId": "13065690",
+      "pexelsUrl": "https://www.pexels.com/photo/13065690/",
+      "bytes": 211134
     },
     {
       "file": "garage/avance/04-realisation-freins-avant-suv.jpg",
       "offer": "avance",
       "role": "realisation-freins-avant-suv",
-      "origin": "Unsplash",
-      "unsplashId": "1524758631624-e2822e304c36",
-      "unsplashUrl": "https://unsplash.com/photos/1524758631624-e2822e304c36",
-      "bytes": 253069
+      "origin": "Pexels",
+      "pexelsId": "30470930",
+      "pexelsUrl": "https://www.pexels.com/photo/30470930/",
+      "bytes": 174042
     },
     {
       "file": "garage/avance/05-realisation-distribution-diesel.jpg",
       "offer": "avance",
       "role": "realisation-distribution-diesel",
-      "origin": "Unsplash",
-      "unsplashId": "1564013799919-ab600027ffc6",
-      "unsplashUrl": "https://unsplash.com/photos/1564013799919-ab600027ffc6",
-      "bytes": 485403
+      "origin": "Pexels",
+      "pexelsId": "5121549",
+      "pexelsUrl": "https://www.pexels.com/photo/5121549/",
+      "bytes": 219385
     },
     {
       "file": "garage/avance/06-realisation-climatisation-rechargee.jpg",
       "offer": "avance",
       "role": "realisation-climatisation-rechargee",
-      "origin": "Unsplash",
-      "unsplashId": "1618221195710-dd6b41faaea6",
-      "unsplashUrl": "https://unsplash.com/photos/1618221195710-dd6b41faaea6",
-      "bytes": 316503
+      "origin": "Pexels",
+      "pexelsId": "6471912",
+      "pexelsUrl": "https://www.pexels.com/photo/6471912/",
+      "bytes": 150213
     },
     {
       "file": "garage/avance/07-realisation-preparation-controle-technique.jpg",
       "offer": "avance",
       "role": "realisation-preparation-controle-technique",
-      "origin": "Unsplash",
-      "unsplashId": "1503387762-592deb58ef4e",
-      "unsplashUrl": "https://unsplash.com/photos/1503387762-592deb58ef4e",
-      "bytes": 165948
+      "origin": "Pexels",
+      "pexelsId": "4116198",
+      "pexelsUrl": "https://www.pexels.com/photo/4116198/",
+      "bytes": 249051
     },
     {
       "file": "garage/avance/08-realisation-embrayage-utilitaire.jpg",
       "offer": "avance",
       "role": "realisation-embrayage-utilitaire",
-      "origin": "Unsplash",
-      "unsplashId": "1512917774080-9991f1c4c750",
-      "unsplashUrl": "https://unsplash.com/photos/1512917774080-9991f1c4c750",
-      "bytes": 301452
+      "origin": "Pexels",
+      "pexelsId": "32152042",
+      "pexelsUrl": "https://www.pexels.com/photo/32152042/",
+      "bytes": 335955
     },
     {
       "file": "garage/pro/01-hero.jpg",
       "offer": "pro",
       "role": "hero",
-      "origin": "Unsplash",
-      "unsplashId": "1497215728101-856f4ea42174",
-      "unsplashUrl": "https://unsplash.com/photos/1497215728101-856f4ea42174",
-      "bytes": 291180
+      "origin": "Pexels",
+      "pexelsId": "39733229",
+      "pexelsUrl": "https://www.pexels.com/photo/39733229/",
+      "bytes": 277410
     },
     {
       "file": "garage/pro/02-about.jpg",
       "offer": "pro",
       "role": "about",
-      "origin": "Unsplash",
-      "unsplashId": "1497366754035-f200968a6e72",
-      "unsplashUrl": "https://unsplash.com/photos/1497366754035-f200968a6e72",
-      "bytes": 266442
+      "origin": "Pexels",
+      "pexelsId": "8985459",
+      "pexelsUrl": "https://www.pexels.com/photo/8985459/",
+      "bytes": 178710
     },
     {
       "file": "garage/pro/03-before-revision-complete-citadine.jpg",
       "offer": "pro",
       "role": "before-revision-complete-citadine",
-      "origin": "Unsplash",
-      "unsplashId": "1556909114-f6e7ad7d3136",
-      "unsplashUrl": "https://unsplash.com/photos/1556909114-f6e7ad7d3136",
-      "bytes": 233308
+      "origin": "Pexels",
+      "pexelsId": "2244746",
+      "pexelsUrl": "https://www.pexels.com/photo/2244746/",
+      "bytes": 291689
     },
     {
       "file": "garage/pro/04-after-revision-complete-citadine.jpg",
       "offer": "pro",
       "role": "after-revision-complete-citadine",
-      "origin": "Unsplash",
-      "unsplashId": "1600607687939-ce8a6c25118c",
-      "unsplashUrl": "https://unsplash.com/photos/1600607687939-ce8a6c25118c",
-      "bytes": 328818
+      "origin": "Pexels",
+      "pexelsId": "8986119",
+      "pexelsUrl": "https://www.pexels.com/photo/8986119/",
+      "bytes": 255596
     },
     {
       "file": "garage/pro/05-realisation-revision-complete-citadine.jpg",
       "offer": "pro",
       "role": "realisation-revision-complete-citadine",
-      "origin": "Unsplash",
-      "unsplashId": "1584622650111-993a426fbf0a",
-      "unsplashUrl": "https://unsplash.com/photos/1584622650111-993a426fbf0a",
-      "bytes": 246353
+      "origin": "Pexels",
+      "pexelsId": "13065690",
+      "pexelsUrl": "https://www.pexels.com/photo/13065690/",
+      "bytes": 211134
     },
     {
       "file": "garage/pro/06-realisation-freins-avant-suv.jpg",
       "offer": "pro",
       "role": "realisation-freins-avant-suv",
-      "origin": "Unsplash",
-      "unsplashId": "1507652313519-d4e9174996dd",
-      "unsplashUrl": "https://unsplash.com/photos/1507652313519-d4e9174996dd",
-      "bytes": 432482
+      "origin": "Pexels",
+      "pexelsId": "30470930",
+      "pexelsUrl": "https://www.pexels.com/photo/30470930/",
+      "bytes": 174042
     },
     {
       "file": "garage/pro/07-realisation-distribution-diesel.jpg",
       "offer": "pro",
       "role": "realisation-distribution-diesel",
-      "origin": "Unsplash",
-      "unsplashId": "1552321554-5fefe8c9ef14",
-      "unsplashUrl": "https://unsplash.com/photos/1552321554-5fefe8c9ef14",
-      "bytes": 497117
+      "origin": "Pexels",
+      "pexelsId": "5121549",
+      "pexelsUrl": "https://www.pexels.com/photo/5121549/",
+      "bytes": 219385
     },
     {
       "file": "garage/pro/08-realisation-climatisation-rechargee.jpg",
       "offer": "pro",
       "role": "realisation-climatisation-rechargee",
-      "origin": "Unsplash",
-      "unsplashId": "1620626011761-996317b8d101",
-      "unsplashUrl": "https://unsplash.com/photos/1620626011761-996317b8d101",
-      "bytes": 154473
+      "origin": "Pexels",
+      "pexelsId": "6471912",
+      "pexelsUrl": "https://www.pexels.com/photo/6471912/",
+      "bytes": 150213
     },
     {
       "file": "garage/pro/09-realisation-preparation-controle-technique.jpg",
       "offer": "pro",
       "role": "realisation-preparation-controle-technique",
-      "origin": "Unsplash",
-      "unsplashId": "1541888946425-d81bb19240f5",
-      "unsplashUrl": "https://unsplash.com/photos/1541888946425-d81bb19240f5",
-      "bytes": 571363
+      "origin": "Pexels",
+      "pexelsId": "4116198",
+      "pexelsUrl": "https://www.pexels.com/photo/4116198/",
+      "bytes": 249051
     },
     {
       "file": "garage/pro/10-realisation-embrayage-utilitaire.jpg",
       "offer": "pro",
       "role": "realisation-embrayage-utilitaire",
-      "origin": "Unsplash",
-      "unsplashId": "1570129477492-45c003edd2be",
-      "unsplashUrl": "https://unsplash.com/photos/1570129477492-45c003edd2be",
-      "bytes": 568750
+      "origin": "Pexels",
+      "pexelsId": "32152042",
+      "pexelsUrl": "https://www.pexels.com/photo/32152042/",
+      "bytes": 335955
     },
     {
       "file": "garage/pro/11-service-revision-et-vidange.jpg",
       "offer": "pro",
       "role": "service-revision-et-vidange",
-      "origin": "Unsplash",
-      "unsplashId": "1449844908441-8829872d2607",
-      "unsplashUrl": "https://unsplash.com/photos/1449844908441-8829872d2607",
-      "bytes": 454606
+      "origin": "Pexels",
+      "pexelsId": "41253528",
+      "pexelsUrl": "https://www.pexels.com/photo/41253528/",
+      "bytes": 187015
     },
     {
       "file": "garage/pro/12-service-freinage.jpg",
       "offer": "pro",
       "role": "service-freinage",
-      "origin": "Unsplash",
-      "unsplashId": "1504307651254-35680f356dfd",
-      "unsplashUrl": "https://unsplash.com/photos/1504307651254-35680f356dfd",
-      "bytes": 486564
+      "origin": "Pexels",
+      "pexelsId": "4022545",
+      "pexelsUrl": "https://www.pexels.com/photo/4022545/",
+      "bytes": 207508
     },
     {
       "file": "garage/pro/13-service-distribution-et-embrayage.jpg",
       "offer": "pro",
       "role": "service-distribution-et-embrayage",
-      "origin": "Unsplash",
-      "unsplashId": "1605276374104-dee2a0ed3cd6",
-      "unsplashUrl": "https://unsplash.com/photos/1605276374104-dee2a0ed3cd6",
-      "bytes": 483175
+      "origin": "Pexels",
+      "pexelsId": "7564872",
+      "pexelsUrl": "https://www.pexels.com/photo/7564872/",
+      "bytes": 248294
     },
     {
       "file": "garage/pro/14-service-diagnostic-electronique.jpg",
       "offer": "pro",
       "role": "service-diagnostic-electronique",
-      "origin": "Unsplash",
-      "unsplashId": "1562259949-e8e7689d7828",
-      "unsplashUrl": "https://unsplash.com/photos/1562259949-e8e7689d7828",
-      "bytes": 318746
+      "origin": "Pexels",
+      "pexelsId": "12271948",
+      "pexelsUrl": "https://www.pexels.com/photo/12271948/",
+      "bytes": 128451
     },
     {
       "file": "garage/pro/15-service-pneumatiques.jpg",
       "offer": "pro",
       "role": "service-pneumatiques",
-      "origin": "Unsplash",
-      "unsplashId": "1513364776144-60967b0f800f",
-      "unsplashUrl": "https://unsplash.com/photos/1513364776144-60967b0f800f",
-      "bytes": 234010
+      "origin": "Pexels",
+      "pexelsId": "3806249",
+      "pexelsUrl": "https://www.pexels.com/photo/3806249/",
+      "bytes": 178577
     }
   ]
 }

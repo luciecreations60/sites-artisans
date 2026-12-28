@@ -1,6 +1,8 @@
 import { Link } from "react-router";
 import { sortedTradeSlugs, trades } from "~/data/trades";
+import { getTradeMedia } from "~/data/trades/media";
 import { tierLabels } from "~/data/offers";
+import { publicUrl } from "~/lib/publicUrl";
 
 type Props = {
   /** Limite le nombre de métiers affichés (accueil). */
@@ -14,6 +16,10 @@ export function TradeExamplesGrid({ limit }: Props) {
     <div className="grid grid-3">
       {slugs.map((slug) => {
         const trade = trades[slug];
+        const essentielHero = getTradeMedia(slug)?.essentiel.hero;
+        const previewSrc = essentielHero
+          ? publicUrl(`img/${slug}/${essentielHero}`)
+          : trade.hero.src;
         return (
           <article key={slug} className="demo-card demo-card--trade">
             <Link
@@ -21,7 +27,7 @@ export function TradeExamplesGrid({ limit }: Props) {
               className="demo-card__preview"
               aria-label={`Voir un exemple de site ${trade.label}`}
             >
-              <img src={trade.hero.src} alt="" />
+              <img src={previewSrc} alt="" />
               <span className="demo-card__cta-overlay">Voir l’exemple</span>
             </Link>
             <div className="demo-card__body">
