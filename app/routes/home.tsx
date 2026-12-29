@@ -1,12 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { TradeExamplesGrid } from "~/components/TradeExamplesGrid";
-import {
-  commercialNotes,
-  formatSetupPrice,
-  homeValuePropLine,
-  offerPlans,
-} from "~/data/offers";
+import { formatSetupPrice, homeValuePropLine, offerPlans } from "~/data/offers";
 import { BRAND_NAME } from "~/lib/brand";
 import { UX_LABELS } from "~/lib/configurator/bridge";
 import { publicUrl } from "~/lib/publicUrl";
@@ -18,43 +13,21 @@ const HERO_IMAGES = {
 } as const;
 
 export const meta = () => [
-  { title: `${BRAND_NAME} — Sites simples pour artisans` },
-];
-
-const problems = [
-  "Un site ancien… ou pas de site du tout",
-  "Une présence limitée sur les réseaux sociaux",
-  "Introuvable sur Google",
-  "De belles réalisations qui restent dans le téléphone",
-  "Des informations que vos clients ne trouvent pas",
-  "Un site illisible sur mobile",
-];
-
-const solutions = [
-  { title: "Professionnel", text: "Une image à la hauteur de votre savoir-faire." },
-  { title: "Lisible sur téléphone", text: "Là où vos clients vous cherchent vraiment." },
-  { title: "Clair", text: "Services, réalisations, coordonnées : tout se trouve vite." },
-  { title: "Rapide", text: "Un site qui s’affiche vite, même avec une connexion moyenne." },
-  { title: "À votre image", text: "Pas de modèle générique : un site qui ressemble à votre entreprise." },
-  { title: "Pensé pour le contact", text: "Appel, message ou devis : vos clients savent quoi faire." },
+  { title: `${BRAND_NAME} — Soyez trouvé, montrez votre travail` },
 ];
 
 const journey = [
   {
-    title: "Personnalisez votre futur site",
-    text: "Choisissez votre métier et votre formule, ajustez nom, ville et style. L’aperçu évolue tout de suite.",
+    title: "Vous voyez votre futur site",
+    text: "Vous choisissez votre métier, votre formule, votre nom et votre ville. L’aperçu change tout de suite.",
   },
   {
-    title: "Échangeons sur votre projet",
-    text: "Nous validons ensemble les derniers détails et les prestations sélectionnées.",
+    title: "Je crée le site avec vous",
+    text: "On échange sur vos photos, vos textes et votre zone. Vous suivez l’avancement sans devenir webmaster.",
   },
   {
-    title: "Suivez la création",
-    text: "Votre site est adapté, puis vous pouvez le consulter et demander les ajustements prévus dans votre formule.",
-  },
-  {
-    title: "Votre site est en ligne",
-    text: "Je vous accompagne dans sa publication sur l’hébergement que vous avez choisi.",
+    title: "Vos clients peuvent vous joindre",
+    text: "Je vous aide à publier le site chez l’hébergeur que vous avez choisi. Vos clients peuvent alors vous appeler.",
   },
 ];
 
@@ -81,23 +54,20 @@ export default function Home() {
         <div className="marketing-hero__bg" aria-hidden />
         <div className="container marketing-hero__grid hero-fade">
           <div className="marketing-hero__copy">
-            <p className="eyebrow">Création de sites — artisans & petites entreprises</p>
-            <h1>Votre savoir-faire mérite d’être visible.</h1>
+            <p className="eyebrow">Sites internet pour artisans</p>
+            <h1>Soyez trouvé. Montrez votre travail. Soyez appelé.</h1>
             <p className="hero-subtitle">
-              Vous êtes excellent dans votre métier. Votre site internet doit l’être aussi.
-            </p>
-            <p className="lead marketing-hero__lead">
-              Créez un site professionnel qui vous ressemble, mettez en valeur vos réalisations et
-              permettez à vos futurs clients de vous contacter facilement.
+              Quand quelqu’un cherche votre métier et votre ville, votre site répond : ce que vous
+              faites, où vous intervenez, et comment vous joindre.
             </p>
             <p className="hero-value-prop">{valueProp}</p>
             <div className="hero-actions">
               <Link to="/configurateur" className="btn btn-primary">
                 Personnaliser mon futur site
               </Link>
-              <Link to="/offres" className="btn btn-outline">
-                Découvrir les offres
-              </Link>
+              <a href="#personnaliser" className="btn btn-outline">
+                Voir un exemple de mon métier
+              </a>
             </div>
           </div>
           <div className="marketing-hero__media" aria-hidden>
@@ -127,34 +97,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--tight trust-band" aria-labelledby="trust-heading">
-        <div className="container">
-          <p className="eyebrow">Accompagnement</p>
-          <h2 id="trust-heading">Un suivi simple, pensé pour votre quotidien.</h2>
-          <p className="lead section-lead">
-            L’objectif : un site qui vous aide à être contacté, sans vous transformer en
-            webmaster.
-          </p>
-          <div className="trust-grid">
-            {trustPoints.map((item) => (
-              <article key={item.title} className="trust-card">
-                <h3>{item.title}</h3>
-                <p className="text-muted">{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="section" id="personnaliser" aria-labelledby="exemples-heading">
         <div className="container">
           <p className="eyebrow">Exemples par métier</p>
           <h2 id="exemples-heading">Voyez ce que ça donne pour votre activité.</h2>
           <p className="lead section-lead">
-            Un exemple fixe par métier et par formule. Ensuite, personnalisez votre site en direct
-            dans le configurateur : nom, ville, couleurs, options.
+            Choisissez votre métier. Vous verrez un exemple, puis vous pourrez y mettre votre nom
+            et votre ville.
           </p>
           <TradeExamplesGrid />
+          <p className="text-muted" style={{ marginTop: "1.25rem" }}>
+            Votre métier n’est pas dans la liste ?{" "}
+            <Link to="/contact">Écrivez-moi, je l’adapte.</Link>
+          </p>
           <div className="hero-actions" style={{ marginTop: "2rem", justifyContent: "center" }}>
             <Link to="/configurateur" className="btn btn-primary">
               {UX_LABELS.personalizeMine}
@@ -166,76 +121,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="band-dark">
-        <div className="container">
-          <p className="eyebrow eyebrow--light">Le constat</p>
-          <h2>Ça vous parle ?</h2>
-          <p className="text-muted section-lead">
-            Beaucoup d’artisans font très bien leur métier — mais leur présence en ligne ne le
-            montre pas.
-          </p>
-          <div className="problem-grid">
-            {problems.map((item) => (
-              <div key={item} className="problem-card">
-                {item}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="container">
-          <div className="solution-panel">
-            <p className="eyebrow">La solution</p>
-            <h2>Un site à votre image, sans vous compliquer la vie.</h2>
-            <p className="text-muted section-lead">
-              Des sites pensés pour votre métier et pour vos clients : clairs, rassurants, et
-              faciles à utiliser au quotidien.
-            </p>
-            <div className="solution-grid">
-              {solutions.map((item) => (
-                <div key={item.title}>
-                  <h3>{item.title}</h3>
-                  <p className="text-muted" style={{ margin: 0 }}>
-                    {item.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section journey-section" aria-labelledby="journey-heading">
-        <div className="container">
-          <p className="eyebrow">Le parcours</p>
-          <h2 id="journey-heading">Quatre étapes, du premier aperçu à la mise en ligne.</h2>
-          <p className="lead section-lead">
-            Vous avancez à votre rythme : personnalisation, échange, création, puis publication
-            sur l’hébergement que vous avez choisi.
-          </p>
-          <ol className="journey-grid">
-            {journey.map((step, index) => (
-              <li key={step.title} className="journey-card">
-                <span className="journey-card__num" aria-hidden>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3>{step.title}</h3>
-                <p className="text-muted">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       <section className="section" id="offres" style={{ background: "var(--surface)" }}>
         <div className="container">
           <p className="eyebrow">Les offres</p>
-          <h2>Trois formules de création, une même exigence.</h2>
+          <h2>Trois prix de création. Vous choisissez jusqu’où aller.</h2>
           <p className="text-muted section-lead">
-            {commercialNotes.setupOnly} L’hébergement n’est pas inclus ; la maintenance reste
-            facultative.
+            Le montant affiché est le prix de création. Le devis détaillé suit après un échange.
           </p>
           <div className="grid grid-3 offer-grid">
             {offerPlans.map((plan) => (
@@ -267,7 +158,9 @@ export default function Home() {
             ))}
           </div>
           <p className="commercial-footnote text-muted">
-            {commercialNotes.hosting} {commercialNotes.maintenance}
+            L’hébergement et le nom de domaine restent chez votre fournisseur : je vous aide à
+            les brancher. La maintenance est facultative.{" "}
+            <Link to="/offres">Voir le détail des frais →</Link>
           </p>
           <div className="hero-actions">
             <Link to="/offres" className="btn btn-outline">
@@ -276,6 +169,42 @@ export default function Home() {
             <Link to="/comparatif" className="btn btn-ghost">
               Comparer les formules
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section journey-section" aria-labelledby="journey-heading">
+        <div className="container">
+          <p className="eyebrow">Le parcours</p>
+          <h2 id="journey-heading">Trois étapes, du premier aperçu aux premiers appels.</h2>
+          <p className="lead section-lead">
+            Vous avancez à votre rythme. Je m’occupe de la technique.
+          </p>
+          <ol className="journey-grid">
+            {journey.map((step, index) => (
+              <li key={step.title} className="journey-card">
+                <span className="journey-card__num" aria-hidden>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3>{step.title}</h3>
+                <p className="text-muted">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section section--tight trust-band" aria-labelledby="trust-heading">
+        <div className="container">
+          <p className="eyebrow">Accompagnement</p>
+          <h2 id="trust-heading">Vous n’avez pas à devenir webmaster.</h2>
+          <div className="trust-grid">
+            {trustPoints.map((item) => (
+              <article key={item.title} className="trust-card">
+                <h3>{item.title}</h3>
+                <p className="text-muted">{item.text}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
