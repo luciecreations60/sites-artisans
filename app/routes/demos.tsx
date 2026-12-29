@@ -39,6 +39,8 @@ export default function Demos() {
               alt="Plateau de création Lucie Créations"
               width={900}
               height={700}
+              loading="lazy"
+              decoding="async"
             />
             <img
               className="real-work__photo-side"
@@ -46,6 +48,8 @@ export default function Demos() {
               alt="Bracelet labradorite et pierre de lune"
               width={600}
               height={600}
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <div>

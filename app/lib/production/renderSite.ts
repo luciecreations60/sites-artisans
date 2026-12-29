@@ -93,7 +93,7 @@ export function renderSiteHtml(cfg: SiteBuildConfig): { files: Record<string, st
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 body {
   margin: 0;
   font-family: var(--body);

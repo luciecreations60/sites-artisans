@@ -18,7 +18,7 @@ export function TradeExamplesGrid({ limit }: Props) {
         const trade = trades[slug];
         const essentielHero = getTradeMedia(slug)?.essentiel.hero;
         const previewSrc = essentielHero
-          ? publicUrl(`img/${slug}/${essentielHero}`)
+          ? publicUrl(`img/${slug}/essentiel/01-hero-card.jpg`)
           : trade.hero.src;
         return (
           <article key={slug} className="demo-card demo-card--trade">
@@ -27,7 +27,7 @@ export function TradeExamplesGrid({ limit }: Props) {
               className="demo-card__preview"
               aria-label={`Voir un exemple de site ${trade.label}`}
             >
-              <img src={previewSrc} alt="" />
+              <img src={previewSrc} alt="" width={640} height={400} loading="lazy" decoding="async" />
               <span className="demo-card__cta-overlay">Voir l’exemple</span>
             </Link>
             <div className="demo-card__body">

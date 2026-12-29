@@ -81,6 +81,8 @@ export default function Home() {
                   alt=""
                   width={720}
                   height={900}
+                  decoding="async"
+                  fetchPriority="high"
                   onError={() => setMainBroken(true)}
                 />
                 <img
@@ -89,6 +91,7 @@ export default function Home() {
                   alt=""
                   width={480}
                   height={384}
+                  decoding="async"
                   onError={() => setSecondaryBroken(true)}
                 />
               </>
@@ -130,6 +133,8 @@ export default function Home() {
               alt="Bracelets Lucie Créations présentés à l’atelier"
               width={900}
               height={900}
+              loading="lazy"
+              decoding="async"
             />
             <img
               className="real-work__photo-side"
@@ -137,6 +142,8 @@ export default function Home() {
               alt="Bracelet 7 chakras Lucie Créations"
               width={600}
               height={600}
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <div>

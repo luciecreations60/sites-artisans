@@ -77,7 +77,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   /* Ancres visibles sous la barre sticky */
   scroll-padding-top: calc(var(--header-h) + 16px);
 }
@@ -437,8 +437,7 @@ ul {
   height: var(--header-h);
   display: flex;
   align-items: center;
-  background: rgba(245, 243, 239, 0.9);
-  backdrop-filter: blur(14px);
+  background: #f5f3ef;
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s ease;
 }
@@ -5184,8 +5183,7 @@ button.linkish {
   z-index: 20;
   margin-top: 1.5rem;
   padding: 0.85rem 0;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--paper);
   border-top: 1px solid var(--line);
 }
 
@@ -5285,14 +5283,13 @@ button.linkish {
   padding: 0.55rem 0.85rem;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--ink, #1a2430) 18%, transparent);
-  background: color-mix(in srgb, var(--paper, #fff) 92%, transparent);
+  background: var(--paper, #fff);
   color: var(--ink, #1a2430);
   box-shadow: 0 8px 24px rgba(18, 24, 32, 0.14);
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
-  backdrop-filter: blur(8px);
 }
 
 .back-to-top:hover {
