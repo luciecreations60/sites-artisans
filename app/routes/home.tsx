@@ -81,6 +81,8 @@ export default function Home() {
                   alt=""
                   width={720}
                   height={900}
+                  decoding="async"
+                  fetchPriority="high"
                   onError={() => setMainBroken(true)}
                 />
                 <img
@@ -89,6 +91,7 @@ export default function Home() {
                   alt=""
                   width={480}
                   height={384}
+                  decoding="async"
                   onError={() => setSecondaryBroken(true)}
                 />
               </>
@@ -117,6 +120,58 @@ export default function Home() {
             <Link to="/demos" className="btn btn-outline">
               Tous les exemples
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section real-work" aria-labelledby="real-work-heading">
+        <div className="container real-work__grid">
+          <div className="real-work__photos">
+            <img
+              className="real-work__photo-main"
+              src={publicUrl("img/realisations/lucie-creations/plateau-detail.jpg")}
+              alt="Bracelets Lucie Créations présentés à l’atelier"
+              width={900}
+              height={900}
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              className="real-work__photo-side"
+              src={publicUrl("img/realisations/lucie-creations/7-chakras-6mm.jpg")}
+              alt="Bracelet 7 chakras Lucie Créations"
+              width={600}
+              height={600}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div>
+            <p className="eyebrow">Réalisation réelle</p>
+            <h2 id="real-work-heading">Lucie Créations, créatrice de bracelets.</h2>
+            <p className="lead section-lead">
+              Un vrai site, pour une vraie activité : collection de bracelets en pierres
+              naturelles, prix affichés, fiches claires et commande par message. C’est le
+              même travail que je propose aux artisans.
+            </p>
+            <ul className="real-work__points">
+              <li>19 bracelets présentés avec photo et prix</li>
+              <li>Parcours simple : choisir, écrire, recevoir</li>
+              <li>Lisible sur téléphone, pensé pour vendre</li>
+            </ul>
+            <div className="hero-actions">
+              <a
+                className="btn btn-primary"
+                href="https://luciecreations60.github.io/site-bijoux/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Voir le site Lucie Créations
+              </a>
+              <Link to="/contact" className="btn btn-outline">
+                Je veux un site comme celui-ci
+              </Link>
+            </div>
           </div>
         </div>
       </section>

@@ -77,7 +77,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   /* Ancres visibles sous la barre sticky */
   scroll-padding-top: calc(var(--header-h) + 16px);
 }
@@ -437,8 +437,7 @@ ul {
   height: var(--header-h);
   display: flex;
   align-items: center;
-  background: rgba(245, 243, 239, 0.9);
-  backdrop-filter: blur(14px);
+  background: #f5f3ef;
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s ease;
 }
@@ -1193,6 +1192,71 @@ ul {
   overflow-x: auto;
   margin-top: 0.5rem;
   -webkit-overflow-scrolling: touch;
+}
+
+.real-work {
+  background: var(--surface);
+}
+
+.real-work__grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2.4rem;
+  align-items: center;
+}
+
+.real-work__photos {
+  position: relative;
+  min-height: 360px;
+}
+
+.real-work__photo-main,
+.real-work__photo-side {
+  object-fit: cover;
+  background: var(--paper);
+}
+
+.real-work__photo-main {
+  width: 86%;
+  aspect-ratio: 1 / 1;
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.real-work__photo-side {
+  position: absolute;
+  right: 0;
+  bottom: 8%;
+  width: 46%;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  border: 6px solid var(--paper);
+  box-shadow: 0 16px 36px rgba(34, 29, 21, 0.16);
+}
+
+.real-work__points {
+  margin: 0 0 1.4rem;
+  padding-left: 1.15rem;
+  color: var(--ink2);
+}
+
+.real-work__points li + li {
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 900px) {
+  .real-work__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .real-work__photos {
+    min-height: 280px;
+    max-width: 420px;
+  }
+
+  .real-work {
+    padding-bottom: 5.5rem;
+  }
 }
 
 .cta-band {
@@ -5119,8 +5183,7 @@ button.linkish {
   z-index: 20;
   margin-top: 1.5rem;
   padding: 0.85rem 0;
-  background: color-mix(in srgb, var(--paper) 92%, transparent);
-  backdrop-filter: blur(8px);
+  background: var(--paper);
   border-top: 1px solid var(--line);
 }
 
@@ -5220,14 +5283,13 @@ button.linkish {
   padding: 0.55rem 0.85rem;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--ink, #1a2430) 18%, transparent);
-  background: color-mix(in srgb, var(--paper, #fff) 92%, transparent);
+  background: var(--paper, #fff);
   color: var(--ink, #1a2430);
   box-shadow: 0 8px 24px rgba(18, 24, 32, 0.14);
   font: inherit;
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
-  backdrop-filter: blur(8px);
 }
 
 .back-to-top:hover {
