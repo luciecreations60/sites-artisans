@@ -1,6 +1,6 @@
 /**
  * Adapt the static build for GitHub Pages project URL
- * https://luciecreations60.github.io/sites-artisans/
+ * https://luciegermain60.github.io/sites-artisans/
  *
  * React Router 8 currently crashes when combining vite `base` + basename + prerender,
  * so we build at `/` then rewrite paths.

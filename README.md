@@ -4,7 +4,7 @@ Générateur de sites vitrines pour artisans (React Router 8 + Vite).
 
 **Statut :** privé — `noindex` global. Lancement prévu au **1er janvier 2027**.
 
-**En ligne (GitHub Pages) :** https://luciecreations60.github.io/sites-artisans/
+**En ligne (GitHub Pages) :** https://luciegermain60.github.io/sites-artisans/
 
 ## Branches
 
