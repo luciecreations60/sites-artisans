@@ -5,10 +5,15 @@
 # 2. Generate new token (nom ex. "cli-site-az")
 # 3. Puis dans PowerShell :
 #      $env:SUPABASE_ACCESS_TOKEN = "sbp_..."
+#      $env:SUPABASE_PROJECT_REF = "votre-ref-projet"
 #      .\scripts\deploy-submit-commercial.ps1
 
 $ErrorActionPreference = "Stop"
-$ProjectRef = "ukmxnyqbrqjwednhqdxg"
+$ProjectRef = $env:SUPABASE_PROJECT_REF
+if (-not $ProjectRef) {
+  Write-Host "SUPABASE_PROJECT_REF manquant. Indiquez la référence du nouveau projet Supabase."
+  exit 1
+}
 
 if (-not $env:SUPABASE_ACCESS_TOKEN) {
   Write-Host @"
@@ -21,7 +26,8 @@ Utilise un Access Token Dashboard a la place :
   2. https://supabase.com/dashboard/account/tokens
   3. Generate new token
   4. `$env:SUPABASE_ACCESS_TOKEN = 'sbp_...'`
-  5. Relance ce script
+  5. `$env:SUPABASE_PROJECT_REF = 'votre-ref-projet'`
+  6. Relance ce script
 
 Sinon, change manuellement dans le Dashboard :
   Edge Functions > submit-commercial-request

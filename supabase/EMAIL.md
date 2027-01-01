@@ -48,7 +48,7 @@ supabase secrets set SMTP_FROM_EMAIL=contact@mondomaine.fr
 supabase secrets set SMTP_FROM_NAME="Site AZ"
 supabase secrets set SMTP_REPLY_TO=contact@mondomaine.fr
 supabase secrets set EMAIL_QUEUE_CRON_SECRET=une-chaine-longue-aleatoire
-supabase secrets set SITE_PUBLIC_URL=https://luciecreations60.github.io/sites-artisans
+supabase secrets set SITE_PUBLIC_URL=https://luciegermain60.github.io/sites-artisans
 ```
 
 Port **465** obligatoire sur Edge Supabase (25/587 bloqués).

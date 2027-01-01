@@ -25,7 +25,7 @@ Dernière mise à jour recette : **2026-10-26** (acceptation UI, RLS client, e-m
 
 ```bash
 npx supabase login   # ou Access Token Dashboard si GitHub 504
-npx supabase link --project-ref ukmxnyqbrqjwednhqdxg
+npx supabase link --project-ref YOUR_PROJECT_REF
 npx supabase functions deploy submit-commercial-request
 ```
 

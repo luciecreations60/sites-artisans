@@ -1,8 +1,17 @@
 # Brancher Supabase (espace client + administration + CRM)
 
-1. Créez un projet sur [supabase.com](https://supabase.com) (ou réutilisez celui déjà lié).
-2. **SQL Editor** → collez `supabase/schema.sql` → Run  
-   (ou, base déjà existante : exécutez les migrations dans l’ordre).
+1. Créez un compte Supabase avec `lucie.germain60@gmail.com`, puis un **nouveau** projet. Ajoutez ensuite `lucie.germain@site-az.fr` si vous voulez aussi vous connecter avec l’adresse professionnelle.
+2. **SQL Editor** → collez `supabase/schema.sql` → Run. Sur un projet neuf, exécutez ensuite, dans cet ordre :
+   - `supabase/migrations/20261002_portal_admin_harden.sql`
+   - `supabase/migrations/20261003_fix_role_guard_for_sql_editor.sql`
+   - `supabase/migrations/20261005_crm_prospect_demos_phase2.sql`
+   - `supabase/migrations/20261006_crm_prospect_emails_phase3.sql`
+   - `supabase/migrations/20261007_crm_convert_prospect_phase4.sql`
+   - `supabase/migrations/20261011_catalog_offers_features.sql`
+   - `supabase/migrations/20261012140000_v4_commercial_quotes.sql`
+   - `supabase/migrations/20261012140100_v4_site_production.sql`
+   - `supabase/migrations/20261022130000_v4_business_settings_site_az.sql`
+   - `supabase/migrations/20261026120000_v4_client_quote_via_config.sql`
 3. Si la base existait déjà avant le socle Admin / Espace client, exécutez aussi :
    - `supabase/migrations/20261002_portal_admin_harden.sql`
    - `supabase/migrations/20261003_fix_role_guard_for_sql_editor.sql` (si besoin)
@@ -17,12 +26,12 @@
    exécutez `supabase/migrations/20261007_crm_convert_prospect_phase4.sql`
    puis déployez `convert-prospect-to-client` et `resend-client-invite` — voir [EMAIL.md](./EMAIL.md) (section invitation)
 8. **Storage** : vérifiez le bucket privé `project-docs`.
-9. **Authentication → Users** : créez votre compte admin, puis dans Table Editor `profiles` passez `role` à `admin` et renseignez `full_name` (ex. `Lucie`).
+9. **Authentication → Users** : créez le compte admin avec `lucie.germain60@gmail.com`, puis dans Table Editor `profiles` passez `role` à `admin` et renseignez `full_name` (ex. `Lucie`). Vous pourrez aussi ajouter `lucie.germain@site-az.fr` comme e-mail secondaire une fois la boîte active.
 10. **Auth → URL configuration** : ajoutez dans *Redirect URLs* l’URL publique d’activation, par ex.  
-    `https://luciecreations60.github.io/sites-artisans/espace-client/activation`  
+    `https://luciegermain60.github.io/sites-artisans/espace-client/activation`  
     et en local `http://localhost:5173/espace-client/activation`.  
     Définissez le secret Edge `SITE_PUBLIC_URL` = origine publique **sans** slash final  
-    (ex. `https://luciecreations60.github.io/sites-artisans`).
+    (ex. `https://luciegermain60.github.io/sites-artisans`).
 11. Créez un utilisateur client de test ; créez une ligne `projects` avec `client_id` = son uuid.
 12. Dans le dépôt :
 
