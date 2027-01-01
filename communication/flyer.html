@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flyer A5 — Site AZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./print.css" />
+  </head>
+  <body>
+    <header class="toolbar screen-only">
+      <strong>Flyer A5 · recto verso</strong>
+      <nav>
+        <a href="./kit.html">Kit</a>
+        <button type="button" onclick="window.print()">Imprimer</button>
+      </nav>
+    </header>
+    <div class="sheet-wrap">
+      <article class="sheet sheet--a5" aria-label="Recto du flyer">
+        <div class="flyer">
+          <div class="flyer-brand">
+            <img class="logo-word" src="./assets/logo-wordmark.png" alt="Site AZ" />
+            <p class="eyebrow">Sites internet pour artisans</p>
+          </div>
+          <div class="flyer-hero">
+            <img src="./assets/photo-boulanger.jpg" alt="" />
+            <div class="flyer-hero__veil"></div>
+            <div class="flyer-hero__copy">
+              <h1>Soyez trouvé.<br />Montrez votre travail.<br />Soyez appelé.</h1>
+            </div>
+          </div>
+          <div class="flyer-body">
+            <p class="flyer-lead">
+              Quand quelqu’un cherche votre métier et votre ville, votre site répond :
+              ce que vous faites, où vous intervenez, et comment vous joindre.
+            </p>
+            <div class="offers">
+              <div class="offer">
+                <h3>Essentiel</h3>
+                <div class="price">490 €</div>
+                <p>Une page claire pour être trouvé et contacté.</p>
+              </div>
+              <div class="offer offer--featured">
+                <h3>Avancé</h3>
+                <div class="price">790 €</div>
+                <p>Plusieurs pages, photos, demande de devis.</p>
+              </div>
+              <div class="offer">
+                <h3>Pro</h3>
+                <div class="price">1 190 €</div>
+                <p>Vitrine plus complète, avant / après, estimateur.</p>
+              </div>
+            </div>
+            <p class="note">Prix de création. Hébergement et nom de domaine à part. Maintenance facultative.</p>
+          </div>
+          <div class="flyer-foot">
+            <div class="contact-line">
+              <strong>Lucie Germain · Site AZ</strong><br />
+              Oise · aussi à distance partout en France<br />
+              contact@site-az.fr<br />
+              luciecreations60.github.io/sites-artisans
+            </div>
+            <div class="qr-box">
+              <img src="./assets/qr-site.svg" alt="QR code vers le site Site AZ" />
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="sheet sheet--a5" aria-label="Verso du flyer">
+        <div class="verso">
+          <div>
+            <p class="eyebrow">Le parcours</p>
+            <h2 style="font-size:18pt;margin-top:1.5mm">Trois étapes, sans jargon.</h2>
+          </div>
+          <ol class="steps">
+            <li>
+              <strong>01</strong>
+              <div>
+                <h3>Vous voyez votre futur site</h3>
+                <p>Vous choisissez votre métier, votre formule, votre nom et votre ville. L’aperçu change tout de suite.</p>
+              </div>
+            </li>
+            <li>
+              <strong>02</strong>
+              <div>
+                <h3>Je crée le site avec vous</h3>
+                <p>On échange sur vos photos, vos textes et votre zone. Vous suivez l’avancement sans devenir webmaster.</p>
+              </div>
+            </li>
+            <li>
+              <strong>03</strong>
+              <div>
+                <h3>Vos clients peuvent vous joindre</h3>
+                <p>Je vous aide à publier le site chez l’hébergeur que vous avez choisi. Vos clients peuvent alors vous appeler.</p>
+              </div>
+            </li>
+          </ol>
+          <div>
+            <p class="eyebrow">Exemples par métier</p>
+            <div class="trades" style="margin-top:2.5mm">
+              <span>Bien-être</span>
+              <span>Boulanger</span>
+              <span>Coiffeur</span>
+              <span>Cordonnier</span>
+              <span>Couvreur</span>
+              <span>Électricien</span>
+              <span>Garage</span>
+              <span>Paysagiste</span>
+              <span>Peintre</span>
+              <span>Plombier</span>
+              <span>Serrurier</span>
+            </div>
+            <p class="note" style="margin-top:3mm">
+              Votre métier n’est pas dans la liste ? Écrivez-moi, je l’adapte.
+              Vous n’avez pas besoin d’être à l’aise avec l’informatique.
+              Du premier contact à la mise en ligne, vous parlez toujours à la même personne.
+            </p>
+          </div>
+          <div class="flyer-foot" style="padding:0">
+            <div class="contact-line">
+              <strong>Un message suffit pour démarrer.</strong><br />
+              Réponse sous 24 à 48 h, sans engagement.<br />
+              contact@site-az.fr
+            </div>
+            <div class="qr-box">
+              <img src="./assets/qr-site.svg" alt="QR code vers le site Site AZ" />
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </body>
+</html>
