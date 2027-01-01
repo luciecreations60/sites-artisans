@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Affiche A4 — Site AZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./print.css" />
+  </head>
+  <body>
+    <header class="toolbar screen-only">
+      <strong>Affiche A4</strong>
+      <nav>
+        <a href="./kit.html">Kit</a>
+        <button type="button" onclick="window.print()">Imprimer</button>
+      </nav>
+    </header>
+    <div class="sheet-wrap">
+      <article class="sheet sheet--a4" aria-label="Affiche A4">
+        <div class="poster">
+          <div class="poster-top">
+            <img class="logo-word" src="./assets/logo-wordmark.png" alt="Site AZ" style="height:12mm" />
+            <p class="eyebrow">Oise · partout en France</p>
+          </div>
+          <div class="poster-hero">
+            <div>
+              <p class="eyebrow">Sites internet pour artisans</p>
+              <h1>Soyez trouvé. Montrez votre travail. Soyez appelé.</h1>
+              <p>
+                Un site clair, lisible sur le téléphone, pour que vos clients voient
+                ce que vous faites et puissent vous joindre. Vous n’avez pas à devenir webmaster.
+              </p>
+            </div>
+            <div class="poster-photos">
+              <img src="./assets/photo-coiffure.jpg" alt="Exemple de vitrine coiffure" />
+              <img src="./assets/photo-paysagiste.jpg" alt="Exemple de vitrine paysagiste" />
+            </div>
+          </div>
+          <div class="poster-bottom">
+            <div class="offers">
+              <div class="offer">
+                <h3>Essentiel</h3>
+                <div class="price">490 €</div>
+                <p>Une page pour être appelé, avec vos services et vos coordonnées en clair.</p>
+              </div>
+              <div class="offer offer--featured">
+                <h3>Avancé</h3>
+                <div class="price">790 €</div>
+                <p>Plusieurs pages, vos réalisations, une demande de devis, votre zone visible.</p>
+              </div>
+              <div class="offer">
+                <h3>Pro</h3>
+                <div class="price">1 190 €</div>
+                <p>Réalisations détaillées, avant / après, estimateur et prise de contact.</p>
+              </div>
+            </div>
+            <p class="note">Prix de création. L’hébergement et le nom de domaine restent chez votre fournisseur. La maintenance est facultative.</p>
+            <div class="poster-cta">
+              <div>
+                <h2>Voyez un exemple de votre métier.</h2>
+                <p>
+                  Scannez le QR code, ou écrivez à contact@site-az.fr.<br />
+                  Lucie Germain · réponse sous 24 à 48 h, sans engagement.<br />
+                  luciecreations60.github.io/sites-artisans
+                </p>
+              </div>
+              <div class="qr-box">
+                <img src="./assets/qr-site.svg" alt="QR code vers le site Site AZ" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </body>
+</html>

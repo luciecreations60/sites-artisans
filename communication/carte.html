@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carte de visite — Site AZ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./print.css" />
+  </head>
+  <body>
+    <header class="toolbar screen-only">
+      <strong>Carte de visite · 85 × 55 mm</strong>
+      <nav>
+        <a href="./kit.html">Kit</a>
+        <button type="button" onclick="window.print()">Imprimer</button>
+      </nav>
+    </header>
+    <div class="sheet-wrap">
+      <article class="sheet sheet--card" aria-label="Recto">
+        <div class="card-recto">
+          <div class="card-recto__top">
+            <img class="logo-word" src="./assets/logo-wordmark.png" alt="Site AZ" />
+            <img class="logo-mark" src="./assets/logo-mark.png" alt="" />
+          </div>
+          <h1>Sites internet<br />pour artisans</h1>
+          <div class="card-recto__who">
+            <span class="card-recto__name">Lucie Germain</span>
+            <span class="card-recto__role">Simples · Élégants · Efficaces</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="sheet sheet--card" aria-label="Verso">
+        <div class="card-verso">
+          <div class="card-verso__copy">
+            <p class="card-verso__brand">Parlons de votre site.</p>
+            <div class="card-verso__meta">
+              <p>Lucie Germain</p>
+              <p>Oise · partout en France</p>
+              <p>contact@site-az.fr</p>
+              <p>luciecreations60.github.io/<br />sites-artisans</p>
+              <p>Réponse sous 24 à 48 h</p>
+            </div>
+          </div>
+          <div class="card-verso__qr">
+            <img src="./assets/qr-site.svg" alt="QR code vers le site Site AZ" />
+          </div>
+        </div>
+      </article>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,531 @@
+:root {
+  --paper: #f5f3ef;
+  --paper2: #fffcf8;
+  --ink: #1f2a27;
+  --ink2: #3d4a46;
+  --muted: #5f6b66;
+  --line: #ddd8d0;
+  --sage: #5f8f82;
+  --sage-deep: #4a7368;
+  --sage-soft: #dceae5;
+  --dark: #2a3834;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  background: #e7e2da;
+  font-family: var(--font-body);
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--sage-deep); }
+
+.screen-only { display: block; }
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.toolbar a,
+.toolbar button {
+  color: var(--paper);
+  background: transparent;
+  border: 1px solid rgb(245 243 239 / 35%);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.toolbar a:hover,
+.toolbar button:hover {
+  background: rgb(245 243 239 / 12%);
+}
+
+.toolbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sheet-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.75rem 1rem 3rem;
+}
+
+.sheet {
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 18px 40px -24px rgb(31 42 39 / 45%);
+}
+
+.sheet--card {
+  width: 85mm;
+  height: 55mm;
+}
+
+.sheet--a5 {
+  width: 148mm;
+  height: 210mm;
+}
+
+.sheet--a4 {
+  width: 210mm;
+  height: 297mm;
+}
+
+.pad {
+  padding: 5mm;
+  height: 100%;
+}
+
+.logo-word {
+  height: 8mm;
+  width: auto;
+  max-width: none;
+}
+
+.logo-mark {
+  width: 9mm;
+  height: 9mm;
+  border-radius: 2mm;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 8.5pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+  font-weight: 700;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.muted { color: var(--muted); }
+
+/* ——— Carte ——— */
+.card-recto {
+  height: 100%;
+  padding: 5.5mm 6mm 5mm;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background:
+    linear-gradient(180deg, var(--paper2), var(--paper));
+}
+
+.card-recto__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-recto h1 {
+  font-size: 15.5pt;
+  line-height: 1.05;
+  max-width: 58mm;
+}
+
+.card-recto__who {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6mm;
+}
+
+.card-recto__name {
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+.card-recto__role {
+  font-size: 8pt;
+  color: var(--muted);
+}
+
+.card-verso {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 24mm;
+  background: var(--dark);
+  color: var(--paper);
+}
+
+.card-verso__copy {
+  padding: 5.5mm 5mm 5mm 6mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-verso__copy p { margin: 0; }
+
+.card-verso__brand {
+  font-family: var(--font-display);
+  font-size: 13pt;
+}
+
+.card-verso__meta {
+  font-size: 7.4pt;
+  line-height: 1.45;
+  color: #d5e4de;
+}
+
+.card-verso__qr {
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3mm 2.5mm;
+}
+
+.card-verso__qr img {
+  width: 19mm;
+  height: 19mm;
+}
+
+/* ——— Flyer A5 ——— */
+.flyer {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+}
+
+.flyer-brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6mm 8mm 4mm;
+}
+
+.flyer-brand .logo-word { height: 9mm; }
+
+.flyer-hero {
+  position: relative;
+  height: 68mm;
+  overflow: hidden;
+}
+
+.flyer-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.flyer-hero__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(31 42 39 / 8%), rgb(31 42 39 / 72%));
+}
+
+.flyer-hero__copy {
+  position: absolute;
+  left: 8mm;
+  right: 8mm;
+  bottom: 7mm;
+  color: white;
+}
+
+.flyer-hero__copy .eyebrow { color: #dceae5; }
+
+.flyer-hero h1 {
+  margin-top: 2mm;
+  font-size: 22pt;
+  line-height: 1.05;
+  color: white;
+}
+
+.flyer-body {
+  padding: 7mm 8mm 4mm;
+  display: grid;
+  gap: 4.5mm;
+}
+
+.flyer-lead {
+  margin: 0;
+  font-size: 9.4pt;
+  line-height: 1.45;
+  color: var(--ink2);
+}
+
+.offers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5mm;
+}
+
+.offer {
+  background: var(--paper2);
+  border: 0.3mm solid var(--line);
+  border-radius: 3mm;
+  padding: 3mm;
+}
+
+.offer--featured {
+  background: var(--sage-soft);
+  border-color: #c5d9d2;
+}
+
+.offer h3 {
+  font-size: 11pt;
+}
+
+.offer .price {
+  margin: 1mm 0 1.5mm;
+  font-weight: 800;
+  font-size: 11pt;
+}
+
+.offer p {
+  margin: 0;
+  font-size: 7.4pt;
+  line-height: 1.35;
+  color: var(--ink2);
+}
+
+.flyer-foot {
+  display: grid;
+  grid-template-columns: 1fr 28mm;
+  gap: 4mm;
+  align-items: center;
+  padding: 0 8mm 7mm;
+}
+
+.flyer-foot p { margin: 0; }
+
+.contact-line {
+  font-size: 8.4pt;
+  line-height: 1.45;
+}
+
+.qr-box {
+  background: white;
+  border: 0.3mm solid var(--line);
+  padding: 1.6mm;
+}
+
+.qr-box img {
+  width: 24mm;
+  height: 24mm;
+}
+
+.verso {
+  height: 100%;
+  padding: 8mm 8mm 7mm;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 4.5mm;
+}
+
+.steps {
+  display: grid;
+  gap: 3mm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 9mm 1fr;
+  gap: 3mm;
+}
+
+.steps strong {
+  font-family: var(--font-display);
+  color: var(--sage-deep);
+  font-size: 13pt;
+}
+
+.steps h3 { font-size: 11pt; }
+
+.steps p {
+  margin: 0.6mm 0 0;
+  font-size: 8.3pt;
+  color: var(--ink2);
+  line-height: 1.4;
+}
+
+.trades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.6mm;
+}
+
+.trades span {
+  background: var(--sage-soft);
+  color: var(--sage-deep);
+  border-radius: 999px;
+  padding: 1mm 2.4mm;
+  font-size: 7.4pt;
+  font-weight: 600;
+}
+
+.note {
+  font-size: 7.5pt;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ——— Affiche A4 ——— */
+.poster {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.poster-top {
+  padding: 12mm 14mm 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.poster-hero {
+  padding: 8mm 14mm 0;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 8mm;
+}
+
+.poster-hero h1 {
+  font-size: 34pt;
+  line-height: 1.02;
+  margin: 3mm 0 4mm;
+}
+
+.poster-hero p {
+  margin: 0;
+  font-size: 12pt;
+  line-height: 1.45;
+  color: var(--ink2);
+}
+
+.poster-photos {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 3mm;
+  min-height: 92mm;
+}
+
+.poster-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4mm;
+}
+
+.poster-bottom {
+  padding: 8mm 14mm 12mm;
+  display: grid;
+  gap: 6mm;
+}
+
+.poster .offers { gap: 4mm; }
+
+.poster .offer { padding: 4.5mm; }
+
+.poster .offer h3 { font-size: 14pt; }
+
+.poster .offer .price { font-size: 16pt; }
+
+.poster .offer p { font-size: 9.5pt; }
+
+.poster-cta {
+  display: grid;
+  grid-template-columns: 1fr 38mm;
+  gap: 6mm;
+  align-items: center;
+  background: var(--dark);
+  color: var(--paper);
+  border-radius: 5mm;
+  padding: 6mm 7mm;
+}
+
+.poster-cta h2 {
+  color: white;
+  font-size: 18pt;
+}
+
+.poster-cta p {
+  margin: 1.5mm 0 0;
+  color: #d5e4de;
+  font-size: 10.5pt;
+}
+
+.poster-cta .qr-box {
+  background: white;
+  border: 0;
+}
+
+.poster-cta .qr-box img {
+  width: 32mm;
+  height: 32mm;
+}
+
+@media screen {
+  .sheet--card {
+    transform: scale(2.15);
+    transform-origin: top center;
+    margin-bottom: 68mm;
+  }
+  .sheet--a5 {
+    transform: scale(1.22);
+    transform-origin: top center;
+    margin-bottom: 50mm;
+  }
+  .sheet--a4 {
+    transform: scale(0.92);
+    transform-origin: top center;
+    margin-bottom: 8mm;
+  }
+}
+
+@media print {
+  html, body { background: white; }
+  .screen-only { display: none !important; }
+  .sheet-wrap { padding: 0; gap: 0; }
+  .sheet {
+    box-shadow: none;
+    break-after: page;
+    transform: none !important;
+    margin: 0 !important;
+  }
+  .sheet:last-child { break-after: auto; }
+}
+
+@page card { size: 85mm 55mm; margin: 0; }
+@page a5 { size: A5; margin: 0; }
+@page a4 { size: A4; margin: 0; }
+
+.sheet--card { page: card; }
+.sheet--a5 { page: a5; }
+.sheet--a4 { page: a4; }

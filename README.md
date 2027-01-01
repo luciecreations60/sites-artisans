@@ -46,6 +46,10 @@ npm run photos
 Nommage dans `public/img/{métier}/` : `essentiel_1…5`, `avance_1…8`, `pro_1…9`.  
 Guide de remplacement : `public/img/GUIDE.md` (et un `GUIDE.md` dans chaque métier).
 
+## Communication
+
+Kit de lancement (carte de visite, flyer A5, affiche A4, textes) : ouvrir [`communication/kit.html`](./communication/kit.html).
+
 ## Contenu
 
 - Site commercial : offres Essentiel / Avancé / Pro, comparatif, contact, pages légales
